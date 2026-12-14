@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TL Match Center</title>
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#04080c;color:#c3d0dc;font:34px/1.4 sans-serif}
+body{display:flex;align-items:center;justify-content:center;text-align:center}
+b{display:block;color:#cdb553;font-size:46px;letter-spacing:.08em}
+small{display:block;margin-top:18px;color:#6f8399;font-size:24px}
+</style>
+</head>
+<body>
+<div><b>TEAM LIQUID MATCH CENTER</b><span id="m">Starting&hellip;</span><small>Press EXIT on the remote to leave</small></div>
+<script>
+// The hosted board. Add settings after the slash, e.g. "?games=dota2&tz=America/Chicago".
+var TV_URL = "https://seyen123.github.io/Tl-scores/tv/";
+var FEED_URL = "https://seyen123.github.io/Tl-scores/feed.json";
+
+// Keep the screen awake and hand the media keys to the board.
+try { webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_OFF); } catch (e) {}
+try {
+  ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "MediaFastForward", "MediaRewind", "ChannelUp", "ChannelDown"]
+    .forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} });
+} catch (e) {}
+
+// Wait for the network (TVs often boot before Wi-Fi is up), then open the board.
+var tries = 0;
+function go() {
+  tries++;
+  var x = new XMLHttpRequest();
+  x.timeout = 8000;
+  x.onload = function () { if (x.status >= 200 && x.status < 400) location.replace(TV_URL); else wait(); };
+  x.onerror = x.ontimeout = wait;
+  x.open("GET", FEED_URL + "?t=" + Date.now());
+  x.send();
+}
+function wait() {
+  document.getElementById("m").textContent = "Waiting for the network… (attempt " + tries + ")";
+  setTimeout(go, 10000);
+}
+document.addEventListener("keydown", function (e) {
+  if (e.keyCode === 10009) { try { tizen.application.getCurrentApplication().exit(); } catch (er) {} }
+});
+go();
+</script>
+</body>
+</html>

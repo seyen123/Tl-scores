@@ -57,6 +57,10 @@ Every title has its own colour field, background pattern, crest tint and a large
 
 Each finished match shows a **Full VOD** and a **Highlights** button. Links come from Liquipedia (VODs editors attach to the match) and, with `YOUTUBE_API_KEY`, from a YouTube search run for each new result (up to 4 tries over 3 days, about 6 searches per run, well inside YouTube's free daily quota). When nothing is found the widget says so plainly ("No full VOD found", "No highlights found on YouTube") and lists the best places to check: the broadcast channel's Twitch VODs, the Liquipedia match page and a ready-made YouTube search.
 
+## Office TVs
+
+There's a full-screen board for office TVs at `/tv/` on the same site: https://seyen123.github.io/Tl-scores/tv/. It looks like an airport departures board, plays highlights in the corner, cycles through each recent game, and lets anyone pick a game with the TV remote and watch its highlights or VOD. To put it on Samsung TVs, see [tv/README.md](tv/README.md).
+
 ## Things to know
 
 - **Freshness:** the feed updates every 10 minutes, and GitHub sometimes starts scheduled runs a few minutes late. For tighter live scores, run `node scripts/update.mjs` from any server cron (every 1 to 2 minutes, mind your Liquipedia rate limit) and serve the `public` folder from any static host.

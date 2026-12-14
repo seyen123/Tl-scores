@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Team Liquid Match Center for Samsung smart TVs (Tizen). The app is a thin launcher:
+     it opens the hosted TV board, so updates ship from GitHub without reinstalling.
+     If the site moves, change TV_URL in index.html and the allow-navigation host below. -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://seyen123.github.io/Tl-scores/tv/" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="TLScoresTV.MatchCenter" package="TLScoresTV" required_version="3.0"/>
+    <name>TL Match Center</name>
+    <description>Team Liquid results, upcoming matches and highlights for office screens.</description>
+    <icon src="icon.png"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <access origin="*" subdomains="true"/>
+    <tizen:allow-navigation>seyen123.github.io *.youtube.com *.youtube-nocookie.com *.twitch.tv</tizen:allow-navigation>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

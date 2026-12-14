@@ -176,7 +176,7 @@ async function postSlack(lines) {
 /* ---------- YouTube highlights and full-match videos ---------- */
 async function yt(q, after) {
   const u = new URL("https://www.googleapis.com/youtube/v3/search");
-  u.search = new URLSearchParams({ part: "snippet", type: "video", maxResults: "8", q, key: YT_KEY, publishedAfter: after, order: "relevance" });
+  u.search = new URLSearchParams({ part: "snippet", type: "video", videoEmbeddable: "true", maxResults: "8", q, key: YT_KEY, publishedAfter: after, order: "relevance" });
   const r = await fetch(u);
   if (!r.ok) throw new Error(`YouTube HTTP ${r.status}`);
   return ((await r.json()).items || []).map(i => ({ url: `https://www.youtube.com/watch?v=${i.id.videoId}`, title: i.snippet.title || "", channel: i.snippet.channelTitle || "" }));

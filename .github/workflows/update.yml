@@ -60,3 +60,12 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Check the published site
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          sleep 15
+          for p in "" tv/ tv/qrcode.js install.html feed.json TL-Scores.js; do
+            echo "$(curl -s -o /dev/null -w '%{http_code}' "${SITE}${p}")  ${SITE}${p}"
+          done
