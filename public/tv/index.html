@@ -52,6 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rm.live .c{background:linear-gradient(180deg,#e0252c 0,#c81e25 48.5%,#5b0b0e 48.5%,#5b0b0e 51.5%,#bd1c22 51.5%,#a8181e 100%);color:#fff}
 .rm.ontime .c{color:#63e297}
 .rm.board .c{color:#63e297}
+.rm.soon .c{color:#ecd57a}
 .rm.tba .c{color:#8aa0b6}
 .blink{animation:blink 1.3s steps(1,end) infinite}
 @keyframes blink{0%{opacity:1}60%{opacity:.25}}
@@ -85,13 +86,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .board{position:relative;border-radius:12px;background:#070d13;border:1px solid #16232f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.35);overflow:hidden}
 .board+.board{margin-top:22px}
 .bh{display:flex;align-items:center;height:54px;padding:0 22px;background:linear-gradient(180deg,#0e1925,#0a121b);border-bottom:1px solid #18283a}
-.bh svg{width:40px;height:40px;margin-right:16px;fill:#cdb553}
+.bh svg{width:38px;height:38px;margin-right:16px;fill:none;stroke:#cdb553;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .bh b{font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#cdb553}
 .bh span{margin-left:18px;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:#6f8399}
 .bh .pg{margin-left:auto;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#6f8399}
-.cols,.row{display:grid;grid-column-gap:14px;column-gap:14px;align-items:center;padding:0 20px 0 0}
-.dep .cols,.dep .row{grid-template-columns:8px 128px 128px 128px 1fr 90px 206px}
-.arr .cols,.arr .row{grid-template-columns:8px 128px 128px 1fr 128px 232px}
+.cols,.row{display:grid;grid-column-gap:12px;column-gap:12px;align-items:center;padding:0 20px 0 0}
+.dep .cols,.dep .row{grid-template-columns:8px 154px 128px 128px 1fr 84px 206px}
+.arr .cols,.arr .row{grid-template-columns:8px 154px 128px 1fr 128px 232px}
 .cols{height:30px;font:700 17px/30px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#5d7186;border-bottom:1px solid #121e2a}
 .row{position:relative;height:56px;border-bottom:1px solid #0f1922;cursor:pointer}
 .row:nth-child(odd){background:rgba(255,255,255,.012)}
@@ -101,7 +102,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .vs b{display:block;overflow:hidden;text-overflow:ellipsis;font:700 28px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .vs small{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;font:600 17px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f93a8}
 .vs .tagx{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:5px;background:#cdb553;color:#0b1520;font:800 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;vertical-align:4px}
-.gate{font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#9fb3c6;text-transform:uppercase}
+.gate{font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#9fb3c6;text-transform:uppercase}
 .row.title .vs b{color:#f1de8e}
 .row.focus{background:#132a40!important;box-shadow:inset 0 0 0 3px #e9d47f}
 .row.focus .vs b{color:#f1de8e}
@@ -211,6 +212,67 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .upd{flex:none;padding:0 48px 0 26px;font:600 19px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#6f8399;text-align:right;text-transform:uppercase;border-left:2px solid #13202d;height:82px;display:flex;flex-direction:column;justify-content:center}
 
+/* official game logos (public/logos/<game>.png), shown when present */
+.vs.hl{position:relative;padding-left:48px}
+.vs .lgo{position:absolute;left:0;top:50%;width:38px;height:38px;margin-top:-19px;object-fit:contain}
+img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-align:-7px}
+.biglogo{position:absolute;right:600px;top:20px;width:820px;height:820px;object-fit:contain;opacity:.13}
+.st .glogo{width:58px;height:58px;margin-right:16px;object-fit:contain;vertical-align:middle}
+.st .gname{display:flex;align-items:center}
+.tz{margin-left:20px;font:800 44px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#7f93a8}
+
+/* live: the stream fills the screen, scores and updates run down the side */
+#live{top:0;height:998px;z-index:15;background:#000}
+.lvv{position:absolute;left:0;top:0;width:1536px;height:864px;background:#000;overflow:hidden}
+.lvv iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;pointer-events:none}
+.lvv .wait{position:absolute;left:0;top:50%;width:100%;margin-top:-20px;text-align:center;font:700 30px/40px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#6f8399}
+.rail{position:absolute;left:1536px;top:0;width:384px;height:998px;display:flex;flex-direction:column;padding:22px 24px 0;background:linear-gradient(180deg,#0b1724,#05090d);border-left:2px solid #13202d}
+.rtop{display:flex;align-items:center}
+.rtop svg{width:46px;height:52px;margin-right:14px}
+.rtop b{flex:1;white-space:nowrap;font:800 27px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.lp{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:7px;background:#c81e25;font:800 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em}
+.lp i{width:10px;height:10px;margin-right:8px;border-radius:50%;background:#fff;animation:blink 1.3s steps(1,end) infinite}
+.rgame{display:flex;align-items:center;margin-top:20px;font:800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:var(--g);text-transform:uppercase}
+.rgame img{width:40px;height:40px;margin-right:12px;object-fit:contain}
+.sbug{margin-top:14px;border-radius:12px;background:#0b1622;border:1px solid #1c2f42;overflow:hidden}
+.sbug .ln{display:flex;align-items:center;justify-content:space-between;height:82px;padding:0 12px 0 16px}
+.sbug .ln+.ln{border-top:1px solid #1c2f42}
+.sbug .nm{max-width:220px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:800 29px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.sbug .ln.op .nm{color:#c3d0dc}
+.sbug .vsx{height:150px;display:flex;flex-direction:column;justify-content:center;padding:0 16px}
+.sbug .vsx b{font:800 30px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.sbug .vsx span{margin:6px 0;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#6f8399}
+.rnow{margin-top:14px;font:800 23px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#ff7277;text-transform:uppercase}
+.rev{margin-top:6px;font:600 19px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#8ea3b8;text-transform:uppercase}
+.rfeed{position:relative;flex:1;margin-top:16px;overflow:hidden;border-top:1px solid #1c2f42}
+.rscroll{position:absolute;left:0;right:0;top:0;will-change:transform}
+@keyframes railup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.rsec{padding:14px 0 4px;font:800 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;color:#cdb553}
+.it{padding:9px 0 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.it small{display:block;font:700 16px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#6f8399;text-transform:uppercase}
+.it b{display:block;margin-top:3px;font:700 23px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.it b em{font-style:normal;color:#ecd57a}
+.it b em.l{color:#8ea3b8}
+.it.new b{color:#ff9a9e}
+.rhint{flex:none;height:58px;display:flex;align-items:center;white-space:nowrap;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#8ea3b8;border-top:1px solid #1c2f42}
+.rhint kbd{display:inline-block;min-width:38px;height:30px;margin-right:8px;padding:0 8px;border-radius:6px;background:#e9d47f;color:#0b1520;font:800 17px/30px "Barlow Condensed",sans-serif;text-align:center}
+.rhint span{margin-right:14px}
+.lbot{position:absolute;left:0;top:864px;width:1536px;height:134px;display:flex;align-items:center;padding:0 36px;background:#060c12;border-top:2px solid #13202d}
+.lbot .w{flex:none;width:300px}
+.lbot .w small{display:block;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:#6f8399}
+.lbot .w b{display:block;margin-top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:800 28px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em}
+.lbot .gs{flex:1;display:flex;overflow:hidden}
+.lbot .g2{flex:none;width:104px;margin-right:10px;padding:8px 0;border-radius:9px;background:#0d1925;border:1px solid #1c2f42;text-align:center}
+.lbot .g2.w{border-color:var(--g);box-shadow:inset 0 3px 0 var(--g)}
+.lbot .g2.on{border-color:#ff5a60;box-shadow:inset 0 3px 0 #ff5a60}
+.lbot .g2 small{display:block;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#8ea3b8}
+.lbot .g2 b{display:block;margin-top:5px;font:800 28px/1 "Barlow Condensed",sans-serif}
+.lbot .g2.w b{color:var(--g)}
+.lbot .g2 span{display:block;margin-top:4px;font:600 16px/1 "Barlow Condensed",sans-serif;color:#7f93a8}
+.lbot .ck{flex:none;margin-left:24px;text-align:right}
+.lbot .ck b{display:block;font:800 46px/1 "Barlow Condensed",sans-serif}
+.lbot .ck small{display:block;margin-top:8px;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#6f8399}
+
 /* full-screen player */
 #player{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000;z-index:40}
 #fullv{background:#000}
@@ -264,7 +326,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-<symbol id="plane" viewBox="0 0 24 24"><path d="M22 12c0-.9-.8-1.5-1.8-1.5H15L10.5 3H8.6l2.3 7.5H5.6L4 8.2H2.6l1 3.8-1 3.8H4l1.6-2.3h5.3L8.6 21h1.9l4.5-7.5h5.2c1 0 1.8-.6 1.8-1.5z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4.5a3 3 0 0 0 3 4.2M17 6h2.5a3 3 0 0 1-3 4.2M12 13v3.5M8.5 20h7M9.5 16.5h5"/></symbol>
 </defs>
 </svg>
 
@@ -278,13 +341,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <section class="view on" id="home">
     <div class="boards">
       <div class="board dep" id="depB">
-        <div class="bh"><svg style="transform:rotate(-24deg)"><use href="#plane" xlink:href="#plane"/></svg><b>DEPARTURES</b><span>NEXT MATCHES</span></div>
-        <div class="cols"><span></span><span>DAY</span><span>TIME</span><span>GAME</span><span>VERSUS</span><span>GATE</span><span>REMARKS</span></div>
+        <div class="bh"><svg><use href="#cal" xlink:href="#cal"/></svg><b>UPCOMING GAMES</b><span id="tzNote"></span></div>
+        <div class="cols"><span></span><span>DATE</span><span id="timeCol">TIME</span><span>GAME</span><span>VERSUS</span><span>WATCH</span><span>STARTS IN</span></div>
         <div id="depRows"></div>
       </div>
       <div class="board arr" id="arrB">
-        <div class="bh"><svg style="transform:rotate(24deg)"><use href="#plane" xlink:href="#plane"/></svg><b>ARRIVALS</b><span>RECENT RESULTS</span><em class="pg" id="arrPg"></em></div>
-        <div class="cols"><span></span><span>DATE</span><span>GAME</span><span>VERSUS</span><span>SCORE</span><span>REMARKS</span></div>
+        <div class="bh"><svg><use href="#cup" xlink:href="#cup"/></svg><b>PAST RESULTS</b><em class="pg" id="arrPg"></em></div>
+        <div class="cols"><span></span><span>DATE</span><span>GAME</span><span>VERSUS</span><span>SCORE</span><span>RESULT</span></div>
         <div id="arrRows"></div>
       </div>
     </div>
@@ -294,12 +357,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="pip" id="pip"><div class="pv" id="pipv"></div></div>
         <div class="cap" id="pipCap" data-act="pip"></div>
       </div>
-      <div class="card"><div class="ch">NEXT DEPARTURE<span class="r" id="nextWhen"></span></div><div class="next" id="next"></div></div>
+      <div class="card"><div class="ch">NEXT GAME<span class="r" id="nextWhen"></span></div><div class="next" id="next"></div></div>
       <div class="card"><div class="ch">RECENT FORM<span class="r" id="formRec"></span></div><div class="form" id="form"></div></div>
     </div>
   </section>
 
   <section class="view" id="spot"></section>
+
+  <section class="view" id="live"></section>
 
   <footer class="foot">
     <div class="keys" id="keys"></div>
@@ -335,6 +400,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    ?clocks=Utrecht:Europe/Amsterdam,LA:America/Los_Angeles   extra clocks
    ?sound=1      play a chime on wins
    ?pip=0        no video on the home board (thumbnails instead)
+   ?autolive=0   don't switch to a live game's stream automatically
+   ?livesound=1  play live streams with sound straight away (otherwise press OK)
 */
 var Q = new URLSearchParams(location.search);
 function qn(k, d, lo, hi) { var v = Number(Q.get(k)); return isFinite(v) && v > 0 ? Math.min(hi, Math.max(lo, v)) : d; }
@@ -343,6 +410,7 @@ var CFG = {
   home: qn("home", 30, 8, 900), slide: qn("slide", 12, 5, 120), max: qn("n", 8, 1, 16), idle: qn("idle", 90, 20, 900),
   games: (Q.get("games") || "").toLowerCase().split(",").filter(Boolean),
   tz: okTz(Q.get("tz")), sound: Q.get("sound") === "1", pip: Q.get("pip") !== "0",
+  autolive: Q.get("autolive") !== "0", livesound: Q.get("livesound") === "1",
   feed: Q.get("feed") && /^(\.\.?\/|\/)[\w./-]+\.json$/.test(Q.get("feed")) ? Q.get("feed") : "../feed.json",
   clocks: (Q.get("clocks") || "").split(",").map(function (s) { var p = s.split(":"); return p.length === 2 && okTz(p[1]) ? { n: p[0].slice(0, 14), z: p[1] } : null; }).filter(Boolean).slice(0, 3)
 };
@@ -407,6 +475,23 @@ function dayLabel(m) {
   if (dd > 1 && dd < 7) { var d = startOf(m) || new Date(keyUTC(k) + 432e5); return up(fmt(d, { weekday: "short" })).slice(0, 3); }
   return ddmon(k);
 }
+function dateFlap(m) { var k = mKey(m); if (!k) return "TBA"; var p = k.split("-"); return p[2] + " " + MON[Number(p[1]) - 1]; }
+function tzAbbr(d) {
+  try { var o = { timeZoneName: "short" }; if (CFG.tz) o.timeZone = CFG.tz; var parts = new Intl.DateTimeFormat("en-US", o).formatToParts(d || new Date());
+    for (var i = 0; i < parts.length; i++) if (parts[i].type === "timeZoneName") return parts[i].value.toUpperCase(); } catch (e) {}
+  return "";
+}
+function whenLine(m) { var d = startOf(m); return d ? up(fmt(d, { weekday: "short", day: "numeric", month: "short" })).replace(",", "") + " \u00b7 " + hhmm(d) + " " + tzAbbr(d) : (mKey(m) ? dateFlap(m) : "TIME TBA"); }
+function startsIn(m) {
+  if (airing(m)) return "LIVE NOW";
+  var d = startOf(m); if (!d) return "TBA";
+  var ms = d.getTime() - Date.now();
+  if (ms < 10 * 6e4) return "STARTING";
+  var u = untilParts(ms);
+  if (ms < 36e5) return u.m + " MIN";
+  if (ms < 864e5) return u.h + "H " + pad2(u.m) + "M";
+  return Math.min(99, u.d) + "D " + u.h + "H";
+}
 function longDate(m) { var d = startOf(m); var k = mKey(m); if (!k) return ""; var dt = d || new Date(keyUTC(k) + 432e5); var o = { weekday: "short", day: "numeric", month: "short" }; if (!d) o.timeZone = "UTC"; return up(d ? fmt(dt, o) : new Intl.DateTimeFormat("en-GB", o).format(dt)); }
 function untilParts(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 }; }
 function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -443,6 +528,7 @@ function media(x) {
   if (h === "youtube.com" || h === "youtube-nocookie.com") {
     if (p[0] === "watch") id = url.searchParams.get("v");
     else if (["live", "embed", "shorts", "v"].indexOf(p[0]) >= 0) id = p[1];
+    else if (p[0] === "channel" && /^UC[\w-]{22}$/.test(p[1] || "")) return { k: "ytc", id: p[1], url: u, short: u, label: label };
   } else if (h === "youtu.be") id = p[0];
   if (id && /^[\w-]{11}$/.test(id)) return { k: "yt", id: id, t: secs(url.searchParams.get("t") || url.searchParams.get("start")), url: u, short: "https://youtu.be/" + id + (secs(url.searchParams.get("t")) ? "?t=" + secs(url.searchParams.get("t")) : ""), label: label };
   if (h === "twitch.tv") {
@@ -451,9 +537,37 @@ function media(x) {
   }
   return { k: "link", url: u, short: u, label: label, host: h };
 }
-function playable(v) { return !!v && (v.k === "yt" || v.k === "twv" || v.k === "twc") && !(bad[v.k + v.id] && Date.now() - bad[v.k + v.id] < 864e5); }
+function playable(v) { return !!v && (v.k === "yt" || v.k === "twv" || v.k === "twc" || v.k === "ytc") && !(bad[v.k + v.id] && Date.now() - bad[v.k + v.id] < 864e5); }
 var bad = sget("bad", {});
 function markBad(v) { if (!v) return; bad[v.k + v.id] = Date.now(); var ks = Object.keys(bad); if (ks.length > 60) delete bad[ks[0]]; sset("bad", bad); }
+function embedUrl(v, sound) {
+  var host = encodeURIComponent(location.hostname);
+  if (v.k === "twc") return "https://player.twitch.tv/?channel=" + encodeURIComponent(v.id) + "&parent=" + host + "&autoplay=true&muted=" + (sound ? "false" : "true");
+  if (v.k === "twv") return "https://player.twitch.tv/?video=v" + v.id + (v.t ? "&time=" + v.t + "s" : "") + "&parent=" + host + "&autoplay=true&muted=" + (sound ? "false" : "true");
+  var q = "autoplay=1&mute=" + (sound ? 0 : 1) + "&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3";
+  if (v.k === "ytc") return "https://www.youtube.com/embed/live_stream?channel=" + v.id + "&" + q;
+  return "https://www.youtube.com/embed/" + v.id + "?" + q + (v.t ? "&start=" + v.t : "");
+}
+function frame(v, sound, cls) { return '<iframe' + (cls ? ' class="' + cls + '"' : "") + ' tabindex="-1" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="' + esc(embedUrl(v, sound)) + '"></iframe>'; }
+function streamName(v) { return !v ? "" : v.k === "twc" ? "twitch.tv/" + v.id : v.k === "ytc" || v.k === "yt" ? "YouTube" : v.k === "twv" ? "Twitch" : (v.host || ""); }
+
+/* ---------- what's on right now: live matches, plus calendar games whose start time has passed and that have a stream ---------- */
+function airing(m) { if (m.status === "live") return true; if (m.status !== "upcoming") return false; var d = startOf(m), s = media(m.stream); if (!d || !playable(s) || s.k === "twv") return false; var t = Date.now() - d.getTime(); return t > -2 * 6e4 && t < ((m.bo || 3) + 1) * 36e5; }
+function onAir() { return liveL().concat(upL().filter(airing)); }
+function liveCand() { var a = onAir(); for (var i = 0; i < a.length; i++) { var s = media(a[i].stream); if (playable(s) && s.k !== "twv") return a[i]; } return null; }
+
+/* ---------- official game logos: drop PNGs into public/logos/ and they show up ---------- */
+var LOGO = {}, logoT = 0;
+function logoTag(m, cls) { var g = gkey(m); return LOGO[g] === true ? '<img class="' + cls + '" alt="" src="../logos/' + g + '.png">' : ""; }
+function loadLogos() {
+  allL().forEach(function (m) {
+    var g = gkey(m); if (g === "other" || g in LOGO) return;
+    LOGO[g] = null; var im = new Image();
+    im.onload = function () { LOGO[g] = true; clearTimeout(logoT); logoT = setTimeout(function () { if (view === "home" && mode !== "player") { renderBoards(""); pipCaption(); } }, 500); };
+    im.onerror = function () { LOGO[g] = false; };
+    im.src = "../logos/" + g + ".png";
+  });
+}
 function mediaSet(m) {
   var s = { hl: media(m.highlights), vod: media(m.vod), stream: media(m.stream), games: [] };
   (m.games || []).forEach(function (g, i) { var v = media(g.vod); if (v) s.games.push({ n: i + 1, v: v }); });
@@ -523,24 +637,24 @@ var nav = [], focus = 0, onPip = false, arrStart = 0, ARR_ROWS = 7, DEP_ROWS = 4
 var spotId = null, btns = [], bfocus = 0, spotMatch = null;
 
 /* ---------- home board ---------- */
+function siClass(m) { var t = startsIn(m); return t === "LIVE NOW" ? "live blink" : t === "STARTING" ? "board blink" : t === "TBA" ? "tba" : /MIN$/.test(t) ? "soon" : "ontime"; }
 function depRow(m, r, blank) {
   var k = kind(m), live = k === "live", d = startOf(m);
-  var soon = d && d.getTime() - Date.now() < 36e5 && d.getTime() > Date.now() - 36e5;
-  var rm = live ? ["LIVE NOW", "live blink"] : !d ? ["TBA", "tba"] : soon ? ["BOARDING", "board blink"] : ["ON TIME", "ontime"];
-  var st = media(m.stream), gate = st ? (st.k === "twc" || st.k === "twv" ? "Twitch" : st.k === "yt" ? "YouTube" : (st.host || "").split(".")[0]) : "—";
+  var rm = [startsIn(m), siClass(m)];
+  var st = media(m.stream), gate = st ? (st.k === "twc" || st.k === "twv" ? "Twitch" : st.k === "yt" || st.k === "ytc" ? "YouTube" : (st.host || "").split(".")[0]) : "—";
   return '<div class="row' + (focusId() === m.id ? " focus" : "") + '" data-r="' + r + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '" data-act="open">' +
-    '<span class="bar"></span>' + flap(live ? "LIVE" : dayLabel(m), 5, "", "", blank) + flap(live ? center(m.tl + "-" + m.op, 5) : d ? hhmm(d) : "--:--", 5, live ? "rm live" : "", "", blank) +
+    '<span class="bar"></span>' + flap(dateFlap(m), 6, "", "", blank) + flap(live ? center(m.tl + "-" + m.op, 5) : d ? hhmm(d) : "--:--", 5, live ? "rm live" : "", "", blank) +
     flap(gcode(m), 5, "gc", "", blank) +
-    '<span class="vs"><b>VS ' + esc(m.opp || "TBD") + '</b><small>' + esc(eventLine(m)) + '</small></span>' +
-    '<span class="gate">' + esc(gate) + '</span>' + flap(rm[0], 8, "rm " + rm[1], "", blank) + "</div>";
+    '<span class="vs' + (LOGO[gkey(m)] === true ? " hl" : "") + '">' + logoTag(m, "lgo") + '<b>VS ' + esc(m.opp || "TBD") + '</b><small>' + esc(eventLine(m)) + '</small></span>' +
+    '<span class="gate">' + esc(gate) + '</span>' + flap(rm[0], 8, "rm si " + rm[1], "", blank) + "</div>";
 }
 function arrRow(m, r, blank, feat) {
   var k = kind(m), title = k === "win" && m.title;
   var rm = title ? ["CHAMPIONS", "champ"] : k === "win" ? ["WON", "won"] : k === "loss" ? ["LOST", "lost"] : ["DRAW", "draw"];
   var key = mKey(m);
   return '<div class="row' + (title ? " title" : "") + (feat ? " feat" : "") + (focusId() === m.id ? " focus" : "") + '" data-r="' + r + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '" data-act="open">' +
-    '<span class="bar"></span>' + flap(key ? ddmon(key) : "", 5, "", "", blank) + flap(gcode(m), 5, "gc", "", blank) +
-    '<span class="vs"><b>VS ' + esc(m.opp || "?") + (feat ? '<em class="tagx">ON SCREEN</em>' : "") + '</b><small>' + esc(eventLine(m)) + '</small></span>' +
+    '<span class="bar"></span>' + flap(key ? dateFlap(m) : "", 6, "", "", blank) + flap(gcode(m), 5, "gc", "", blank) +
+    '<span class="vs' + (LOGO[gkey(m)] === true ? " hl" : "") + '">' + logoTag(m, "lgo") + '<b>VS ' + esc(m.opp || "?") + (feat ? '<em class="tagx">ON SCREEN</em>' : "") + '</b><small>' + esc(eventLine(m)) + '</small></span>' +
     flap(center(m.tl + "-" + m.op, 5), 5, rm[1] === "lost" || rm[1] === "draw" ? "rm lost" : "rm won", "", blank) + flap(rm[0], 9, "rm " + rm[1], "", blank) + "</div>";
 }
 function buildNav() {
@@ -555,20 +669,22 @@ function renderBoards(anim) {
   if (focusId()) { var fi = focus - depCount(); if (fi >= 0) { if (fi < arrStart) arrStart = fi; if (fi >= arrStart + ARR_ROWS) arrStart = fi - ARR_ROWS + 1; } }
   arrStart = Math.max(0, Math.min(arrStart, Math.max(0, arr.length - ARR_ROWS)));
   var blank = anim === "all";
-  $("#depRows").innerHTML = deps.length ? deps.map(function (m, i) { return depRow(m, i, blank); }).join("") : '<div class="empty">NO DEPARTURES SCHEDULED</div>';
+  $("#depRows").innerHTML = deps.length ? deps.map(function (m, i) { return depRow(m, i, blank); }).join("") : '<div class="empty">NO GAMES ON THE CALENDAR YET</div>';
   $("#arrRows").innerHTML = arr.length ? arr.slice(arrStart, arrStart + ARR_ROWS).map(function (m, i) { return arrRow(m, i + deps.length, blank, m.id === featId); }).join("") : '<div class="empty">NO RECENT RESULTS</div>';
   $("#arrPg").textContent = arr.length > ARR_ROWS ? (arrStart + 1) + "–" + Math.min(arr.length, arrStart + ARR_ROWS) + " OF " + arr.length : "";
   if (blank) { scramble($("#depRows"), 110); scramble($("#arrRows"), 110); }
+  var tz = tzAbbr(); $("#timeCol").textContent = tz ? "TIME \u00b7 " + tz : "TIME"; $("#tzNote").textContent = tz ? "TIMES IN " + tz : "";
   renderSide();
 }
+function nextUp() { return upL().filter(function (m) { return !airing(m); })[0]; }
 function renderSide() {
-  var nx = upL()[0];
+  var nx = nextUp();
   if (nx) {
     var d = startOf(nx);
     $("#next").setAttribute("data-game", gkey(nx));
-    $("#next").innerHTML = '<div class="who"><span class="chip">' + esc(gcode(nx)) + '</span>VS ' + esc(nx.opp || "TBD") + '</div><div class="ev">' + esc(eventLine(nx)) + '</div>' +
+    $("#next").innerHTML = '<div class="who">' + (logoTag(nx, "lgs") || '<span class="chip">' + esc(gcode(nx)) + '</span>') + 'VS ' + esc(nx.opp || "TBD") + '</div><div class="ev">' + esc(eventLine(nx)) + '</div>' +
       (d ? '<div class="cd" id="cd"><div>' + flap("00", 2, "", "md") + '<small id="cdA">DAYS</small></div><div>' + flap("00", 2, "", "md") + '<small id="cdB">HRS</small></div><div>' + flap("00", 2, "", "md") + '<small id="cdC">MIN</small></div></div>' : '<div class="ev" style="margin-top:20px">START TIME TO BE ANNOUNCED</div>');
-    $("#nextWhen").textContent = d ? dayLabel(nx) + " " + hhmm(d) : "";
+    $("#nextWhen").textContent = d ? whenLine(nx) : "";
     tickCountdown(true);
   } else { $("#next").innerHTML = '<div class="nonext">NO MATCHES ON THE CALENDAR YET</div>'; $("#nextWhen").textContent = ""; }
   var last = recL().slice(0, 10), w = 0, l = 0;
@@ -577,7 +693,7 @@ function renderSide() {
   $("#formRec").textContent = last.length ? w + "W – " + l + "L · LAST " + last.length : "";
 }
 function tickCountdown(force) {
-  var nx = upL()[0], cd = $("#cd"); if (!nx || !cd) return;
+  var nx = nextUp(), cd = $("#cd"); if (!nx || !cd) return;
   var d = startOf(nx); if (!d) return;
   var ms = d.getTime() - Date.now(), u = untilParts(ms), g = $$(".fl", cd);
   var vals = u.d > 0 ? [pad2(Math.min(99, u.d)), pad2(u.h), pad2(u.m)] : [pad2(u.h), pad2(u.m), pad2(u.s)];
@@ -589,8 +705,8 @@ function tickCountdown(force) {
 
 /* ---------- header, footer ---------- */
 function renderPill() {
-  var lv = liveL()[0], pill = $("#pill");
-  if (lv) { pill.className = "pill live"; $("#pillText").textContent = "LIVE NOW · " + up(gname(lv)) + " VS " + up(lv.opp) + " · " + lv.tl + "–" + lv.op; return; }
+  var lv = onAir()[0], pill = $("#pill");
+  if (lv) { pill.className = "pill live"; $("#pillText").textContent = "LIVE NOW · " + up(gname(lv)) + " VS " + up(lv.opp || "TBD") + (lv.status === "live" ? " · " + lv.tl + "–" + lv.op : ""); return; }
   pill.className = "pill";
   var t = recL().filter(function (m) { return kind(m) === "win" && m.title; })[0], r = recL()[0];
   $("#pillText").textContent = t && Date.now() - stamp(t) < 21 * 864e5 ? "CHAMPIONS · " + up(gname(t)) + " · " + up(t.event) : r ? "LATEST · " + up(gname(r)) + " · " + (kind(r) === "win" ? "WON " : kind(r) === "loss" ? "LOST " : "") + r.tl + "–" + r.op + " VS " + up(r.opp) : "TEAM LIQUID MATCH CENTER";
@@ -599,18 +715,22 @@ var clkLast = "";
 function tickClock() {
   var now = new Date(), t = hhmm(now);
   if (!$("#clk").firstChild) $("#clk").innerHTML = flap(t, 5, "", "lg");
-  if (t !== clkLast) { setFlap($("#clk .fl"), t, 0, false, 3); clkLast = t; }
+  if (t !== clkLast) {
+    setFlap($("#clk .fl"), t, 0, false, 3); clkLast = t;
+    $$("#depRows .row").forEach(function (row) { var m = byId(row.getAttribute("data-id")), el = $(".si", row); if (!m || !el) return; var v = startsIn(m); if (el.getAttribute("data-v") !== v) { el.className = "fl rm si " + siClass(m); setFlap(el, v, 0, false, 3); } });
+    if ($("#lclk")) $("#lclk").textContent = t;
+  }
   $("#date").textContent = up(fmt(now, { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
   $("#clocks").textContent = CFG.clocks.map(function (c) { return up(c.n) + " " + hhmm(now, c.z); }).join("  ·  ");
 }
 function renderTicker() {
   var items = [];
-  liveL().forEach(function (m) { items.push("<b>LIVE NOW</b> " + esc(gname(m)) + " vs " + esc(m.opp) + " · " + m.tl + "–" + m.op + (m.now ? " · " + esc(m.now) : "")); });
+  onAir().forEach(function (m) { items.push("<b>LIVE NOW</b> " + esc(gname(m)) + " vs " + esc(m.opp || "TBD") + (m.status === "live" ? " · " + m.tl + "–" + m.op + (m.now ? " · " + esc(m.now) : "") : " · " + esc(streamName(media(m.stream))))); });
   recL().slice(0, 8).forEach(function (m) {
     var k = kind(m);
     items.push("<b>" + esc(gname(m)) + "</b> " + (k === "win" ? (m.title ? "Champions! " : "Won ") : k === "loss" ? "Lost " : "Drew ") + m.tl + "–" + m.op + " vs " + esc(m.opp) + " · " + esc(m.event || "") + (m.note ? " — " + esc(trim(m.note, 140)) : ""));
   });
-  upL().slice(0, 3).forEach(function (m) { var d = startOf(m); items.push("<b>NEXT UP</b> " + esc(gname(m)) + " vs " + esc(m.opp || "TBD") + (d ? " · " + dayLabel(m) + " " + hhmm(d) : "")); });
+  upL().filter(function (m) { return !airing(m); }).slice(0, 3).forEach(function (m) { items.push("<b>UP NEXT</b> " + esc(gname(m)) + " vs " + esc(m.opp || "TBD") + " · " + esc(whenLine(m))); });
   if (!items.length) items.push("<b>TEAM LIQUID</b> Match center");
   var html = items.join("<i></i>") + "<i></i>", el = $("#tick");
   if (el.getAttribute("data-h") === html) return;
@@ -619,7 +739,8 @@ function renderTicker() {
   setTimeout(function () { var w = el.scrollWidth / 2; el.style.animation = "marquee " + Math.max(30, Math.round(w / 85)) + "s linear infinite"; }, 50);
 }
 function renderKeys() {
-  var k = mode === "game" ? [["◀▶", "CHOOSE"], ["OK", "PLAY"], ["▲▼", "OTHER GAMES"], ["BACK", "BOARD"]]
+  var k = mode === "live" ? [["OK", L.sound ? "SOUND OFF" : "SOUND ON"], ["BACK", "SCORES BOARD"]]
+    : mode === "game" ? [["◀▶", "CHOOSE"], ["OK", "PLAY"], ["▲▼", "OTHER GAMES"], ["BACK", "BOARD"]]
     : mode === "browse" ? [["▲▼", "CHOOSE"], ["OK", "OPEN"], ["▶", "VIDEO"], ["BACK", "EXIT"]]
     : [["OK", "PICK A GAME"], ["▲▼", "BROWSE"]];
   $("#keys").innerHTML = k.map(function (x) { return "<kbd>" + x[0] + "</kbd><span>" + x[1] + "</span>"; }).join("");
@@ -647,7 +768,7 @@ function loadYT() {
 }
 function pipCands() {
   var out = [];
-  liveL().forEach(function (m) { var s = media(m.stream); if (playable(s) && (s.k === "yt" || s.k === "twc")) out.push({ m: m, v: s, live: true }); });
+  onAir().forEach(function (m) { var s = media(m.stream); if (playable(s) && s.k !== "twv") out.push({ m: m, v: s, live: true }); });
   recL().forEach(function (m) { var h = media(m.highlights); if (playable(h) && h.k === "yt") out.push({ m: m, v: h }); });
   return out.slice(0, 12);
 }
@@ -673,7 +794,7 @@ function pipCaption() {
   var m = c.m; card.setAttribute("data-game", gkey(m));
   $("#pipHead").innerHTML = c.live ? '<span class="live">● LIVE NOW</span>' : "NOW SHOWING";
   $("#pipRight").textContent = c.live ? up(c.v.k === "twc" ? "Twitch" : "YouTube") : "HIGHLIGHTS";
-  cap.innerHTML = '<b><span class="chip">' + esc(gcode(m)) + "</span>TL " + m.tl + "–" + m.op + " " + esc(m.opp) + "</b><span>" + esc(eventLine(m)) + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>";
+  cap.innerHTML = "<b>" + (logoTag(m, "lgs") || '<span class="chip">' + esc(gcode(m)) + "</span>") + (m.status === "upcoming" ? "TL VS " : "TL " + m.tl + "–" + m.op + " ") + esc(m.opp || "TBD") + "</b><span>" + esc(eventLine(m)) + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>";
 }
 function pipStill() {
   if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
@@ -688,14 +809,14 @@ function pipPlay(advance) {
   if (view !== "home" || mode === "player") return;
   if (!c || !CFG.pip) return pipStill();
   var box = $("#pip"), tw0 = $("iframe.tw", box);
-  if (c.v.k === "twc" && tw0 && tw0.getAttribute("data-ch") === c.v.id) return;
+  if ((c.v.k === "twc" || c.v.k === "ytc") && tw0 && tw0.getAttribute("data-ch") === c.v.id) return;
   $$(".still,.noart,.shade,iframe.tw", box).forEach(function (n) { n.parentNode.removeChild(n); });
   var tag = $(".tag", box); if (!tag) { box.insertAdjacentHTML("beforeend", '<span class="tag"></span>'); tag = $(".tag", box); }
   tag.className = "tag" + (c.live ? " live" : ""); tag.textContent = c.live ? "● LIVE" : up(gname(c.m)) + " HIGHLIGHTS";
-  if (c.v.k === "twc") {
+  if (c.v.k === "twc" || c.v.k === "ytc") {
     if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
     $("#pipv").style.visibility = "hidden";
-    box.insertAdjacentHTML("afterbegin", '<iframe class="tw" tabindex="-1" allow="autoplay" data-ch="' + esc(c.v.id) + '" src="https://player.twitch.tv/?channel=' + encodeURIComponent(c.v.id) + "&parent=" + encodeURIComponent(location.hostname) + '&muted=true&autoplay=true"></iframe>');
+    box.insertAdjacentHTML("afterbegin", frame(c.v, false, "tw").replace("<iframe", '<iframe data-ch="' + esc(c.v.id) + '"'));
     P.playingId = "tw" + c.v.id; return;
   }
   $("#pipv").style.visibility = "visible";
@@ -724,7 +845,7 @@ function pipPause() {
 /* ---------- spotlight / game page ---------- */
 function buildBtns(m) {
   var s = mediaSet(m), b = [];
-  if (kind(m) === "live" && playable(s.stream)) b.push({ t: "Watch live", v: s.stream, what: "Live stream" });
+  if (airing(m) && playable(s.stream) && s.stream.k !== "twv") b.push({ t: "Watch live", v: s.stream, what: "Live stream" });
   if (playable(s.hl)) b.push({ t: "Highlights", v: s.hl, what: "Highlights" });
   if (playable(s.vod)) b.push({ t: "Full VOD", v: s.vod, what: "Full VOD" });
   s.games.forEach(function (g) { if (playable(g.v) && b.length < 5) b.push({ t: "G" + g.n, v: g.v, what: "Game " + g.n + " VOD" }); });
@@ -733,13 +854,14 @@ function buildBtns(m) {
 }
 function spotHTML(m, interactive) {
   var k = kind(m), g = gkey(m), s = mediaSet(m), d = startOf(m), title = k === "win" && m.title;
-  var stat = k === "live" ? flap("LIVE NOW", 8, "rm live blink", "md") : k === "up" ? flap(d ? "DEPARTS " + dayLabel(m) : "TBA", d ? 13 : 3, "rm ontime", "md")
-    : flap(title ? "CHAMPIONS" : k === "win" ? "ARRIVED WON" : k === "loss" ? "ARRIVED LOST" : "DRAW", title ? 9 : k === "loss" ? 12 : 11, "rm " + (title ? "champ" : k === "win" ? "won" : "lost"), "md");
+  var si = k === "up" ? startsIn(m) : "", sTxt = si === "LIVE NOW" || si === "STARTING" || si === "TBA" ? si : "STARTS IN " + si;
+  var stat = k === "live" ? flap("LIVE NOW", 8, "rm live blink", "md") : k === "up" ? flap(sTxt, sTxt.length, "rm " + siClass(m), "md")
+    : flap(title ? "CHAMPIONS" : k === "win" ? "WON" : k === "loss" ? "LOST" : "DRAW", title ? 9 : 4, "rm " + (title ? "champ" : k === "win" ? "won" : "lost"), "md");
   var wide = m.tl > 9 || m.op > 9, nmW = wide ? ' style="width:230px"' : "";
   var opp = esc(m.opp || "TBD"), oppSize = (m.opp || "").length > 16 ? 34 : (m.opp || "").length > 11 ? 40 : 46;
   var score = k === "up"
     ? '<div class="score"><span class="nm op" style="width:auto">TEAM LIQUID</span><span class="vsx">VS</span><span class="nm tl" style="width:auto;margin-left:0;font-size:' + oppSize + 'px">' + opp + "</span></div>" +
-      (d ? '<div class="score" style="margin-top:22px">' + flap(hhmm(d), 5, "", "xl") + "</div>" : "")
+      (d ? '<div class="score" style="margin-top:22px">' + flap(hhmm(d), 5, "", "xl") + '<span class="tz">' + esc(tzAbbr(d)) + "</span></div>" : "")
     : '<div class="score"><span class="nm op"' + nmW + '>TEAM LIQUID</span>' + flap(String(m.tl), String(m.tl).length, "", "xl") + '<span class="dash">–</span>' + flap(String(m.op), String(m.op).length, "", "xl") + '<span class="nm tl" style="font-size:' + oppSize + "px" + (wide ? ";width:230px" : "") + '">' + opp + "</span></div>";
   var gms = (m.games || []).slice(0, 7).map(function (x, i) {
     var w = x.w === "tl", sc = x.tl != null && x.op != null ? num(x.tl) + "–" + num(x.op) : w ? "WIN" : x.w === "op" ? "LOSS" : "—";
@@ -753,8 +875,9 @@ function spotHTML(m, interactive) {
   };
   var look = m.lookAt && m.lookAt[0];
   var mediaRows = k === "up"
-    ? '<div class="mr"><span class="k">GATE</span><span class="ic y">▶</span><span class="v">' + (s.stream ? esc(s.stream.k === "twc" ? "twitch.tv/" + s.stream.id : hostName(s.stream.url)) + "<small>Stream opens when the match starts</small>" : "Stream not announced yet") + "</span></div>" +
-      '<div class="mr"><span class="k">EVENT</span><span class="ic y">i</span><span class="v">' + esc(m.event || "") + "<small>" + esc(m.stage || "") + "</small></span></div>"
+    ? '<div class="mr"><span class="k">WHEN</span><span class="ic y">◷</span><span class="v">' + esc(whenLine(m)) + "<small>" + esc(startsIn(m) === "TBA" ? "Start time to be announced" : "Starts in " + startsIn(m).toLowerCase()) + "</small></span></div>" +
+      '<div class="mr"><span class="k">WATCH ON</span><span class="ic y">▶</span><span class="v">' + (s.stream ? esc(s.stream.k === "twc" ? "twitch.tv/" + s.stream.id : hostName(s.stream.url)) + "<small>Stream opens when the match starts</small>" : "Stream not announced yet") + "</span></div>" +
+""
     : (k === "live" ? mrow("LIVE", s.stream, "No stream link yet") : "") +
       mrow("HIGHLIGHTS", s.hl, "No YouTube highlights found" + (look ? "<small>Best place to look: " + esc(look.label) + "</small>" : "")) +
       mrow("FULL VOD", s.vod, "No full VOD found" + (look ? "<small>Best place to look: " + esc(look.label) + "</small>" : "")) +
@@ -765,8 +888,8 @@ function spotHTML(m, interactive) {
   var acts;
   if (interactive) acts = '<div class="acts" id="acts">' + btns.map(function (b, i) { return '<button class="act' + (i === bfocus ? " focus" : "") + '" data-act="btn" data-i="' + i + '">' + (b.back ? "" : '<span class="tri"></span>') + esc(b.t) + "</button>"; }).join("") + "</div>";
   else acts = '<div class="acts"><span class="hint">' + (buildBtns(m).length > 1 ? "PRESS <kbd>OK</kbd> TO WATCH ON THIS SCREEN" : "PRESS <kbd>OK</kbd> FOR DETAILS") + "</span></div>";
-  return '<div class="sbg"></div><svg class="motif" viewBox="0 0 200 200" aria-hidden="true">' + (MOTIF[g] || MOTIF.other) + '</svg><div class="wm">' + esc(gname(m)) + "</div>" +
-    '<div class="sl"><div class="st"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crestG" xlink:href="#crestG"/></svg><div><div class="gname">' + esc(gname(m)) + '</div><div class="stat">' + stat + "</div></div></div>" + score +
+  return '<div class="sbg"></div>' + (LOGO[g] === true ? logoTag(m, "biglogo") : '<svg class="motif" viewBox="0 0 200 200" aria-hidden="true">' + (MOTIF[g] || MOTIF.other) + "</svg>") + '<div class="wm">' + esc(gname(m)) + "</div>" +
+    '<div class="sl"><div class="st"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crestG" xlink:href="#crestG"/></svg><div><div class="gname">' + logoTag(m, "glogo") + esc(gname(m)) + '</div><div class="stat">' + stat + "</div></div></div>" + score +
     '<div class="sev">' + esc(eventLine(m)) + (mKey(m) ? " <em>· " + esc(longDate(m)) + "</em>" : "") + "</div>" +
     (m.note ? '<p class="note">' + esc(m.note) + "</p>" : "") + (gms ? '<div class="gms">' + gms + "</div>" : "") + "</div>" +
     '<div class="sr"><div class="thumb">' + (th ? '<img alt="" src="' + esc(th) + '">' + (buildBtns(m).length > 1 ? '<span class="playb"></span>' : "") : '<div class="noart"><svg viewBox="-3 -3 106 120"><use href="#crestG" xlink:href="#crestG"/></svg></div>') + "</div>" +
@@ -778,13 +901,13 @@ function showSpot(m, interactive, dur) {
   spotMatch = m; spotId = m.id;
   if (interactive) { btns = buildBtns(m); if (bfocus >= btns.length) bfocus = 0; }
   var el = $("#spot"); el.setAttribute("data-game", gkey(m)); el.innerHTML = spotHTML(m, interactive);
-  if (view !== "spot") { view = "spot"; $("#home").classList.remove("on"); el.classList.add("on"); pipPause(); }
+  if (view !== "spot") { leaveLive(); view = "spot"; $("#home").classList.remove("on"); el.classList.add("on"); pipPause(); }
   scramble(el, 0);
   var pr = $("#prog");
   if (pr && dur) { pr.style.transition = "none"; pr.style.width = "0"; setTimeout(function () { pr.style.transition = "width " + dur + "ms linear"; pr.style.width = "100%"; }, 60); }
 }
 function showHome(anim) {
-  var was = view; view = "home";
+  leaveLive(); view = "home";
   $("#spot").classList.remove("on"); $("#home").classList.add("on");
   renderBoards(anim ? "all" : "");
   pipPlay(false);
@@ -800,12 +923,14 @@ function cycle() {
 function attract() {
   mode = "attract"; onPip = false; clearTimeout(A.t); A.i = -1;
   $("#pipCard").classList.remove("focus");
+  if (CFG.autolive && liveCand()) return goLive();
   showHome(true); renderKeys();
   A.t = setTimeout(stepAttract, CFG.home * 1000);
   maybeReload();
 }
 function stepAttract() {
   if (mode !== "attract") return;
+  if (CFG.autolive && liveCand()) return goLive();
   var c = cycle(); A.i++;
   if (A.i >= c.length) { A.i = -1; showHome(true); A.t = setTimeout(stepAttract, CFG.home * 1000); maybeReload(); return; }
   var dur = CFG.slide * 1000 * (kind(c[A.i]) === "up" ? 0.75 : 1);
@@ -835,6 +960,7 @@ document.addEventListener("keydown", function (e) {
   e.preventDefault(); lastKey = Date.now(); document.body.classList.remove("pointer");
   if (!$("#cel").hidden) { closeCel(); return; }
   if (mode === "player") return playerKey(k);
+  if (mode === "live") return liveKey(k);
   if (mode === "attract") {
     clearTimeout(A.t);
     if (view === "spot" && spotMatch && (k === "ok" || k === "play")) return openGame(spotMatch);
@@ -902,7 +1028,80 @@ setInterval(function () {
   var idle = Date.now() - lastKey;
   if ((mode === "browse" || mode === "game") && idle > CFG.idle * 1000) attract();
   if (mode === "player" && F.paused && idle > 300000) closePlayer();
+  if (mode === "attract" && CFG.autolive && $("#cel").hidden && liveCand()) goLive();
+  if (mode === "live" && !byIdAir(L.id)) { if (liveCand()) goLive(); else attract(); }
 }, 5000);
+
+/* ---------- live: the stream full screen, scores and updates down the side ---------- */
+var L = { id: null, sound: false, log: [], src: "" };
+function byIdAir(id) { var a = onAir(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function goLive() {
+  var m = liveCand(); if (!m) return;
+  clearTimeout(A.t); mode = "live"; onPip = false; pipPause();
+  if (L.id !== m.id) { L.id = m.id; L.sound = CFG.livesound; }
+  view = "live"; $("#home").classList.remove("on"); $("#spot").classList.remove("on"); $("#live").classList.add("on");
+  renderLive(true); renderKeys();
+}
+function liveVideo(m) {
+  var v = media(m.stream), box = $("#lvv"); if (!box || !v) return;
+  var url = embedUrl(v, L.sound); if (L.src === url) return;
+  L.src = url; box.innerHTML = '<div class="wait">LOADING THE STREAM\u2026</div>' + frame(v, L.sound);
+}
+function nextLine(m) { var n = upL().filter(function (x) { return x.id !== m.id && !airing(x); })[0]; return n ? gname(n) + " vs " + (n.opp || "TBD") + " \u00b7 " + whenLine(n) : "Nothing else scheduled yet"; }
+function renderLive(full) {
+  var m = byIdAir(L.id) || liveCand(); if (!m) return attract();
+  if (m.id !== L.id) { L.id = m.id; L.sound = CFG.livesound; full = true; }
+  var el = $("#live"), live = m.status === "live", v = media(m.stream), d = startOf(m);
+  el.setAttribute("data-game", gkey(m));
+  if (full || !$("#lvv")) { el.innerHTML = '<div class="lvv" id="lvv"></div><aside class="rail" id="rail"></aside><div class="lbot" id="lbot"></div>'; L.src = ""; }
+  liveVideo(m);
+  var score = live
+    ? '<div class="sbug"><div class="ln tl"><span class="nm">TEAM LIQUID</span>' + flap(String(m.tl), String(m.tl).length, "", "lg") + '</div><div class="ln op"><span class="nm">' + esc(m.opp || "TBD") + "</span>" + flap(String(m.op), String(m.op).length, "", "lg") + "</div></div>"
+    : '<div class="sbug"><div class="vsx"><b>TEAM LIQUID</b><span>VS</span><b>' + esc(m.opp || "TBD") + "</b></div></div>";
+  $("#rail").innerHTML = '<div class="rtop"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg><b>TEAM LIQUID</b><span class="lp"><i></i>LIVE</span></div>' +
+    '<div class="rgame">' + logoTag(m, "") + esc(gname(m)) + "</div>" + score +
+    '<div class="rnow">' + esc(live ? (m.now || "Series in progress") : d ? "Started " + hhmm(d) + " " + tzAbbr(d) : "On now") + "</div>" +
+    '<div class="rev">' + esc(eventLine(m)) + "</div>" +
+    '<div class="rfeed"><div class="rscroll" id="rscroll"></div></div>' +
+    '<div class="rhint"><kbd>OK</kbd><span>' + (L.sound ? "SOUND OFF" : "SOUND ON") + "</span><kbd>BACK</kbd><span>SCORES</span></div>";
+  railFeed(m);
+  var gs = (m.games || []).slice(0, 7).map(function (x, i) {
+    var w = x.w === "tl", sc = x.tl != null && x.op != null ? num(x.tl) + "\u2013" + num(x.op) : (x.map || "");
+    return '<div class="g2' + (w ? " w" : x.w ? "" : " on") + '"><small>G' + (i + 1) + "</small><b>" + (x.w ? (w ? "W" : "L") : "NOW") + "</b><span>" + esc(sc) + "</span></div>";
+  }).join("");
+  $("#lbot").innerHTML = '<div class="w"><small>WATCHING</small><b>' + esc(streamName(v)) + "</b></div>" +
+    '<div class="gs">' + (gs || '<div class="w" style="width:auto"><small>UP NEXT</small><b>' + esc(nextLine(m)) + "</b></div>") + "</div>" +
+    '<div class="ck"><b id="lclk">' + hhmm(new Date()) + "</b><small>" + esc(tzAbbr()) + "</small></div>";
+  if (full) scramble($("#rail"), 0);
+}
+function railFeed(m) {
+  function it(sm, big, cls) { return '<div class="it' + (cls ? " " + cls : "") + '"><small>' + sm + "</small><b>" + big + "</b></div>"; }
+  var h = "";
+  var log = L.log.filter(function (x) { return Date.now() - x.at < 6 * 36e5; }).slice(-5).reverse();
+  if (log.length) h += '<div class="rsec">LIVE UPDATES</div>' + log.map(function (x) { return it(esc(x.t), esc(x.msg), "new"); }).join("");
+  var also = onAir().filter(function (x) { return x.id !== m.id; });
+  if (also.length) h += '<div class="rsec">ALSO LIVE</div>' + also.map(function (x) { return it(esc(gname(x)), "VS " + esc(x.opp || "TBD") + (x.status === "live" ? " <em>" + x.tl + "\u2013" + x.op + "</em>" : "")); }).join("");
+  var ups = upL().filter(function (x) { return x.id !== m.id && !airing(x); }).slice(0, 4);
+  if (ups.length) h += '<div class="rsec">UP NEXT</div>' + ups.map(function (x) { return it(esc(gname(x)) + " \u00b7 " + esc(whenLine(x)), "VS " + esc(x.opp || "TBD")); }).join("");
+  var rs = recL().slice(0, 6);
+  if (rs.length) h += '<div class="rsec">PAST RESULTS</div>' + rs.map(function (x) { var k = kind(x);
+    return it(esc(gname(x)) + " \u00b7 " + esc(dateFlap(x)), "<em" + (k === "win" ? "" : ' class="l"') + ">" + (k === "win" ? (x.title ? "CHAMPIONS" : "WON") : k === "loss" ? "LOST" : "DRAW") + " " + x.tl + "\u2013" + x.op + "</em> VS " + esc(x.opp)); }).join("");
+  var sc = $("#rscroll"); if (!sc) return;
+  sc.style.animation = "none"; sc.innerHTML = h;
+  setTimeout(function () {
+    var box = sc.parentNode, hgt = sc.scrollHeight;
+    if (box && hgt > box.clientHeight + 4) { sc.innerHTML = h + h; sc.style.animation = "railup " + Math.max(24, Math.round(hgt / 26)) + "s linear infinite"; }
+  }, 80);
+}
+function liveLog(e) {
+  L.log.push({ at: Date.now(), id: e.m.id, t: hhmm(new Date()) + " " + tzAbbr() + " \u00b7 " + gname(e.m), msg: msg(e) });
+  if (L.log.length > 30) L.log.shift();
+}
+function leaveLive() { var el = $("#live"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.innerHTML = ""; L.src = ""; }
+function liveKey(k) {
+  if (k === "ok" || k === "play") { L.sound = !L.sound; renderLive(false); renderKeys(); return; }
+  leaveLive(); mode = "browse"; buildNav(); focus = 0; showHome(false); renderKeys();
+}
 
 /* ---------- full-screen player ---------- */
 var F = { yt: null, ready: false, v: null, back: "game", poll: 0, hudT: 0, paused: false };
@@ -917,9 +1116,9 @@ function openPlayer(v, m, what, back) {
   $("#hudKeys").innerHTML = v.k === "yt" ? "OK PAUSE &nbsp;·&nbsp; &#9664; &#9654; 10 SEC &nbsp;·&nbsp; BACK CLOSE" : "BACK CLOSE";
   showHud(true);
   var tw = $("#twfull");
-  if (v.k === "twv" || v.k === "twc") {
+  if (v.k !== "yt") {
     $("#fullv").style.visibility = "hidden"; tw.hidden = false;
-    tw.src = "https://player.twitch.tv/?" + (v.k === "twv" ? "video=v" + v.id + (v.t ? "&time=" + v.t + "s" : "") : "channel=" + encodeURIComponent(v.id)) + "&parent=" + encodeURIComponent(location.hostname) + "&autoplay=true&muted=false";
+    tw.src = embedUrl(v, true);
     setTimeout(function () { $("#pLoad").hidden = true; }, 2500);
     return;
   }
@@ -998,7 +1197,7 @@ function diff(nf) {
   return out;
 }
 function handle(evs) {
-  var big = evs.filter(function (e) { return e.t === "title" || e.t === "win" || e.t === "live"; });
+  var big = evs.filter(function (e) { return e.t === "title" || e.t === "win" || (e.t === "live" && mode !== "live"); });
   evs.filter(function (e) { return big.indexOf(e) < 0; }).forEach(function (e) { announce(e); });
   big.sort(function (a, b) { return (b.t === "title") - (a.t === "title") || (b.t === "win") - (a.t === "win"); });
   if (big.length) { celQ.push(big[0]); big.slice(1).forEach(announce); flushCel(); }
@@ -1011,6 +1210,7 @@ function msg(e) {
 }
 var annT = 0;
 function announce(e) {
+  if (mode === "live") return; // shown in the side rail instead
   $("#annK").textContent = e.t === "live" ? "NOW LIVE" : e.t === "game" || e.t === "gameLoss" ? "LIVE UPDATE" : "FINAL";
   $("#annT").textContent = msg(e); $("#ann").classList.add("on");
   clearTimeout(annT); annT = setTimeout(function () { $("#ann").classList.remove("on"); }, 12000);
@@ -1038,7 +1238,8 @@ function closeCel() {
   cel.hidden = true; cel.innerHTML = ""; clearTimeout(celT);
   if (celQ.length) return flushCel();
   var a = celAfter; celAfter = null;
-  if (a && (a.mode === "attract")) { mode = "attract"; A.i = -1; showSpot(a.m, false, CFG.slide * 1000); A.t = setTimeout(function () { attract(); }, CFG.slide * 1000); }
+  if (a && (a.mode === "attract" || a.mode === "live") && CFG.autolive && liveCand()) return goLive();
+  if (a && (a.mode === "attract" || a.mode === "live")) { mode = "attract"; A.i = -1; showSpot(a.m, false, CFG.slide * 1000); A.t = setTimeout(function () { attract(); }, CFG.slide * 1000); }
 }
 function confetti(cv) {
   var cx = cv && cv.getContext && cv.getContext("2d"); if (!cx) return;
@@ -1071,8 +1272,10 @@ function apply(nf, initial) {
   var oldSig = JSON.stringify([feed.live, feed.upcoming, feed.recent].map(function (l) { return l.map(function (m) { return m.id + m.status + m.tl + m.op + (m.start || ""); }); }));
   feed = nf; loaded = true;
   var sig = JSON.stringify([feed.live, feed.upcoming, feed.recent].map(function (l) { return l.map(function (m) { return m.id + m.status + m.tl + m.op + (m.start || ""); }); }));
-  renderPill(); renderTicker(); renderUpd();
+  renderPill(); renderTicker(); renderUpd(); loadLogos();
+  evs.forEach(liveLog);
   if (initial) attract();
+  else if (mode === "live") { if (byIdAir(L.id) || liveCand()) { if (sig !== oldSig || evs.length) renderLive(false); } else attract(); }
   else if (sig !== oldSig) {
     if (view === "home" && mode !== "player") {
       var prevCur = P.cur; buildNav(); renderBoards("");

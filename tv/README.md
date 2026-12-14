@@ -2,15 +2,18 @@
 
 The TV board lives at **https://seyen123.github.io/Tl-scores/tv/**.
 
-It looks like an airport departures board. **Departures** lists the next matches and **Arrivals** lists recent results. A highlights video plays in the corner. The screen stays on the board for 30 seconds, then shows each recent game full screen. After the last game it returns to the board and starts again.
+It has the look of an airport flip board. **Upcoming games** lists the date, time (with time zone), where to watch and a countdown. **Past results** lists recent scores. A highlights video plays in the corner. The screen stays on the board for 30 seconds, then shows each recent game full screen. After the last game it returns to the board and starts again.
 
-When a match goes live or Team Liquid win, the whole screen takes over. A win gets confetti.
+**When a game is live, the stream plays full screen automatically.** The live score, game-by-game results, live updates, upcoming games and past results scroll down a panel on the right, and news runs across the bottom. The stream starts muted; press **OK** for sound. A win gets a full-screen celebration with confetti.
+
+The board needs a stream link for the live game. Streams come from the match calendar and Liquipedia. Until the Liquipedia key is set up, the board switches to the stream at the scheduled start time. With the key, it switches as soon as Liquipedia marks the match live, and the scores update every 10 minutes.
 
 ## Using the remote
 
 | Where | Keys |
 |---|---|
 | Anywhere | Any key stops the loop. If nobody presses anything for 90 seconds, the loop starts again. |
+| Live stream | **OK** sound on or off · any other key goes to the board (the stream comes back after 90 seconds without a key press) |
 | Board | **▲ ▼** choose a match · **OK** open it · **▶** move to the corner video · **BACK** restart the loop |
 | Match page | **◀ ▶** choose Highlights, Full VOD or a single game (G3, G4…) · **OK** play · **▲ ▼** next or previous match · **BACK** return to the board |
 | Video | **OK** or **⏯** pause · **◀ ▶** skip 10 s · **⏪ ⏩** skip 30 s · **BACK** close |
@@ -31,6 +34,8 @@ Add these to the end of the URL, for example `.../tv/?games=dota2&tz=America/Chi
 | `n=8` | How many recent games to cycle through | 8 |
 | `sound=1` | Chime on wins | off |
 | `pip=0` | Thumbnails instead of the corner video (for slow TVs) | video on |
+| `autolive=0` | Don't switch to live streams automatically | on |
+| `livesound=1` | Start live streams with sound (works in the TV app; browsers usually block it) | muted |
 | `demo=win` | Preview the win screen (`title` and `live` also work) | – |
 
 ## Putting it on the TVs
@@ -60,6 +65,12 @@ The app only opens the hosted board, so changes pushed to GitHub reach every TV 
 ### Why not USB?
 
 Regular Samsung TVs can't run apps from a USB stick; they can only play video files from it. With USB you'd lose the live board, the alerts and picking games with the remote. Copying YouTube or Twitch VODs onto a stick also breaks those sites' terms unless the footage is Team Liquid's own. USB is only worth it for a looping reel of TL-owned video, such as exports from the content team.
+
+## Official game logos
+
+Put PNG files in `public/logos/` in the repo, named after the game: `dota2.png`, `cs2.png`, `lol.png`, `val.png`, `r6.png`, `mlbb.png`, `rl.png`, `ow.png`, `apex.png`, `hok.png`, `sc2.png`, `chess.png`. Use a transparent background, about 512 px square. On GitHub, open `public/logos`, choose **Add file → Upload files**, drop the files in and commit. The site republishes within a few minutes.
+
+Each logo appears next to that game's rows on the board, on its match page (large, in the background), in the corner video caption and on the live panel. Games without a logo keep the drawn pattern.
 
 ## Where the videos come from
 
