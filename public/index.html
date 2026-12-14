@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Liquid scores</title>
+<meta name="theme-color" content="#091623">
+<link rel="icon" id="fav" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TL Scores">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#091623;--raise:#0f2236;--line:#1d3651;--ink:#eef3f8;--mute:#95a9be;--gold:#cdb553;--gold2:#ead98e;--red:#ff5357;--loss:#20364d}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+.fine{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs><path id="hp" fill-rule="evenodd" d="M46.4 112.4C34.3 107.5 24.1 102.5 18.1 98.3C14 95.5 10.6 92.1 8.1 88.5C3.3 81.4 1.1 72.5 0.4 57.2C0.2 52.4 0.1 46.9 0.1 32.4L0.1 17.3L25 8.7L50 0.1L51 0.4C51.6 0.6 62.8 4.5 76 9L99.9 17.3L99.9 35.2C99.8 52.4 99.8 54.3 99.5 59.3C99 68 98 74.7 96.2 79.9C93.3 88.1 88.7 93.9 80.8 99.1C75.7 102.4 68.1 106.3 59.2 110.1C54.7 112 50.3 113.8 50 113.8C49.9 113.8 48.3 113.2 46.4 112.4ZM24.3 94.5C23.6 92.7 22.6 89.2 22.1 87.4C21.8 86.4 21.6 85.6 21.6 85.5C21.5 85.3 21.6 85.2 20.5 86.6C20 87.1 19.1 88.1 18.5 88.8C17.8 89.5 17.3 90.1 17.3 90.2C17.3 90.3 19.4 92.1 21 93.2C21.9 93.9 24.5 95.6 24.6 95.6C24.7 95.6 24.5 95.1 24.3 94.5ZM79.8 92.7C88.7 85.9 92.6 77.4 93.9 62C94.3 56.2 94.4 52 94.4 35.8L94.4 21.3L73.6 14.1C58.6 8.9 52.8 7 52.8 7.1C52.7 7.3 52.1 9.6 51.9 10.7C51.2 14.3 51.2 18.6 51.8 22.1C52.1 23.2 52.4 24.8 52.5 24.8C52.6 24.8 57 20.1 59.9 17C60.9 15.9 62 14.8 62.2 14.5L62.7 14L63 14.3C63.4 14.8 64 15.9 64.3 16.8C64.7 18 64.8 18.9 64.8 20.2C64.6 22.6 63.7 24.6 61.5 26.8L60.4 28L61.2 28.5C61.7 28.8 63.6 30.2 65.6 31.6C70.7 35.1 73.4 37 74.9 37.9C75.6 38.4 76.2 38.8 76.2 38.8C76.2 38.8 76.2 39.2 76.1 39.8C75.9 41 75.9 43.2 76.1 44.1C76.2 44.7 76.9 46.2 82.1 56.2C85.3 62.4 87.9 67.6 87.9 67.6C87.9 67.7 82.1 74.5 82 74.5C82 74.5 80.1 73.5 77.7 72.1C75.4 70.8 73.5 69.8 73.5 69.8C73.4 69.8 74.3 71.3 75.5 73.1L77.5 76.4L77 76.4C76.1 76.6 72.4 76.6 71.9 76.4L71.4 76.3L71.2 75.5C70.6 73.3 69.5 70.6 67.8 67.2L66.8 65.1L62.4 63.3C59.4 62.1 57.9 61.5 57.8 61.3C57.2 60.7 55.8 58.1 55.3 56.4C54.7 54.7 54.3 52.4 54.3 50.8C54.3 50.3 54.3 50.3 54.2 50.6C54.1 51.2 53.8 53.5 53.6 55C53.5 56.7 53.6 59.2 53.8 60.8C54.5 66.3 56.8 70 60.7 71.9L61.9 72.5L70.1 83C74.7 88.8 78.4 93.5 78.5 93.5C78.6 93.5 79.1 93.1 79.8 92.7ZM12.9 81.3C15.1 79.8 16.5 78.8 18.4 77.4C19.6 76.5 19.8 76.3 19.8 76C19.8 75.9 19.8 75.1 19.7 74.3C19.6 73.5 19.5 71.8 19.5 70.5C19.5 69.3 19.4 68.3 19.4 68.3C19.3 68.3 18.9 68.4 18.5 68.7C16.4 69.7 11.6 71.7 9 72.7C8.4 72.9 7.9 73.1 7.8 73.1C7.7 73.3 8.8 77 9.6 79C10 80.1 11.1 82.4 11.2 82.4C11.2 82.4 12 81.9 12.9 81.3ZM82.7 68.1C83.4 68 84 68 84.1 67.9C84.1 67.9 83.5 67.7 82.7 67.4C81.5 66.9 81.4 66.9 80.3 66C79.7 65.5 79.2 65.1 79.1 65.1C79.1 65.1 79.4 65.9 79.7 66.7L80.4 68.3L80.9 68.2C81.2 68.2 82 68.1 82.7 68.1ZM7.8 63.2C11.1 62.8 15.5 62 18.7 61.2L20.1 60.9L20.3 59.7C20.5 58.6 21.4 54.8 21.6 54.4C21.6 54.3 21.1 54.3 17.6 54.3C13.5 54.2 11.5 54.2 7.9 53.8C6.7 53.7 5.8 53.7 5.7 53.7C5.6 53.8 6.2 63.4 6.3 63.4C6.3 63.4 7 63.3 7.8 63.2ZM24.4 47.4C24.9 46.4 25.7 45 26.4 43.9C26.7 43.3 27 42.9 27 42.8C27 42.8 26.7 42.6 26.3 42.5C23.4 41.3 18 38.7 14.9 37C12 35.4 9 33.5 6.6 31.8C6.2 31.5 5.8 31.2 5.7 31.1C5.6 31.1 5.6 32.3 5.6 37.2L5.6 43.2L6.2 43.4C8.1 44.2 12.6 45.6 15.4 46.3C17.9 47 23.2 48.1 23.7 48.1C24 48.1 24 48.1 24.4 47.4ZM71 45.1C71.5 45 71.9 44.9 71.9 44.9C71.9 44.9 71.5 44.4 71 43.8C70.1 42.7 70 42.6 68.2 41.4C67.1 40.7 66.3 40.2 66.3 40.2C66.2 40.2 67.1 42.6 67.6 43.5C68.4 45.1 69 45.4 71 45.1ZM34.6 34L35.1 33.6L34 32.4C30.8 29.1 27.7 25.3 25.1 21.7C24.2 20.4 22.4 17.6 21.8 16.7C21.6 16.3 21.4 16 21.3 16C21.3 15.9 13.8 18.5 10.5 19.6C10.4 19.7 10.5 19.8 10.7 20.1C13.2 23.2 17.1 27.1 20.8 30.3C23.2 32.4 26.8 35.2 29.4 37L30.7 37.9L32.4 36.2C33.4 35.3 34.4 34.3 34.6 34ZM41.5 29C42.5 28.4 45.4 26.9 45.8 26.8C45.9 26.7 45.8 26.4 45.5 25.6C43.7 20.3 42.1 14.4 41.3 10C41.2 9.5 41.1 9.1 41.1 9.1C41 9.1 39.1 9.7 36.8 10.5C34.4 11.4 32.3 12.1 32 12.2L31.4 12.4L31.8 13.6C33.1 16.8 35.4 21.5 37.2 24.7C38.5 27 40.1 29.8 40.2 29.8C40.2 29.8 40.8 29.4 41.5 29Z"/><path id="sp" d="M46.4 112.4C34.3 107.5 24.1 102.5 18.1 98.3C14 95.5 10.6 92.1 8.1 88.5C3.3 81.4 1.1 72.5 0.4 57.2C0.2 52.4 0.1 46.9 0.1 32.4L0.1 17.3L25 8.7L50 0.1L51 0.4C51.6 0.6 62.8 4.5 76 9L99.9 17.3L99.9 35.2C99.8 52.4 99.8 54.3 99.5 59.3C99 68 98 74.7 96.2 79.9C93.3 88.1 88.7 93.9 80.8 99.1C75.7 102.4 68.1 106.3 59.2 110.1C54.7 112 50.3 113.8 50 113.8C49.9 113.8 48.3 113.2 46.4 112.4Z"/></defs>
+<symbol id="horse" viewBox="0 0 100 114"><use href="#hp"/></symbol>
+<symbol id="crest" viewBox="-3 -3 106 120"><use href="#sp" fill="#cdb553" stroke="#cdb553" stroke-width="5" stroke-linejoin="round"/><use href="#sp" fill="#fff"/><use href="#hp" fill="#091623"/></symbol>
+<symbol id="crestG" viewBox="-3 -3 106 120"><use href="#sp" style="fill:var(--g,#cdb553);stroke:var(--g,#cdb553)" stroke-width="7" stroke-linejoin="round"/><use href="#sp" fill="#fff"/><use href="#hp" style="fill:var(--gd,#091623)"/></symbol>
+</svg>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 8px 8px 16px;background:rgba(9,22,35,.95);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:700 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.brand svg{width:24px;height:27px;fill:#fff;flex:none}
+.state{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:var(--raise);color:var(--mute);font-size:13px;font-weight:600;white-space:nowrap}
+.state.live{background:rgba(255,83,87,.16);color:#ffe1e2}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,83,87,.65)}70%,100%{box-shadow:0 0 0 9px rgba(255,83,87,0)}}
+.sp{flex:1}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--ink)}
+.ib:hover{background:var(--raise)}
+.ib svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.on svg{fill:var(--gold);stroke:var(--gold)}
+@media(max-width:420px){.state:not(.live){display:none}}
+</style>
+<header class="bar">
+<div class="brand"><svg viewBox="0 0 100 114" aria-hidden="true"><use href="#horse"/></svg>Team Liquid</div>
+<span class="state" id="state">Recent games</span>
+<span class="sp"></span>
+<button class="ib" id="bell" type="button" aria-label="Alert settings" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 2H4.4z"/><path d="M9.8 20.6a2.4 2.4 0 0 0 4.4 0"/></svg></button>
+</header>
+
+<style>
+.panel{position:fixed;z-index:30;top:66px;right:10px;width:min(360px,calc(100vw - 20px));max-height:calc(100vh - 80px);overflow:auto;padding:16px 16px 14px;border-radius:16px;background:#10243a;border:1px solid #27476a;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.panel h2{font-size:26px;margin-bottom:4px}
+.panel p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer;font-weight:500}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:48px;height:28px;border-radius:99px;background:#2a4462;position:relative;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--gold)}
+.sw input:checked::after{transform:translateX(20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid #2c4c70;background:var(--raise);color:var(--ink);font-weight:600}
+.btn:hover{border-color:#3d6591}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#0b1520}
+a.btn{text-decoration:none}
+.btns{display:grid;gap:8px;margin-top:12px}
+</style>
+<div class="panel" id="panel" role="dialog" aria-label="Alert settings" hidden>
+<h2>Alerts</h2>
+<p>Wins and live starts always pop up here while the widget is open.</p>
+<label class="sw"><span>Play a sound</span><input type="checkbox" id="pSound"></label>
+<label class="sw" id="rowVoice" hidden><span>Announce wins out loud</span><input type="checkbox" id="pVoice"></label>
+<label class="sw" id="rowNotify" hidden><span>Browser notifications</span><input type="checkbox" id="pNotify"></label>
+<div class="btns">
+<button class="btn gold" id="preview" type="button">Preview a win alert</button>
+<a class="btn" href="install.html">Add the widget to your phone</a>
+</div>
+<p class="fine" style="margin:12px 0 0">The page checks for new scores every minute, so keep a tab open to get alerts. Big wins are also posted in Slack.</p>
+</div>
+
+<style>
+[data-game]{--g:#cdb553;--gbg:#143657;--gd:#091623}
+[data-game=dota2]{--g:#ff5b45;--gbg:#5a1a12;--gd:#2a0c08}
+[data-game=cs2]{--g:#f5a623;--gbg:#4d3209;--gd:#2b1c04}
+[data-game=lol]{--g:#1fd1c9;--gbg:#0c4448;--gd:#06282b}
+[data-game=val]{--g:#ff4f6a;--gbg:#5a1424;--gd:#310a13}
+[data-game=r6]{--g:#5b9dff;--gbg:#14315e;--gd:#0a1b36}
+[data-game=mlbb]{--g:#8f7bff;--gbg:#2d2263;--gd:#18123a}
+[data-game=rl]{--g:#2fa8ff;--gbg:#0f3a61;--gd:#082139}
+[data-game=ow]{--g:#ff9c1a;--gbg:#4f3007;--gd:#2c1a03}
+[data-game=apex]{--g:#ff4a3d;--gbg:#561611;--gd:#300b08}
+[data-game=hok]{--g:#e5b83a;--gbg:#4a3a0e;--gd:#2a2006}
+[data-game=sc2]{--g:#4fb6ff;--gbg:#0f3256;--gd:#081d33}
+[data-game=chess]{--g:#d9e1e8;--gbg:#2c3a48;--gd:#141c24}
+.wrap{max-width:1240px;margin:0 auto;display:grid}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.stage{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(110% 85% at 88% 18%,var(--gbg,#143657) 0%,rgba(0,0,0,0) 64%),var(--bg);border-bottom:1px solid var(--line);transition:background .6s}
+.motif{position:absolute;left:-8%;bottom:-14%;width:min(78%,520px);aspect-ratio:1;color:var(--g);opacity:.17;pointer-events:none}
+.motif svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.motif.has-logo{opacity:.22;filter:saturate(1.1)}
+.glogo{width:100%;height:100%;object-fit:contain}
+.gword{position:absolute;left:14px;top:4px;font:800 clamp(64px,19vw,150px)/.85 "Barlow Condensed",sans-serif;color:var(--g);opacity:.11;white-space:nowrap;pointer-events:none;letter-spacing:-.01em}
+.slide .tag{background:var(--g);color:var(--gd);font-size:14px;padding:4px 12px}
+.slide .tag i{display:none}
+.watch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;max-width:620px}
+.wbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;text-align:left}
+.wbtn:hover{border-color:var(--g)}
+.wbtn svg{width:16px;height:16px;fill:var(--g);flex:none}
+.wbtn small{display:block;font-weight:500;font-size:11px;color:var(--mute);line-height:1.2}
+.wbtn.none{background:none;border-style:dashed;color:var(--mute);font-weight:500}
+.wbtn.live{background:var(--red);border-color:var(--red);color:#fff}
+.wbtn.live svg{fill:#fff}
+.look{margin:8px 0 0;max-width:52ch;font-size:13px;color:var(--mute)}
+.look a{color:var(--ink)}
+.games li a{color:var(--g);font-weight:700;text-decoration:none;font-size:11px}
+@media(min-width:900px){.stage{border-bottom:0;border-right:1px solid var(--line)}}
+.wm{position:absolute;right:-16%;top:50%;transform:translateY(-50%);height:min(125%,660px);width:auto;fill:#fff;opacity:.055;pointer-events:none;transition:fill .8s,opacity .8s}
+.stage[data-k=win] .wm{fill:var(--g,var(--gold));opacity:.085}
+.stage[data-k=live] .wm{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.11}}
+.track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px 4px}
+.slide.empty{justify-content:center;min-height:300px;color:var(--mute);max-width:none}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;color:var(--mute);font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.075);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.board{width:100%;max-width:620px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:18px 0 12px}
+.side{display:grid;justify-items:center;gap:8px;font:700 clamp(18px,4.6vw,25px)/1.1 "Barlow Condensed",sans-serif;overflow-wrap:break-word}
+.side svg{width:clamp(52px,15vw,78px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+.mono{display:grid;place-items:center;width:clamp(52px,15vw,78px);aspect-ratio:106/120;clip-path:polygon(50% 0,100% 13%,100% 60%,50% 100%,0 60%,0 13%);background:linear-gradient(160deg,#2a4c70,#18324d);color:#dce8f4;font:800 clamp(15px,4.3vw,22px)/1 "Barlow Condensed",sans-serif}
+.score{display:flex;align-items:center;gap:clamp(4px,1.6vw,12px);font:800 clamp(68px,20vw,120px)/.85 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.score .n{color:#5b7390}
+.score .n.hi{color:#fff}
+.score .dash{color:#3a5574;font-size:.55em;font-weight:600}
+.score.vs{font-size:clamp(36px,9vw,54px);color:var(--mute)}
+.verdict{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;font:700 25px/1.1 "Barlow Condensed",sans-serif;color:var(--mute)}
+.verdict small{font:500 14px/1.3 Barlow,sans-serif;color:var(--mute)}
+.verdict .cup{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.win .verdict{color:var(--gold)}
+.title .verdict{color:var(--gold2)}
+.live .verdict{color:#fff}
+.loss .verdict{color:#a9bacb}
+.games{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;margin:14px 0 0;padding:0;max-width:620px}
+.games li{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.045);font-size:12px;color:var(--mute);line-height:1.35}
+.games li b{font-size:13px;font-weight:600;color:#c2d0de}
+.games li.w{background:rgba(205,181,83,.16);color:#e3d9ae}
+.games li.w b{color:var(--gold2)}
+.games li.p{background:rgba(255,83,87,.14)}
+.note{margin:12px 0 0;max-width:46ch;color:#c9d6e3;font-size:15px}
+.when{margin:8px 0 0;color:var(--mute);font-size:13px}
+.nav{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px 14px}
+.arrow{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(15,34,54,.85);color:var(--ink)}
+.arrow:hover{border-color:#3d6591}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;align-items:center}
+.dots button{width:22px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:#2d4866;transition:width .25s,background .25s}
+.dots button[aria-current=true]::before{width:20px;background:var(--gold)}
+.count{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;padding:0 6px}
+.count:empty{display:none}
+.prog{position:relative;height:2px;margin:10px auto 0;width:min(220px,56%);background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:var(--gold)}
+.prog.run i{animation:fill 7s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.stage[data-cyc=no] .prog{visibility:hidden}
+</style>
+<main class="wrap">
+<section class="stage" id="stage" data-game="other" aria-roledescription="carousel" aria-label="Team Liquid matches">
+<svg class="wm" viewBox="0 0 100 114" aria-hidden="true"><use href="#horse"/></svg>
+<div class="motif" id="motif" aria-hidden="true"></div><div class="gword" id="gword" aria-hidden="true"></div>
+<div class="track" id="track" tabindex="0" aria-live="polite"></div>
+<div class="prog" id="prog"><i></i></div>
+<div class="nav">
+<button class="arrow" id="prev" type="button" aria-label="Previous match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="dots" id="dots"></div><span class="count" id="count"></span>
+<button class="arrow" id="next" type="button" aria-label="Next match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</section>
+
+<style>
+.col{padding:18px 16px 10px}
+@media(min-width:900px){.col{padding:24px 24px 10px}}
+.col section+section{margin-top:24px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hd h2{font-size:28px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px;font-weight:600}
+.chip:hover{border-color:#3d6591;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rows{list-style:none;margin:0;padding:0}
+.row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"vs res" "ev dt";align-items:center;gap:2px 14px;padding:11px 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink)}
+button.row:hover{background:rgba(255,255,255,.035)}
+.row[aria-current=true]{background:rgba(205,181,83,.08)}
+.row .vs{grid-area:vs;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .vs em{font-style:normal;font-size:11px;font-weight:700;padding:2px 6px;margin-left:7px;border-radius:6px;background:rgba(205,181,83,.18);color:var(--gold2);vertical-align:2px}
+.row .ev{grid-area:ev;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ev i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--g);margin-right:7px;vertical-align:0}
+.row .ev b{font-weight:700;color:var(--g)}
+.row .pill{grid-area:res;justify-self:end}
+.row .dt{grid-area:dt;justify-self:end;font-size:12px;color:var(--mute);white-space:nowrap}
+.pill{display:inline-block;min-width:58px;padding:5px 8px;border-radius:8px;text-align:center;font:700 16px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.w{background:var(--gold);color:#0b1520}
+.pill.l{background:var(--loss);color:#b3c3d3}
+.pill.d,.pill.up{background:#1d3550;color:var(--ink)}
+.pill.lv{background:var(--red);color:#fff}
+</style>
+<div class="col">
+<section id="upSec" hidden>
+<div class="hd"><h2>Up next</h2></div>
+<ul class="rows" id="upRows"></ul>
+</section>
+<section>
+<div class="hd"><h2>Recent results</h2><span class="fine" id="tally"></span></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by game"></div>
+<ul class="rows" id="rows"></ul>
+</section>
+</div>
+</main>
+
+<style>
+.foot{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:16px 16px 28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+#stale{color:#f3d58a}
+</style>
+<footer class="foot">
+<span id="upd">Loading scores</span>
+<span id="stale" hidden>The last update was over 3 hours ago, so the updater may be paused.</span>
+<a href="install.html">Get the iPhone and Android widget</a>
+<span>Scores from <a href="https://liquipedia.net/" target="_blank" rel="noopener">Liquipedia</a>.</span>
+</footer>
+
+<style>
+.cel{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(55% 45% at 50% 40%,var(--gbg,#3b3415),rgba(0,0,0,0) 72%),#091623;text-align:center;overflow:hidden;cursor:pointer}
+.cel canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cel-in{position:relative;display:grid;justify-items:center}
+.cel .crest{width:min(46vw,230px);height:auto;filter:drop-shadow(0 16px 40px rgba(0,0,0,.55))}
+.cel.go .crest{animation:rise .8s cubic-bezier(.18,1.45,.4,1) both,rear 1.4s .8s ease-in-out}
+@keyframes rise{from{transform:translateY(50px) scale(.35);opacity:0}to{transform:none;opacity:1}}
+@keyframes rear{30%{transform:rotate(-9deg) translateY(-10px)}62%{transform:rotate(4deg)}100%{transform:none}}
+.cel h2{margin-top:14px;font:800 clamp(62px,17vw,130px)/.88 "Barlow Condensed",sans-serif;color:#fff}
+.cel.title h2{color:var(--gold2)}
+.cel.go h2{animation:pop .6s .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cel-line{margin:10px 0 0;font:700 clamp(23px,6vw,36px)/1.15 "Barlow Condensed",sans-serif}
+.cel-ev{margin:4px 0 18px;color:var(--mute)}
+.cel .fine{margin:12px 0 0;max-width:34ch}
+.toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;display:grid;gap:8px;width:min(calc(100vw - 24px),440px);pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#132a42;border:1px solid #2a4c71;box-shadow:0 14px 34px rgba(0,0,0,.45);font-weight:500;animation:tin .35s ease-out}
+.toast svg{width:22px;height:25px;flex:none;fill:#fff}
+.toast.live{border-color:rgba(255,83,87,.7)}
+.toast.win,.toast.title{border-color:var(--gold)}
+@keyframes tin{from{transform:translateY(16px);opacity:0}}
+</style>
+<div class="cel" id="cel" role="dialog" aria-modal="true" aria-labelledby="celH" hidden>
+<canvas id="confetti"></canvas>
+<div class="cel-in">
+<svg class="crest" viewBox="0 0 106 120" aria-hidden="true"><use href="#crestG"/></svg>
+<h2 id="celH">Victory</h2>
+<p class="cel-line" id="celLine"></p>
+<p class="cel-ev" id="celEv"></p>
+<button class="btn" id="celX" type="button">Close</button>
+<p class="fine" id="celHint"></p>
+</div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script type="application/json" id="seed">{"v":1,"updatedAt":null,"live":[],"upcoming":[],"recent":[]}</script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CYCLE = 7000;
+const GAMES = {
+  dota2: ["Dota 2", "Dota 2", "#e0533d"], cs2: ["CS2", "Counter-Strike 2", "#e9a23b"], lol: ["LoL", "League of Legends", "#1fc2c7"],
+  val: ["Valorant", "VALORANT", "#ff4655"], r6: ["R6", "Rainbow Six Siege", "#5b8def"], mlbb: ["MLBB", "Mobile Legends", "#46a8ff"],
+  rl: ["RL", "Rocket League", "#2f8cff"], ow: ["Overwatch", "Overwatch", "#f99e1a"], apex: ["Apex", "Apex Legends", "#da292a"], hok: ["HoK", "Honor of Kings", "#d4a72c"],
+  sc2: ["SC2", "StarCraft II", "#4fb6ff"], chess: ["Chess", "Chess", "#d9e1e8"]
+};
+// Original background motifs, one per game (not official game marks).
+const MOTIF = {
+  dota2: '<path d="M30 170V30h140M30 170h140V30M30 170L170 30"/><path d="M60 110c25-10 55-35 70-75" stroke-dasharray="6 8"/><circle cx="30" cy="170" r="12"/><circle cx="170" cy="30" r="12"/><circle cx="100" cy="100" r="6"/>',
+  lol: '<path d="M100 20l35 20v40l-35 20-35-20V40z"/><path d="M135 80l35 20v40l-35 20-35-20v-40z"/><path d="M65 80l35 20v40l-35 20-35-20v-40z"/><path d="M100 140l35 20v40"/><circle cx="100" cy="60" r="10"/>',
+  cs2: '<circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="30"/><path d="M100 18v40M100 142v40M18 100h40M142 100h40"/><circle cx="100" cy="100" r="3"/>',
+  val: '<path d="M30 40l50 120 20-50zM170 40l-50 120-20-50z"/><path d="M60 30h80l-40 60z"/><path d="M40 170h120"/>',
+  r6: '<path d="M30 40h140M30 70h140M30 100h140M30 130h140M30 160h140"/><path d="M70 40v30M130 70v30M70 100v30M130 130v30M100 40l-60 120M160 40l-60 120"/>',
+  mlbb: '<path d="M100 20l18 52h55l-44 32 17 52-46-32-46 32 17-52-44-32h55z"/><circle cx="100" cy="100" r="80"/>',
+  rl: '<circle cx="100" cy="100" r="70"/><path d="M100 30v140M30 100h140"/><path d="M45 60c35 10 75 10 110 0M45 140c35-10 75-10 110 0"/>',
+  ow: '<circle cx="100" cy="100" r="72"/><path d="M100 28a72 72 0 0 1 62 36M38 136a72 72 0 0 0 62 36"/><path d="M70 70l30 60 30-60"/>',
+  apex: '<path d="M100 20l70 150H30z"/><path d="M100 70l35 75H65z"/>',
+  hok: '<path d="M100 20l70 40v80l-70 40-70-40V60z"/><path d="M100 60v80M65 80l70 40M135 80l-70 40"/>',
+  sc2: '<circle cx="40" cy="50" r="3"/><circle cx="90" cy="30" r="4"/><circle cx="150" cy="60" r="3"/><circle cx="120" cy="110" r="5"/><circle cx="60" cy="130" r="3"/><circle cx="160" cy="160" r="4"/><path d="M40 50L90 30 150 60 120 110 60 130 40 50M120 110l40 50"/>',
+  chess: '<path d="M30 30h35v35H30zM100 30h35v35h-35zM65 65h35v35H65zM135 65h35v35h-35zM30 100h35v35H30zM100 100h35v35h-35zM65 135h35v35H65zM135 135h35v35h-35z"/>',
+  other: '<circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="45"/><circle cx="100" cy="100" r="20"/>'
+};
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0; };
+const canStore = (() => { try { localStorage.setItem("tlw:t", "1"); localStorage.removeItem("tlw:t"); return true; } catch (e) { return false; } })();
+const S = {
+  get(k, d) { if (!canStore) return d; try { const v = localStorage.getItem("tlw:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { if (!canStore) return; try { localStorage.setItem("tlw:" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const prefs = Object.assign({ sound: false, voice: false, notify: false, filter: "all" }, S.get("prefs", {}));
+const savePrefs = () => S.set("prefs", prefs);
+
+const stage = $("#stage"), track = $("#track"), dotsEl = $("#dots"), countEl = $("#count"), prog = $("#prog"),
+  rowsEl = $("#rows"), chipsEl = $("#chips"), upSec = $("#upSec"), upRows = $("#upRows"), stateEl = $("#state"),
+  updEl = $("#upd"), staleEl = $("#stale"), tallyEl = $("#tally"), panel = $("#panel"), bell = $("#bell"),
+  cel = $("#cel"), toasts = $("#toasts");
+
+/* ---------- data ---------- */
+function norm(raw) {
+  const d = raw && typeof raw === "object" ? raw : {};
+  const fix = m => ({ ...m, id: String(m.id), tl: num(m.tl), op: num(m.op), bo: num(m.bo),
+    status: ["live", "final", "upcoming"].includes(m.status) ? m.status : "final",
+    games: Array.isArray(m.games) ? m.games.filter(g => g && typeof g === "object").slice(0, 9) : [] });
+  const list = (a, n) => Array.isArray(a) ? a.filter(m => m && typeof m === "object" && m.id != null).slice(0, n).map(fix) : [];
+  return { updatedAt: typeof d.updatedAt === "string" ? d.updatedAt : null, live: list(d.live, 4), upcoming: list(d.upcoming, 6), recent: list(d.recent, 16) };
+}
+const kind = m => m.status === "live" ? "live" : m.status === "upcoming" ? "up" : m.tl > m.op ? "win" : m.tl < m.op ? "loss" : "draw";
+const gameOf = m => GAMES[m.game] || [String(m.gameName || "Esports"), String(m.gameName || "Esports"), "#95a9be"];
+const safeUrl = u => typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u);
+function oppTag(m) {
+  const t = m.oppTag ? String(m.oppTag) : String(m.opp || "?").split(/\s+/).filter(w => w && !/^(team|esports|gaming|club|the)$/i.test(w)).map(w => w[0]).join("");
+  return (t || "?").slice(0, 4).toUpperCase();
+}
+function when(m) {
+  if (m.start) { const d = new Date(m.start); if (!isNaN(d)) return d; }
+  if (typeof m.date === "string") { const [y, mo, da] = m.date.split("-").map(Number); if (y && mo && da) return new Date(y, mo - 1, da, 12); }
+  return null;
+}
+function dayDiff(d) { const n = new Date(); return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
+function dayLabel(d) {
+  if (!d) return "";
+  const x = dayDiff(d);
+  if (x === 0) return "Today"; if (x === 1) return "Yesterday"; if (x === -1) return "Tomorrow";
+  if (x > 1 && x < 7) return d.toLocaleDateString([], { weekday: "short" });
+  return d.toLocaleDateString([], { month: "short", day: "numeric" });
+}
+const fullDate = d => d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+const clock = d => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+function until(d) { const ms = d - Date.now(); if (ms <= 0) return "starting soon"; const h = Math.floor(ms / 36e5), mi = Math.round(ms % 36e5 / 6e4); return h ? `in ${h}h ${mi}m` : `in ${mi}m`; }
+const fresh = (m, days) => { const d = when(m); return !!d && Date.now() - d.getTime() < (days + 1) * 864e5; };
+function ago(t) { const s = (Date.now() - t) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(t).toLocaleDateString([], { month: "short", day: "numeric" }); }
+
+let feed = norm(JSON.parse($("#seed").textContent));
+let source = "snapshot", slides = [], idx = 0, pausedUntil = 0, hover = false, lastSig = "", cyc = 0, memSeen = null, celebrated = false;
+const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+const canNotify = "Notification" in window;
+
+/* ---------- rendering ---------- */
+const tagHTML = (m, long) => { const g = gameOf(m); return `<span class="tag"><i style="--c:${g[2]}"></i>${esc(long ? g[1] : g[0])}</span>`; };
+const CUP = `<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4.5a3 3 0 0 0 3 4.2M17 6h2.5a3 3 0 0 1-3 4.2M12 13v3.5M8.5 20h7M9.5 16.5h5"/></svg>`;
+function slideHTML(m, i) {
+  const k = kind(m), d = when(m), n = slides.length;
+  const lead = k === "live" && m.tl !== m.op ? (m.tl > m.op ? "tl" : "op") : "";
+  const tlHi = k === "win" || lead === "tl", opHi = k === "loss" || lead === "op";
+  let verdict;
+  if (k === "live") verdict = `<span class="dot"></span>Live${m.now ? `<small>${esc(m.now)}</small>` : m.bo ? `<small>Best of ${m.bo}</small>` : ""}`;
+  else if (k === "up") verdict = `Up next${d ? `<small>${esc(dayLabel(d))}${m.start ? " · " + esc(clock(d)) : ""}</small>` : ""}`;
+  else verdict = (k === "win" && m.title ? CUP + "Champions" : k === "win" ? "Win" : k === "loss" ? "Loss" : "Draw") + (m.bo ? `<small>Best of ${m.bo}</small>` : "");
+  const games = m.games.map((x, j) => {
+    const c = x.w === "tl" ? "w" : x.w === "op" ? "l" : k === "live" ? "p" : "";
+    const sc = x.tl != null && x.op != null ? `${num(x.tl)}–${num(x.op)}` : "";
+    const sub = [sc, x.len ? esc(x.len) : ""].filter(Boolean).join(" · ");
+    return `<li class="${c}"><b>${x.map ? esc(x.map) : "Game " + (j + 1)}</b>${sub ? `<span>${sub}</span>` : ""}${safeUrl(x.vod) ? `<a href="${esc(x.vod)}" target="_blank" rel="noopener">Watch game</a>` : ""}</li>`;
+  }).join("");
+  const score = k === "up" ? `<div class="score vs">vs</div>` :
+    `<div class="score" role="img" aria-label="Team Liquid ${m.tl}, ${esc(m.opp || "opponent")} ${m.op}"><span class="n${tlHi ? " hi" : ""}">${m.tl}</span><span class="dash">–</span><span class="n${opHi ? " hi" : ""}">${m.op}</span></div>`;
+  const lbl = d ? dayLabel(d) : "";
+  const date = d && k !== "up" ? (/^(Today|Yesterday)$/.test(lbl) ? `${lbl} · ${fullDate(d)}` : fullDate(d)) : "";
+  const link = safeUrl(m.url) ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">Match page</a>` : "";
+  const media = (x, label, none) => x && safeUrl(x.url)
+    ? `<a class="wbtn" href="${esc(x.url)}" target="_blank" rel="noopener">${PLAY}<span>${label}${x.label ? `<small>${esc(x.label)}</small>` : ""}</span></a>`
+    : `<span class="wbtn none">${none}</span>`;
+  const looks = (Array.isArray(m.lookAt) ? m.lookAt : []).filter(l => l && safeUrl(l.url)).slice(0, 3)
+    .map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "Link")}</a>`).join(" · ");
+  let watch = "";
+  if (k === "live") watch = `<div class="watch">${safeUrl(m.stream) ? `<a class="wbtn live" href="${esc(m.stream)}" target="_blank" rel="noopener">${PLAY}Watch live</a>` : `<span class="wbtn none">No stream link yet</span>`}</div>`;
+  else if (k === "up") watch = safeUrl(m.stream) ? `<div class="watch"><a class="wbtn" href="${esc(m.stream)}" target="_blank" rel="noopener">${PLAY}<span>Where to watch<small>${esc(m.stream.replace(/^https:\/\/(www\.)?/, ""))}</small></span></a></div>` : "";
+  else {
+    const missing = !(m.vod && safeUrl(m.vod.url)) || !(m.highlights && safeUrl(m.highlights.url));
+    watch = `<div class="watch">${media(m.vod, "Full VOD", "No full VOD found")}${media(m.highlights, "Highlights", "No highlights found on YouTube")}</div>` +
+      (missing && looks ? `<p class="look">Best place to check: ${looks}</p>` : "");
+  }
+  return `<article class="slide ${k}${k === "win" && m.title ? " title" : ""}" data-game="${esc(MOTIF[m.game] ? m.game : "other")}" data-id="${esc(m.id)}" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+<div class="meta">${tagHTML(m, true)}<span>${esc(m.event || "")}${m.stage ? " · " + esc(m.stage) : ""}</span></div>
+<div class="board"><div class="side"><svg viewBox="0 0 106 120" aria-hidden="true"><use href="#crestG"/></svg><span>${esc(m.tlName || "Team Liquid")}</span></div>${score}<div class="side"><span class="mono" aria-hidden="true">${esc(oppTag(m))}</span><span>${esc(m.opp || "TBD")}</span></div></div>
+<div class="verdict">${verdict}</div>
+${games ? `<ol class="games">${games}</ol>` : ""}
+${watch}
+${m.note ? `<p class="note">${esc(m.note)}</p>` : ""}
+${date || link ? `<p class="when">${esc(date)}${date && link ? " · " : ""}${link}</p>` : ""}
+</article>`;
+}
+function rowHTML(m, still) {
+  const k = kind(m), d = when(m);
+  const pill = k === "live" ? `<b class="pill lv">${m.tl}–${m.op}</b>` : k === "up" ? `<b class="pill up">${d && m.start ? esc(clock(d)) : "TBD"}</b>` :
+    `<b class="pill ${k === "win" ? "w" : k === "loss" ? "l" : "d"}">${k === "win" ? "W" : k === "loss" ? "L" : "D"} ${m.tl}–${m.op}</b>`;
+  const dt = k === "live" ? "Live now" : k === "up" ? (d ? dayLabel(d) + (m.start ? " · " + until(d) : "") : "") : dayLabel(d);
+  const g = gameOf(m);
+  const inner = `<span class="vs">${m.tlName ? esc(m.tlName) + " " : ""}vs ${esc(m.opp || "TBD")}${k === "win" && m.title ? "<em>Title</em>" : ""}</span><span class="ev"><i style="--c:${g[2]}"></i><b>${esc(g[0])}</b> · ${esc(m.event || "")}${m.stage ? " · " + esc(m.stage) : ""}</span>${pill}<span class="dt">${esc(dt)}</span>`;
+  const dg = esc(MOTIF[m.game] ? m.game : "other");
+  return still ? `<li><div class="row ${k}" data-game="${dg}">${inner}</div></li>` : `<li><button type="button" class="row ${k}" data-game="${dg}" data-id="${esc(m.id)}">${inner}</button></li>`;
+}
+function buildSlides() {
+  if (prefs.filter !== "all" && ![...feed.live, ...feed.recent].some(m => m.game === prefs.filter)) prefs.filter = "all";
+  const rec = prefs.filter === "all" ? feed.recent : feed.recent.filter(m => m.game === prefs.filter);
+  return [...feed.live, ...rec];
+}
+function render(force, jump) {
+  const sig = JSON.stringify(feed) + prefs.filter;
+  if (!force && sig === lastSig) { meta(); return; }
+  lastSig = sig;
+  const cur = slides[idx] && slides[idx].id;
+  slides = buildSlides();
+  track.innerHTML = slides.length ? slides.map(slideHTML).join("") : `<article class="slide empty"><p>${source === "offline" ? "Can't reach the scores right now. Retrying every minute." : source === "live" ? "No matches in the feed yet." : "Loading the latest scores…"}</p></article>`;
+  const keep = slides.findIndex(s => s.id === cur);
+  idx = jump || keep < 0 ? 0 : keep;
+  track.scrollTo({ left: idx * track.clientWidth });
+  drawDots(); chips(); rows(); upcoming(); meta(); desk(); schedule();
+}
+function drawDots() {
+  const n = slides.length;
+  dotsEl.innerHTML = n > 1 && n <= 12 ? slides.map((s, i) => `<button type="button" data-i="${i}" aria-label="Match ${i + 1}" aria-current="${i === idx}"></button>`).join("") : "";
+  $("#prev").hidden = $("#next").hidden = n < 2;
+  markDots();
+}
+function markDots() {
+  $$("#dots button").forEach((b, i) => b.setAttribute("aria-current", String(i === idx)));
+  countEl.textContent = slides.length > 12 ? `${idx + 1} / ${slides.length}` : "";
+  const m = slides[idx];
+  stage.dataset.k = m ? kind(m) : "";
+  const g = m && MOTIF[m.game] ? m.game : "other";
+  if (stage.dataset.game !== g) {
+    stage.dataset.game = g;
+    // Official game logo, if one has been added as public/logos/<game>.png; otherwise the drawn pattern.
+    const mot = $("#motif");
+    mot.innerHTML = `<svg viewBox="0 0 200 200">${MOTIF[g]}</svg>`;
+    const logo = new Image();
+    logo.alt = ""; logo.className = "glogo";
+    logo.onload = () => { if (stage.dataset.game === g) { mot.innerHTML = ""; mot.append(logo); mot.classList.add("has-logo"); } };
+    mot.classList.remove("has-logo");
+    logo.src = `logos/${g}.png`;
+    $("#gword").textContent = m ? gameOf(m)[0].toUpperCase() : "";
+  }
+  $$("#rows .row").forEach(r => r.setAttribute("aria-current", String(!!m && r.dataset.id === m.id)));
+}
+function chips() {
+  const seen = new Map();
+  [...feed.live, ...feed.recent].forEach(m => { if (!seen.has(m.game)) seen.set(m.game, gameOf(m)[0]); });
+  chipsEl.hidden = seen.size < 2;
+  chipsEl.innerHTML = [["all", "All"], ...seen].map(([g, l]) => `<button type="button" class="chip" data-g="${esc(g)}" aria-pressed="${prefs.filter === g}">${esc(l)}</button>`).join("");
+}
+function rows() {
+  const list = prefs.filter === "all" ? feed.recent : feed.recent.filter(m => m.game === prefs.filter);
+  rowsEl.innerHTML = list.length ? list.map(m => rowHTML(m)).join("") : `<li class="fine" style="padding:12px 8px">No recent results yet.</li>`;
+  const w = list.filter(m => kind(m) === "win").length, l = list.filter(m => kind(m) === "loss").length;
+  tallyEl.textContent = list.length ? `${w}W · ${l}L` : "";
+  markDots();
+}
+function upcoming() {
+  upSec.hidden = !feed.upcoming.length;
+  upRows.innerHTML = feed.upcoming.map(m => rowHTML(m, true)).join("");
+}
+function meta() {
+  const live = feed.live.length;
+  stateEl.className = "state" + (live ? " live" : "");
+  stateEl.innerHTML = live ? `<span class="dot"></span>Live now` : slides.length > 1 ? "Recent games" : "Latest";
+  const u = feed.updatedAt ? Date.parse(feed.updatedAt) : NaN;
+  const lead = source === "offline" ? "Can't reach the score feed, retrying" : source === "live" ? "Live feed" : "Loading scores";
+  updEl.textContent = lead + (isNaN(u) ? "" : ` · updated ${ago(u)}`) + " · refreshes every 10 minutes";
+  staleEl.hidden = !(source === "live" && !isNaN(u) && Date.now() - u > 3 * 36e5);
+}
+
+/* ---------- carousel ---------- */
+const busy = () => hover || document.hidden || !cel.hidden || !panel.hidden;
+function go(i, smooth = true) {
+  const n = slides.length; if (!n) return;
+  idx = ((i % n) + n) % n;
+  track.scrollTo({ left: idx * track.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" });
+  markDots(); schedule();
+}
+function schedule() {
+  clearTimeout(cyc); prog.classList.remove("run");
+  const live = feed.live.length, n = slides.length, cycles = n > 1 && live !== 1;
+  stage.dataset.cyc = cycles ? "yes" : "no";
+  if (n < 2) return;
+  const wait = pausedUntil - Date.now();
+  if (wait > 0 || busy()) { cyc = setTimeout(schedule, Math.max(wait, 1500)); return; }
+  if (live && idx >= live) { go(0); return; }
+  if (!cycles) return;
+  void prog.offsetWidth; prog.classList.add("run");
+  cyc = setTimeout(() => go((idx + 1) % (live > 1 ? live : n)), CYCLE);
+}
+function hold() { pausedUntil = Date.now() + 12000; schedule(); }
+$("#prev").onclick = () => { hold(); go(idx - 1); };
+$("#next").onclick = () => { hold(); go(idx + 1); };
+dotsEl.onclick = e => { const b = e.target.closest("button"); if (b) { hold(); go(+b.dataset.i); } };
+stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); hold(); go(idx + (e.key === "ArrowRight" ? 1 : -1)); } });
+["pointerdown", "wheel", "touchstart"].forEach(t => track.addEventListener(t, hold, { passive: true }));
+stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; schedule(); } });
+stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hover = false; schedule(); } });
+let scrollT = 0;
+track.addEventListener("scroll", () => {
+  clearTimeout(scrollT);
+  scrollT = setTimeout(() => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== idx && i >= 0 && i < slides.length) { idx = i; markDots(); } }, 80);
+}, { passive: true });
+const trackObserver = new ResizeObserver(() => track.scrollTo({ left: idx * track.clientWidth }));
+trackObserver.observe(track);
+document.addEventListener("visibilitychange", schedule);
+function pick(id) {
+  let i = slides.findIndex(s => s.id === id);
+  if (i < 0 && prefs.filter !== "all") { prefs.filter = "all"; savePrefs(); render(true); i = slides.findIndex(s => s.id === id); }
+  if (i < 0) return;
+  hold(); go(i);
+  if (stage.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
+rowsEl.onclick = e => { const b = e.target.closest(".row"); if (b) pick(b.dataset.id); };
+chipsEl.onclick = e => { const b = e.target.closest(".chip"); if (!b) return; prefs.filter = b.dataset.g; savePrefs(); render(true, true); };
+
+/* ---------- alerts ---------- */
+function diff(nf) {
+  const seen = canStore ? S.get("seen", null) : memSeen, first = seen === null, prev = seen || {}, out = [], next = {};
+  for (const m of [...nf.live, ...nf.recent]) {
+    const key = `${m.status}|${m.tl}|${m.op}`;
+    next[m.id] = key;
+    const p = prev[m.id];
+    if (first || p === key) continue;
+    const [ps, pt, po] = p ? p.split("|") : ["", "0", "0"];
+    if (m.status === "live") {
+      if (ps !== "live") out.push({ t: "live", m });
+      else if (m.tl > +pt) out.push({ t: "game", m });
+      else if (m.op > +po) out.push({ t: "gameLoss", m });
+    } else if (m.status === "final" && ps !== "final" && fresh(m, 2)) {
+      const k = kind(m);
+      out.push({ t: k === "win" ? (m.title ? "title" : "win") : k === "loss" ? "loss" : "draw", m });
+    }
+  }
+  const merged = Object.assign({}, prev, next), ids = Object.keys(merged);
+  if (ids.length > 80) ids.slice(0, ids.length - 80).forEach(id => { if (!(id in next)) delete merged[id]; });
+  if (canStore) S.set("seen", merged); else memSeen = merged;
+  return out;
+}
+const RANK = { title: 6, win: 5, live: 4, game: 3, loss: 2, gameLoss: 1, draw: 1 };
+function msg(e) {
+  const m = e.m, g = gameOf(m)[0], o = m.opp || "their opponent", s = `${m.tl}–${m.op}`;
+  return ({
+    title: `Team Liquid win ${m.event || "the tournament"}! ${s} over ${o} in ${g}.`,
+    win: `Team Liquid beat ${o} ${s} in ${g}${m.stage ? ", " + String(m.stage).toLowerCase() : ""}.`,
+    live: `Team Liquid are live: ${g} vs ${o}${m.event ? ", " + m.event : ""}.`,
+    game: `Team Liquid take a game, ${s} vs ${o}.`,
+    gameLoss: `${o} take a game, ${s}.`,
+    loss: `Team Liquid fell ${s} to ${o} in ${g}.`,
+    draw: `Team Liquid drew ${o} ${s}.`
+  })[e.t] || `${s} vs ${o}.`;
+}
+const spoken = t => t.replace(/(\d+)–(\d+)/g, "$1 to $2");
+function handle(evs) {
+  if (!evs.length) return;
+  evs.sort((a, b) => RANK[b.t] - RANK[a.t]);
+  const top = evs[0], big = top.t === "title" || top.t === "win";
+  if (big) celebrate(top.m);
+  evs.slice(big ? 1 : 0, 4).forEach(e => toast(msg(e), e.t));
+  ping(top);
+}
+function ping(e) {
+  const big = e.t === "title" || e.t === "win";
+  if (prefs.sound) { if (big) fanfare(); else if (e.t === "live" || e.t === "game") chime(); }
+  if (prefs.voice && synth && (big || e.t === "live")) { try { synth.cancel(); synth.speak(new SpeechSynthesisUtterance(spoken(msg(e)))); } catch (x) {} }
+  if (prefs.notify && canNotify && Notification.permission === "granted" && e.t !== "gameLoss") { try { new Notification(big ? (e.m.title ? "Champions!" : "Team Liquid win!") : "Team Liquid", { body: msg(e), icon: icon(256, true), tag: e.m.id + e.t }); } catch (x) {} }
+  if (big && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) { try { navigator.vibrate([140, 70, 140, 70, 320]); } catch (x) {} }
+}
+function toast(text, t) {
+  const el = document.createElement("div");
+  el.className = "toast " + (t || ""); el.setAttribute("role", "status");
+  el.innerHTML = `<svg viewBox="0 0 100 114" aria-hidden="true"><use href="#horse"/></svg><span></span>`;
+  el.lastChild.textContent = text;
+  toasts.append(el);
+  while (toasts.children.length > 3) toasts.firstChild.remove();
+  setTimeout(() => el.remove(), 6500);
+}
+let celT = 0, lastFocus = null;
+function celebrate(m, intro) {
+  celebrated = true;
+  $("#celH").textContent = m.title ? "Champions" : "Victory";
+  cel.classList.toggle("title", !!m.title);
+  cel.dataset.game = MOTIF[m.game] ? m.game : "other";
+  $("#celLine").textContent = `Team Liquid ${m.tl}–${m.op} ${m.opp || ""}`.trim();
+  $("#celEv").textContent = [gameOf(m)[1], m.event, m.stage].filter(Boolean).join(" · ");
+  $("#celHint").textContent = intro ? "This is how a win shows up. Tap the bell to add sound or a spoken announcement." : "";
+  lastFocus = document.activeElement;
+  cel.hidden = false; cel.classList.remove("go"); void cel.offsetWidth; cel.classList.add("go");
+  $("#celX").focus({ preventScroll: true });
+  confetti();
+  clearTimeout(celT); celT = setTimeout(closeCel, intro ? 8000 : 12000);
+  schedule();
+}
+function closeCel() {
+  if (cel.hidden) return;
+  cel.hidden = true; clearTimeout(celT); stopConfetti();
+  if (lastFocus && lastFocus.focus && lastFocus !== document.body) lastFocus.focus({ preventScroll: true });
+  schedule();
+}
+cel.addEventListener("click", closeCel);
+
+const cv = $("#confetti"), cx = cv.getContext("2d");
+let parts = [], raf = 0;
+function confetti() {
+  if (reduce || !cx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth || innerWidth, H = cv.clientHeight || innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = ["#cdb553", "#ead98e", "#ffffff", "#9cc7ff", "#cdb553"];
+  const burst = (x, y, n, spread, up, dir) => { for (let i = 0; i < n; i++) parts.push({ x, y, vx: dir ? dir * (3 + Math.random() * spread) : (Math.random() - .5) * spread, vy: -Math.random() * up - 4, r: Math.random() * 6.3, vr: (Math.random() - .5) * .35, w: 6 + Math.random() * 7, h: 3 + Math.random() * 5, c: cols[i % cols.length] }); };
+  parts = []; burst(W / 2, H * .42, 140, 16, 15, 0);
+  setTimeout(() => { if (!cel.hidden) { burst(0, H * .75, 50, 9, 17, 1); burst(W, H * .75, 50, 9, 17, -1); } }, 650);
+  const t0 = performance.now(); cancelAnimationFrame(raf);
+  const step = t => {
+    cx.clearRect(0, 0, W, H); let alive = 0;
+    for (const p of parts) {
+      p.vy += .3; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y > H + 30) continue;
+      alive++; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+      cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (.35 + Math.abs(Math.cos(p.r * 2)) * .65)); cx.restore();
+    }
+    if ((alive || t - t0 < 900) && t - t0 < 7000) raf = requestAnimationFrame(step); else cx.clearRect(0, 0, W, H);
+  };
+  raf = requestAnimationFrame(step);
+}
+function stopConfetti() { cancelAnimationFrame(raf); parts = []; if (cx) cx.clearRect(0, 0, cv.width, cv.height); }
+
+let ac = null, out = null;
+function audio() {
+  try {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); out = ac.createDynamicsCompressor(); out.connect(ac.destination); }
+    if (ac.state === "suspended") ac.resume().catch(() => {});
+    return ac;
+  } catch (e) { return null; }
+}
+function note(f, t, dur, type, vol, cut) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+  let src = o;
+  if (cut) { const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(cut * .5, t); lp.frequency.linearRampToValueAtTime(cut, t + .07); o.connect(lp); src = lp; }
+  src.connect(g); g.connect(out);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .025);
+  g.gain.setValueAtTime(vol, t + Math.max(.03, dur - .1)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.start(t); o.stop(t + dur + .05);
+}
+function hoof(t) {
+  const len = Math.floor(ac.sampleRate * .07), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = b; bp.type = "bandpass"; bp.frequency.value = 650; bp.Q.value = 1.4; g.gain.value = .55;
+  s.connect(bp); bp.connect(g); g.connect(out); s.start(t);
+}
+function fanfare() {
+  if (!audio()) return;
+  try {
+    const t = ac.currentTime + .05;
+    [0, .09, .18, .36, .45, .54].forEach(x => hoof(t + x));
+    const b = t + .78;
+    [[392, 0], [523.25, .13], [659.25, .26], [783.99, .39]].forEach(([f, x]) => { note(f, b + x, .2, "sawtooth", .09, 2400); note(f * 2, b + x, .2, "triangle", .025); });
+    [523.25, 659.25, 783.99, 1046.5].forEach(f => note(f, b + .58, 1.35, "sawtooth", .055, 2600));
+  } catch (e) {}
+}
+function chime() { if (!audio()) return; try { const t = ac.currentTime + .03; note(1318.5, t, .35, "sine", .12); note(1975.5, t + .12, .55, "sine", .09); } catch (e) {} }
+document.addEventListener("pointerdown", () => { if (prefs.sound) audio(); }, { once: true });
+
+/* ---------- alert settings ---------- */
+function syncPanel() {
+  $("#pSound").checked = prefs.sound; $("#pVoice").checked = prefs.voice; $("#pNotify").checked = prefs.notify;
+  bell.classList.toggle("on", prefs.sound || prefs.voice || prefs.notify);
+}
+function closePanel(focusBell) { panel.hidden = true; bell.setAttribute("aria-expanded", "false"); if (focusBell) bell.focus(); schedule(); }
+bell.onclick = e => { e.stopPropagation(); if (!panel.hidden) { closePanel(); return; } syncPanel(); panel.hidden = false; bell.setAttribute("aria-expanded", "true"); schedule(); };
+document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target) && !bell.contains(e.target)) closePanel(); });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!cel.hidden) closeCel(); else if (!panel.hidden) closePanel(true); });
+$("#pSound").onchange = e => { prefs.sound = e.target.checked; savePrefs(); syncPanel(); if (prefs.sound) chime(); };
+$("#pVoice").onchange = e => {
+  prefs.voice = e.target.checked && !!synth; savePrefs(); syncPanel();
+  if (prefs.voice) { try { synth.cancel(); synth.speak(new SpeechSynthesisUtterance("Voice alerts are on. Go Liquid!")); } catch (x) {} }
+};
+$("#pNotify").onchange = async e => {
+  if (!e.target.checked) { prefs.notify = false; savePrefs(); syncPanel(); return; }
+  let p = "denied";
+  try { p = await Notification.requestPermission(); } catch (x) {}
+  prefs.notify = p === "granted";
+  if (prefs.notify) { try { new Notification("Team Liquid", { body: "Alerts are on for Team Liquid matches.", icon: icon(256, true) }); } catch (x) {} }
+  else toast("Notifications are blocked for this site. Allow them in your browser's site settings.");
+  savePrefs(); syncPanel();
+};
+$("#preview").onclick = e => {
+  e.stopPropagation();
+  if (prefs.sound) audio();
+  const m = feed.recent.find(x => kind(x) === "win" && x.title) || feed.recent.find(x => kind(x) === "win") ||
+    { id: "preview", game: "dota2", event: "DreamLeague Season 30", stage: "Grand final", opp: "Team Yandex", tl: 3, op: 2, title: true, status: "final", games: [] };
+  closePanel();
+  celebrate(m);
+  ping({ t: m.title ? "title" : "win", m });
+};
+/* ---------- icons ---------- */
+function icon(size, full) {
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const g = c.getContext("2d"), hp = new Path2D($("#hp").getAttribute("d")), sp = new Path2D($("#sp").getAttribute("d"));
+  if (full) {
+    const r = size * .22; g.fillStyle = "#091623"; g.beginPath(); g.moveTo(r, 0);
+    g.arcTo(size, 0, size, size, r); g.arcTo(size, size, 0, size, r); g.arcTo(0, size, 0, 0, r); g.arcTo(0, 0, size, 0, r); g.closePath(); g.fill();
+    const s = size * .7 / 114; g.translate((size - 100 * s) / 2, (size - 114 * s) / 2); g.scale(s, s);
+    g.lineJoin = "round"; g.lineWidth = 6; g.strokeStyle = "#cdb553"; g.stroke(sp); g.fillStyle = "#fff"; g.fill(sp); g.fillStyle = "#091623"; g.fill(hp, "evenodd");
+  } else {
+    const s = size * .94 / 114; g.translate((size - 100 * s) / 2, (size - 114 * s) / 2); g.scale(s, s); g.fillStyle = "#000"; g.fill(hp, "evenodd");
+  }
+  return c.toDataURL("image/png");
+}
+function desk() {}
+
+/* ---------- live data ---------- */
+function apply(nf) {
+  const evs = diff(nf);
+  feed = nf;
+  render(false, evs.some(e => e.t === "live"));
+  handle(evs);
+}
+const firstEver = (canStore ? S.get("seen", null) : memSeen) === null;
+let loaded = false, inflight = false;
+async function load() {
+  if (inflight) return; inflight = true;
+  try {
+    const r = await fetch("feed.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const nf = norm(await r.json());
+    source = "live";
+    if (!loaded) {
+      loaded = true;
+      if (firstEver) {
+        diff(nf); feed = nf; render(true);
+        if (canStore && !S.get("intro", false)) {
+          S.set("intro", true);
+          const m = feed.recent[0];
+          if (m && kind(m) === "win" && m.title && fresh(m, 2)) setTimeout(() => { if (!celebrated) celebrate(m, true); }, 900);
+        }
+      } else apply(nf);
+    } else apply(nf);
+    meta();
+  } catch (e) {
+    source = "offline";
+    if (!loaded) render(true); else meta();
+  } finally { inflight = false; }
+}
+$("#rowVoice").hidden = !synth;
+$("#rowNotify").hidden = !canNotify;
+if (!synth) prefs.voice = false;
+if (!canNotify || Notification.permission !== "granted") prefs.notify = false;
+render(true);
+syncPanel();
+load();
+setInterval(load, 60000);
+setInterval(() => { meta(); upcoming(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+}
+</script>
+</body>
+</html>

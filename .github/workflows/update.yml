@@ -1,0 +1,62 @@
+name: Update Team Liquid scores
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may start runs a few minutes late)
+  workflow_dispatch:          # "Run workflow" button for a manual refresh
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build feed from Liquipedia
+        env:
+          LIQUIPEDIA_API_KEY: ${{ secrets.LIQUIPEDIA_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          LIQUIPEDIA_ICS_URL: ${{ secrets.LIQUIPEDIA_ICS_URL }}
+          PREV_FEED_URL: ${{ steps.pages.outputs.base_url }}/feed.json
+          WIDGET_URL: ${{ steps.pages.outputs.base_url }}/
+          USER_AGENT: ${{ vars.USER_AGENT }}
+          TEAM_NAMES: ${{ vars.TEAM_NAMES }}
+        run: node scripts/update.mjs
+
+      - name: Add the phone widgets to the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          sed "s#__FEED_URL__#${BASE_URL}/feed.json#" "mobile/ios/TL Scores.template.js" > public/TL-Scores.js
+          gh release download android-latest -p tl-scores.apk -D public --clobber || echo "No Android build yet; run the 'Build Android widget' workflow."
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,1 @@
+Drop official game logos here as PNG files named after the game key: dota2.png, cs2.png, lol.png, val.png, r6.png, mlbb.png, rl.png, ow.png, apex.png, hok.png, sc2.png, chess.png. Transparent background, about 512 px square. The scoreboard shows each one behind matches of that game; games without a file keep the drawn pattern.

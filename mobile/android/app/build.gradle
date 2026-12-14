@@ -1,0 +1,48 @@
+plugins {
+    id "com.android.application"
+}
+
+// The feed URL is passed in by the GitHub workflow: -PfeedUrl=https://<org>.github.io/<repo>/feed.json
+def feedUrl = (project.findProperty("feedUrl") ?: "https://example.github.io/tl-scores/feed.json").toString()
+def pageUrl = feedUrl.replaceFirst(/feed\.json.*$/, "")
+
+android {
+    namespace "gg.teamliquid.scores"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "gg.teamliquid.scores"
+        minSdk 26
+        targetSdk 34
+        versionCode((project.findProperty("versionCode") ?: "1").toString().toInteger())
+        versionName "1.0." + (project.findProperty("versionCode") ?: "1")
+        buildConfigField "String", "FEED_URL", "\"${feedUrl}\""
+        buildConfigField "String", "PAGE_URL", "\"${pageUrl}\""
+    }
+
+    // Shared signing key so new builds install over old ones. It is a convenience key for
+    // internal sideloading, not a secret; use your own key for Play Store or MDM distribution.
+    signingConfigs {
+        shared {
+            storeFile file("../shared.keystore")
+            storePassword "android"
+            keyAlias "tlscores"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+        debug {
+            signingConfig signingConfigs.shared
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

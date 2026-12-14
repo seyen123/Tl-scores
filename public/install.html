@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Liquid scores on your phone</title>
+<meta name="theme-color" content="#091623">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#091623;--raise:#0f2236;--line:#1d3651;--ink:#eef3f8;--mute:#95a9be;--gold:#cdb553;--gold2:#ead98e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:radial-gradient(110% 90% at 85% 0%,#143657,rgba(20,54,87,0) 65%),var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1000px;margin:0 auto;padding:28px 18px 30px;display:grid;gap:20px;align-items:center}
+@media(min-width:760px){.top-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:44px 24px}}
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:14px}
+.top h1{font-size:clamp(38px,9vw,56px);font-weight:800}
+.top p{color:#c9d6e3;max-width:46ch;margin:12px 0 0;font-size:17px}
+.phones{display:flex;gap:12px;justify-content:center}
+.w{width:158px;aspect-ratio:1;border-radius:24px;background:linear-gradient(225deg,#143657,#091623);border:1px solid #24486b;padding:14px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.w .r{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mute)}
+.w .r svg{width:17px;height:19px}
+.w .c{margin-left:auto;background:var(--gold);color:#0b1520;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800}
+.w .s{font:800 44px/1 "Barlow Condensed",sans-serif;margin-top:8px}
+.w .s span{color:#5b7390}
+.w .o{font-weight:700;font-size:14px}
+.w .e{font-size:11px;color:var(--mute);line-height:1.3}
+.w .d{font-size:10px;color:var(--gold2);margin-top:auto}
+.lock{width:150px;align-self:center;border-radius:18px;background:rgba(255,255,255,.08);padding:10px 12px;font-size:12px;color:#dfe8f1}
+.lock b{display:block;font:800 22px/1 "Barlow Condensed",sans-serif;color:#fff}
+@media(max-width:380px){.lock{display:none}}
+</style>
+<header class="top">
+<div class="top-in">
+<div>
+<a class="back" href="./">← Full scoreboard</a>
+<h1>Team Liquid on your home screen</h1>
+<p>A widget that shows the match being played right now, or TL's latest results, and pings you when we win. Works on iPhone and Android.</p>
+</div>
+<div class="phones" aria-hidden="true">
+<div class="w">
+<div class="r"><svg viewBox="0 0 106 120"><use href="#crest"/></svg>Dota 2<span class="c">CHAMPS</span></div>
+<div class="s">3 <span>–</span> 2</div>
+<div class="o">vs Team Yandex</div>
+<div class="e">DreamLeague Season 30 · Grand final</div>
+<div class="d">Yesterday</div>
+</div>
+<div class="lock"><b>TL 3–2 TY</b>CHAMPS · Dota 2<br>Lock screen</div>
+</div>
+</div>
+</header>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:22px 18px 10px;display:grid;gap:18px}
+@media(min-width:760px){main{grid-template-columns:1fr 1fr;padding:30px 24px 10px}}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px 18px;background:var(--raise)}
+.card.mine{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.card h2{font-size:30px;display:flex;align-items:center;gap:10px}
+.card h2 small{font:600 13px Barlow,sans-serif;color:var(--gold2);background:rgba(205,181,83,.15);border-radius:99px;padding:3px 10px}
+.card .lede{color:var(--mute);margin:6px 0 14px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1b3550;color:var(--gold2);font:800 15px "Barlow Condensed",sans-serif}
+li p{margin:2px 0 0}
+li b{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;margin-top:8px;border-radius:12px;border:1px solid #2c4c70;background:#16304a;color:var(--ink);font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#0b1520}
+.btn+.btn{margin-left:6px}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.ok{color:var(--gold2);font-size:14px;margin-left:8px}
+</style>
+<main>
+<section class="card" id="ios">
+<h2>iPhone <small>iOS 16 or later</small></h2>
+<p class="lede">Uses Scriptable, a free app for home screen widgets. No App Store listing needed.</p>
+<ol>
+<li><div><b>Get Scriptable</b><p>Free on the App Store.</p><a class="btn" href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Open App Store</a></div></li>
+<li><div><b>Copy the widget</b><p>One tap copies the script.</p><button class="btn gold" id="copy" type="button">Copy widget script</button><span class="ok" id="copied" role="status"></span><br><a class="btn" href="TL-Scores.js" download>Download instead</a></div></li>
+<li><div><b>Paste it into Scriptable</b><p>Open Scriptable, tap <b>+</b>, paste, then tap the title and rename it <b>TL Scores</b>. Tap ▶ once and allow notifications.</p></div></li>
+<li><div><b>Add the widget</b><p>Touch and hold your home screen, tap <b>Edit → Add Widget</b>, pick <b>Scriptable</b> in any size and add it. Tap the new widget, set <b>Script</b> to <b>TL Scores</b>. It works on the lock screen too.</p></div></li>
+</ol>
+<p class="note">iOS decides how often widgets refresh, usually every 15 to 30 minutes. Win notifications arrive when it does.</p>
+</section>
+
+<section class="card" id="android">
+<h2>Android <small>Android 8 or later</small></h2>
+<p class="lede">A small Team Liquid app with a home screen widget that rotates through recent results.</p>
+<ol>
+<li><div><b>Download the app</b><p>Straight from this site.</p><a class="btn gold" href="tl-scores.apk" download>Download TL Scores</a></div></li>
+<li><div><b>Install it</b><p>Open the download. If asked, allow your browser to install apps, then tap <b>Install</b>.</p></div></li>
+<li><div><b>Add the widget</b><p>Open <b>TL Scores</b> and tap <b>Add widget to home screen</b>, then <b>Allow win alerts</b>.</p></div></li>
+</ol>
+<p class="note">The widget refreshes about every 15 minutes and sends a notification when Team Liquid win or go live. Tap it to open the full scoreboard.</p>
+</section>
+</main>
+
+<style>
+.foot{max-width:1000px;margin:0 auto;padding:18px 18px 34px;color:var(--mute);font-size:14px}
+</style>
+<footer class="foot">Prefer no install? Open the <a href="./">full scoreboard</a> and use Share → Add to Home Screen for an app icon.</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="crest" viewBox="-3 -3 106 120"><path d="M46.4 112.4C34.3 107.5 24.1 102.5 18.1 98.3C14 95.5 10.6 92.1 8.1 88.5C3.3 81.4 1.1 72.5 0.4 57.2C0.2 52.4 0.1 46.9 0.1 32.4L0.1 17.3L25 8.7L50 0.1L51 0.4C51.6 0.6 62.8 4.5 76 9L99.9 17.3L99.9 35.2C99.8 52.4 99.8 54.3 99.5 59.3C99 68 98 74.7 96.2 79.9C93.3 88.1 88.7 93.9 80.8 99.1C75.7 102.4 68.1 106.3 59.2 110.1C54.7 112 50.3 113.8 50 113.8C49.9 113.8 48.3 113.2 46.4 112.4Z" fill="#cdb553" stroke="#cdb553" stroke-width="5" stroke-linejoin="round"/><path d="M46.4 112.4C34.3 107.5 24.1 102.5 18.1 98.3C14 95.5 10.6 92.1 8.1 88.5C3.3 81.4 1.1 72.5 0.4 57.2C0.2 52.4 0.1 46.9 0.1 32.4L0.1 17.3L25 8.7L50 0.1L51 0.4C51.6 0.6 62.8 4.5 76 9L99.9 17.3L99.9 35.2C99.8 52.4 99.8 54.3 99.5 59.3C99 68 98 74.7 96.2 79.9C93.3 88.1 88.7 93.9 80.8 99.1C75.7 102.4 68.1 106.3 59.2 110.1C54.7 112 50.3 113.8 50 113.8C49.9 113.8 48.3 113.2 46.4 112.4Z" fill="#fff"/><path d="M46.4 112.4C34.3 107.5 24.1 102.5 18.1 98.3C14 95.5 10.6 92.1 8.1 88.5C3.3 81.4 1.1 72.5 0.4 57.2C0.2 52.4 0.1 46.9 0.1 32.4L0.1 17.3L25 8.7L50 0.1L51 0.4C51.6 0.6 62.8 4.5 76 9L99.9 17.3L99.9 35.2C99.8 52.4 99.8 54.3 99.5 59.3C99 68 98 74.7 96.2 79.9C93.3 88.1 88.7 93.9 80.8 99.1C75.7 102.4 68.1 106.3 59.2 110.1C54.7 112 50.3 113.8 50 113.8C49.9 113.8 48.3 113.2 46.4 112.4ZM24.3 94.5C23.6 92.7 22.6 89.2 22.1 87.4C21.8 86.4 21.6 85.6 21.6 85.5C21.5 85.3 21.6 85.2 20.5 86.6C20 87.1 19.1 88.1 18.5 88.8C17.8 89.5 17.3 90.1 17.3 90.2C17.3 90.3 19.4 92.1 21 93.2C21.9 93.9 24.5 95.6 24.6 95.6C24.7 95.6 24.5 95.1 24.3 94.5ZM79.8 92.7C88.7 85.9 92.6 77.4 93.9 62C94.3 56.2 94.4 52 94.4 35.8L94.4 21.3L73.6 14.1C58.6 8.9 52.8 7 52.8 7.1C52.7 7.3 52.1 9.6 51.9 10.7C51.2 14.3 51.2 18.6 51.8 22.1C52.1 23.2 52.4 24.8 52.5 24.8C52.6 24.8 57 20.1 59.9 17C60.9 15.9 62 14.8 62.2 14.5L62.7 14L63 14.3C63.4 14.8 64 15.9 64.3 16.8C64.7 18 64.8 18.9 64.8 20.2C64.6 22.6 63.7 24.6 61.5 26.8L60.4 28L61.2 28.5C61.7 28.8 63.6 30.2 65.6 31.6C70.7 35.1 73.4 37 74.9 37.9C75.6 38.4 76.2 38.8 76.2 38.8C76.2 38.8 76.2 39.2 76.1 39.8C75.9 41 75.9 43.2 76.1 44.1C76.2 44.7 76.9 46.2 82.1 56.2C85.3 62.4 87.9 67.6 87.9 67.6C87.9 67.7 82.1 74.5 82 74.5C82 74.5 80.1 73.5 77.7 72.1C75.4 70.8 73.5 69.8 73.5 69.8C73.4 69.8 74.3 71.3 75.5 73.1L77.5 76.4L77 76.4C76.1 76.6 72.4 76.6 71.9 76.4L71.4 76.3L71.2 75.5C70.6 73.3 69.5 70.6 67.8 67.2L66.8 65.1L62.4 63.3C59.4 62.1 57.9 61.5 57.8 61.3C57.2 60.7 55.8 58.1 55.3 56.4C54.7 54.7 54.3 52.4 54.3 50.8C54.3 50.3 54.3 50.3 54.2 50.6C54.1 51.2 53.8 53.5 53.6 55C53.5 56.7 53.6 59.2 53.8 60.8C54.5 66.3 56.8 70 60.7 71.9L61.9 72.5L70.1 83C74.7 88.8 78.4 93.5 78.5 93.5C78.6 93.5 79.1 93.1 79.8 92.7ZM12.9 81.3C15.1 79.8 16.5 78.8 18.4 77.4C19.6 76.5 19.8 76.3 19.8 76C19.8 75.9 19.8 75.1 19.7 74.3C19.6 73.5 19.5 71.8 19.5 70.5C19.5 69.3 19.4 68.3 19.4 68.3C19.3 68.3 18.9 68.4 18.5 68.7C16.4 69.7 11.6 71.7 9 72.7C8.4 72.9 7.9 73.1 7.8 73.1C7.7 73.3 8.8 77 9.6 79C10 80.1 11.1 82.4 11.2 82.4C11.2 82.4 12 81.9 12.9 81.3ZM82.7 68.1C83.4 68 84 68 84.1 67.9C84.1 67.9 83.5 67.7 82.7 67.4C81.5 66.9 81.4 66.9 80.3 66C79.7 65.5 79.2 65.1 79.1 65.1C79.1 65.1 79.4 65.9 79.7 66.7L80.4 68.3L80.9 68.2C81.2 68.2 82 68.1 82.7 68.1ZM7.8 63.2C11.1 62.8 15.5 62 18.7 61.2L20.1 60.9L20.3 59.7C20.5 58.6 21.4 54.8 21.6 54.4C21.6 54.3 21.1 54.3 17.6 54.3C13.5 54.2 11.5 54.2 7.9 53.8C6.7 53.7 5.8 53.7 5.7 53.7C5.6 53.8 6.2 63.4 6.3 63.4C6.3 63.4 7 63.3 7.8 63.2ZM24.4 47.4C24.9 46.4 25.7 45 26.4 43.9C26.7 43.3 27 42.9 27 42.8C27 42.8 26.7 42.6 26.3 42.5C23.4 41.3 18 38.7 14.9 37C12 35.4 9 33.5 6.6 31.8C6.2 31.5 5.8 31.2 5.7 31.1C5.6 31.1 5.6 32.3 5.6 37.2L5.6 43.2L6.2 43.4C8.1 44.2 12.6 45.6 15.4 46.3C17.9 47 23.2 48.1 23.7 48.1C24 48.1 24 48.1 24.4 47.4ZM71 45.1C71.5 45 71.9 44.9 71.9 44.9C71.9 44.9 71.5 44.4 71 43.8C70.1 42.7 70 42.6 68.2 41.4C67.1 40.7 66.3 40.2 66.3 40.2C66.2 40.2 67.1 42.6 67.6 43.5C68.4 45.1 69 45.4 71 45.1ZM34.6 34L35.1 33.6L34 32.4C30.8 29.1 27.7 25.3 25.1 21.7C24.2 20.4 22.4 17.6 21.8 16.7C21.6 16.3 21.4 16 21.3 16C21.3 15.9 13.8 18.5 10.5 19.6C10.4 19.7 10.5 19.8 10.7 20.1C13.2 23.2 17.1 27.1 20.8 30.3C23.2 32.4 26.8 35.2 29.4 37L30.7 37.9L32.4 36.2C33.4 35.3 34.4 34.3 34.6 34ZM41.5 29C42.5 28.4 45.4 26.9 45.8 26.8C45.9 26.7 45.8 26.4 45.5 25.6C43.7 20.3 42.1 14.4 41.3 10C41.2 9.5 41.1 9.1 41.1 9.1C41 9.1 39.1 9.7 36.8 10.5C34.4 11.4 32.3 12.1 32 12.2L31.4 12.4L31.8 13.6C33.1 16.8 35.4 21.5 37.2 24.7C38.5 27 40.1 29.8 40.2 29.8C40.2 29.8 40.8 29.4 41.5 29Z" fill="#091623" fill-rule="evenodd"/></symbol></svg>
+<script>
+{
+  const ua = navigator.userAgent;
+  const mine = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(ua) ? "android" : "";
+  if (mine) { const el = document.getElementById(mine); el.classList.add("mine"); if (mine === "android") el.parentNode.prepend(el); }
+  const copy = document.getElementById("copy"), msg = document.getElementById("copied");
+  let script = null;
+  fetch("TL-Scores.js", { cache: "no-store" }).then(r => r.ok ? r.text() : null).then(t => { script = t; }).catch(() => {});
+  copy.addEventListener("click", async () => {
+    try {
+      if (!script) script = await (await fetch("TL-Scores.js", { cache: "no-store" })).text();
+      await navigator.clipboard.writeText(script);
+      msg.textContent = "Copied. Now open Scriptable.";
+    } catch (e) { msg.textContent = "Couldn't copy. Use Download instead."; }
+  });
+}
+</script>
+</body>
+</html>

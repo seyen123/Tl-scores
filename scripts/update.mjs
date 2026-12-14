@@ -1,0 +1,292 @@
+#!/usr/bin/env node
+// Builds public/feed.json for the Team Liquid score widget from the Liquipedia (LPDB v3) API,
+// and posts big moments (series wins, titles, playoff series going live) to Slack.
+// Node 18+, no dependencies.
+//
+// Environment:
+//   LIQUIPEDIA_API_KEY  required for live data (header: "Authorization: Apikey <key>")
+//   PREV_FEED_URL       the currently published feed.json, used to spot what changed
+//   SLACK_WEBHOOK_URL   optional Slack incoming webhook for alerts
+//   WIDGET_URL          optional link added to Slack alerts
+//   TEAM_NAMES          optional comma list of Liquipedia team names to follow
+//   USER_AGENT          optional; Liquipedia asks API clients to identify themselves
+//   YOUTUBE_API_KEY     optional; finds highlight and full-match videos on YouTube
+//   LIQUIPEDIA_ICS_URL  optional; your Liquipedia calendar export (liquipedia.net/calendar) for upcoming matches
+//
+// Flags (for testing): --fixture=file.json  --prev=file.json  --now=ISO  --out=path  --dry (no Slack)
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { dirname } from "node:path";
+
+const args = Object.fromEntries(process.argv.slice(2).map(a => {
+  const [k, ...v] = a.replace(/^--/, "").split("=");
+  return [k, v.length ? v.join("=") : true];
+}));
+const OUT = args.out || "public/feed.json";
+const NOW = args.now ? Date.parse(args.now) : Date.now();
+const API_KEY = process.env.LIQUIPEDIA_API_KEY || "";
+const SLACK = args.dry ? "" : process.env.SLACK_WEBHOOK_URL || "";
+const WIDGET_URL = process.env.WIDGET_URL || "";
+const UA = process.env.USER_AGENT || "TeamLiquidScoresWidget/1.0 (internal Team Liquid tool)";
+const TEAMS = (process.env.TEAM_NAMES || "Team Liquid,Team Liquid PH,Team Liquid Brazil,Team Liquid Alienware")
+  .split(",").map(s => s.trim()).filter(Boolean);
+const WIKIS = {
+  dota2: "dota2", counterstrike: "cs2", leagueoflegends: "lol", valorant: "val", rainbowsix: "r6",
+  mobilelegends: "mlbb", rocketleague: "rl", overwatch: "ow", apexlegends: "apex", honorofkings: "hok"
+};
+const GAME_NAMES = { dota2: "Dota 2", cs2: "CS2", lol: "LoL", val: "VALORANT", r6: "R6 Siege", mlbb: "MLBB", rl: "Rocket League", ow: "Overwatch", apex: "Apex", hok: "Honor of Kings", sc2: "StarCraft II", chess: "Chess" };
+const YT_KEY = process.env.YOUTUBE_API_KEY || "";
+const ICS_URL = process.env.LIQUIPEDIA_ICS_URL || "";
+const https = u => typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u.trim()) ? u.trim() : null;
+const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const MAX_RECENT = 12, MAX_UPCOMING = 4, LIVE_WINDOW_H = 10;
+
+const num = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0; };
+const strip = s => String(s ?? "")
+  .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
+  .replace(/'{2,}/g, "").replace(/<[^>]*>/g, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
+const sentence = s => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s;
+const tsOf = m => Date.parse(m.start || (m.date ? m.date + "T12:00:00Z" : "")) || 0;
+
+function parseDate(s) {
+  if (!s || /^0000/.test(s)) return null;
+  const t = Date.parse(String(s).replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? "" : "Z"));
+  return Number.isFinite(t) ? t : null;
+}
+function isTL(name) {
+  const n = String(name || "").toLowerCase();
+  return TEAMS.some(t => t.toLowerCase() === n);
+}
+
+/* ---------- Liquipedia ---------- */
+async function lpdb() {
+  const since = new Date(NOW - 21 * 864e5).toISOString().slice(0, 10);
+  const until = new Date(NOW + 7 * 864e5).toISOString().slice(0, 10);
+  const teams = TEAMS.map(t => `[[opponent::${t}]]`).join(" OR ");
+  const u = new URL("https://api.liquipedia.net/api/v3/match");
+  u.searchParams.set("wiki", Object.keys(WIKIS).join("|"));
+  u.searchParams.set("conditions", `(${teams}) AND [[date::>${since}]] AND [[date::<${until}]]`);
+  u.searchParams.set("order", "date DESC");
+  u.searchParams.set("limit", "100");
+  const r = await fetch(u, { headers: { Authorization: `Apikey ${API_KEY}`, "User-Agent": UA, Accept: "application/json" } });
+  const body = await r.text();
+  if (!r.ok) throw new Error(`Liquipedia HTTP ${r.status}: ${body.slice(0, 300)}`);
+  const j = JSON.parse(body);
+  if (Array.isArray(j.error) && j.error.length) throw new Error(`Liquipedia error: ${JSON.stringify(j.error).slice(0, 300)}`);
+  return Array.isArray(j.result) ? j.result : [];
+}
+
+function toMatch(rec) {
+  const ops = Array.isArray(rec.match2opponents) ? rec.match2opponents : [];
+  if (ops.length !== 2) return null;
+  const i = ops.findIndex(o => isTL(o.name));
+  if (i < 0) return null;
+  const me = ops[i], them = ops[1 - i];
+  const start = parseDate(rec.date);
+  if (!start) return null;
+  const finished = Number(rec.finished) === 1 || rec.finished === true;
+  const status = finished ? "final" : start > NOW ? "upcoming" : NOW - start < LIVE_WINDOW_H * 36e5 ? "live" : null;
+  if (!status) return null;
+  const game = WIKIS[rec.wiki] || "other";
+  const bd = rec.match2bracketdata && typeof rec.match2bracketdata === "object" ? rec.match2bracketdata : {};
+  const stage = sentence(strip(bd.title || bd.header || bd.inheritedheader || rec.section || ""));
+  const tl = num(me.score), op = num(them.score);
+  const games = (Array.isArray(rec.match2games) ? rec.match2games : []).map(g => {
+    const w = String(g.winner) === String(i + 1) ? "tl" : g.winner && !["0", ""].includes(String(g.winner)) ? "op" : null;
+    const x = { w };
+    const map = strip(g.map);
+    if (map && !/^map ?\d+$/i.test(map)) x.map = map;
+    const sc = Array.isArray(g.scores) ? g.scores : [];
+    if (sc.length === 2 && sc.every(v => v !== "" && v != null && Number.isFinite(Number(v)))) { x.tl = num(sc[i]); x.op = num(sc[1 - i]); }
+    if (g.length && String(g.length) !== "0") x.len = String(g.length);
+    const gv = https(g.vod);
+    if (gv) x.vod = gv;
+    return x;
+  }).filter((g, n, all) => g.w || (status === "live" && n === all.findIndex(z => !z.w))).slice(0, 9);
+  const short = them.teamtemplate && them.teamtemplate.shortname ? strip(them.teamtemplate.shortname) : "";
+  const m = {
+    id: `${game}-${rec.match2id || rec.pagename + "-" + start}`,
+    game, event: strip(rec.tournament || rec.tickername || rec.parent || rec.pagename), stage,
+    bo: num(rec.bestof), opp: strip(them.name) || "TBD", tl, op, status,
+    date: new Date(start).toISOString().slice(0, 10), start: new Date(start).toISOString()
+  };
+  if (short && short.length <= 5) m.oppTag = short;
+  if (games.length) m.games = games;
+  if (status === "live") m.now = `Game ${games.filter(g => g.w).length + 1}`;
+  if (finished && tl > op && /grand ?finals?$|^finals?$/i.test(stage)) m.title = true;
+  if (rec.pagename && rec.wiki) m.url = `https://liquipedia.net/${rec.wiki}/${encodeURI(String(rec.pagename))}`;
+  if (game === "other") m.gameName = strip(rec.wiki);
+  // Stream and VOD links Liquipedia already knows about.
+  const st = rec.stream && typeof rec.stream === "object" ? rec.stream : {};
+  const twitch = String(st.twitch || st.twitch2 || "").split(/[\s,]/)[0];
+  if (twitch) m.stream = `https://www.twitch.tv/${encodeURIComponent(twitch)}`;
+  else if (https(st.youtube)) m.stream = https(st.youtube);
+  const mv = https(rec.vod) || https(rec.extradata && rec.extradata.vod);
+  if (mv) m.vod = { url: mv, label: "VOD linked on Liquipedia" };
+  m.lookAt = [
+    ...(twitch ? [{ label: `${twitch} on Twitch (VODs)`, url: `https://www.twitch.tv/${encodeURIComponent(twitch)}/videos` }] : []),
+    ...(m.url ? [{ label: "Liquipedia match page", url: m.url }] : []),
+    { label: "YouTube search", url: ytSearch(`Team Liquid vs ${m.opp} ${m.event}`) }
+  ].slice(0, 3);
+  return m;
+}
+
+/* ---------- previous feed ---------- */
+async function loadPrev() {
+  const empty = { v: 1, updatedAt: null, live: [], upcoming: [], recent: [] };
+  try {
+    if (args.prev) return JSON.parse(await readFile(args.prev, "utf8"));
+    if (process.env.PREV_FEED_URL) {
+      const r = await fetch(process.env.PREV_FEED_URL + (process.env.PREV_FEED_URL.includes("?") ? "&" : "?") + "t=" + NOW, { headers: { "User-Agent": UA } });
+      if (r.ok) return await r.json();
+      console.warn(`No published feed yet (HTTP ${r.status}); starting from the repo copy.`);
+    }
+    return JSON.parse(await readFile(OUT, "utf8"));
+  } catch (e) {
+    console.warn("Could not load the previous feed:", e.message);
+    return empty;
+  }
+}
+
+/* ---------- Slack ---------- */
+function alertsFor(prev, next) {
+  const before = new Map([...(prev.live || []), ...(prev.recent || []), ...(prev.upcoming || [])].map(m => [m.id, m]));
+  const out = [];
+  for (const m of [...next.live, ...next.recent]) {
+    const p = before.get(m.id);
+    const g = GAME_NAMES[m.game] || m.gameName || "esports";
+    if (m.status === "live" && (!p || p.status !== "live") && /final|playoff|semi|quarter|decider/i.test(m.stage || "")) {
+      out.push(`:red_circle: Team Liquid are live: ${g} vs ${m.opp}, ${m.event}${m.stage ? " · " + m.stage : ""}.`);
+    }
+    if (m.status === "final" && m.tl > m.op && (!p || p.status !== "final") && NOW - tsOf(m) < 2 * 864e5) {
+      out.push(m.title
+        ? `:trophy: Team Liquid win ${m.event}! ${m.tl}–${m.op} over ${m.opp} (${g}).`
+        : `:white_check_mark: Team Liquid beat ${m.opp} ${m.tl}–${m.op} (${g}, ${m.event}${m.stage ? " · " + m.stage : ""}).`);
+    }
+  }
+  return out;
+}
+async function postSlack(lines) {
+  if (!SLACK || !lines.length) return;
+  const text = lines.join("\n") + (WIDGET_URL ? `\n<${WIDGET_URL}|Open the scoreboard>` : "");
+  const r = await fetch(SLACK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+  if (!r.ok) console.warn(`Slack post failed: HTTP ${r.status}`);
+}
+
+/* ---------- YouTube highlights and full-match videos ---------- */
+async function yt(q, after) {
+  const u = new URL("https://www.googleapis.com/youtube/v3/search");
+  u.search = new URLSearchParams({ part: "snippet", type: "video", maxResults: "8", q, key: YT_KEY, publishedAfter: after, order: "relevance" });
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(`YouTube HTTP ${r.status}`);
+  return ((await r.json()).items || []).map(i => ({ url: `https://www.youtube.com/watch?v=${i.id.videoId}`, title: i.snippet.title || "", channel: i.snippet.channelTitle || "" }));
+}
+function pickVideo(items, m, kind) {
+  const opp = String(m.opp || "").toLowerCase().split(/\s+/).filter(w => w.length > 1 && !/^(team|esports|gaming)$/.test(w));
+  const ok = v => {
+    const t = v.title.toLowerCase();
+    const teams = /liquid|\btl\b|tlaw/.test(t) && (!opp.length || opp.some(w => t.includes(w)) || t.includes(String(m.oppTag || "").toLowerCase()));
+    if (!teams) return false;
+    return kind === "highlights" ? /highlight/.test(t) : /full|vod|game \d|bo\d|grand final|series/.test(t) && !/highlight|short/.test(t);
+  };
+  const v = items.find(ok);
+  return v ? { url: v.url, label: `${v.channel} on YouTube` } : null;
+}
+async function addMedia(recent) {
+  if (!YT_KEY) return;
+  let budget = 6; // each search uses 100 of YouTube's 10,000 daily quota units
+  for (const m of recent) {
+    if (budget <= 0) break;
+    if (m.highlights && m.vod) continue;
+    const age = NOW - tsOf(m);
+    const tries = m.mediaTries || 0;
+    if (age > 3 * 864e5 || tries >= 4 || (m.mediaAt && NOW - Date.parse(m.mediaAt) < 60 * 6e4)) continue;
+    const after = new Date(tsOf(m) - 864e5).toISOString();
+    const base = `Team Liquid vs ${m.opp} ${m.event}`;
+    try {
+      if (!m.highlights) { budget--; m.highlights = pickVideo(await yt(`${base} highlights`, after), m, "highlights"); }
+      if (!m.vod && budget > 0) { budget--; m.vod = pickVideo(await yt(`${base} full match`, after), m, "vod"); }
+    } catch (e) { console.warn("YouTube search failed:", e.message); budget = 0; }
+    m.mediaTries = tries + 1; m.mediaAt = new Date(NOW).toISOString();
+  }
+}
+
+/* ---------- Liquipedia calendar export (upcoming matches, player games too) ---------- */
+const ICS_GAMES = { dota: "dota2", dota2: "dota2", cs: "cs2", cs2: "cs2", csgo: "cs2", lol: "lol", val: "val", valorant: "val", r6: "r6", r6s: "r6", mlbb: "mlbb", rl: "rl", ow: "ow", apex: "apex", hok: "hok", sc2: "sc2", chess: "chess" };
+async function icsUpcoming() {
+  if (!ICS_URL) return [];
+  const r = await fetch(ICS_URL, { headers: { "User-Agent": UA } });
+  if (!r.ok) throw new Error(`Calendar HTTP ${r.status}`);
+  const text = (await r.text()).replace(/\r?\n[ \t]/g, "");
+  const out = [];
+  for (const block of text.split("BEGIN:VEVENT").slice(1)) {
+    const get = k => { const mm = block.match(new RegExp(`^${k}(?:;[^:\\n]*)?:(.*)$`, "m")); return mm ? mm[1].trim().replace(/\\n/g, "\n").replace(/\\([,;])/g, "$1") : ""; };
+    const ds = get("DTSTART").match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/);
+    if (!ds) continue;
+    const start = Date.UTC(+ds[1], ds[2] - 1, +ds[3], +ds[4], +ds[5], +ds[6]);
+    if (start < NOW || start - NOW > 7 * 864e5) continue;
+    const sm = get("SUMMARY").replace(/![a-z0-9]+!x/gi, "").match(/^\[([^\]]+)\]\s*(.*?)\s+vs\.?\s*(.*?)(?:\s*@\s+(.*))?$/i);
+    if (!sm) continue;
+    const game = ICS_GAMES[sm[1].toLowerCase().replace(/\s/g, "")] || "other";
+    const me = sm[2].trim(), opp = sm[3].trim() || "TBD", where = (sm[4] || "").trim();
+    const desc = get("DESCRIPTION");
+    const lp = (desc.match(/https:\/\/liquipedia\.net\/\S+/) || [])[0];
+    const stream = (desc.match(/https:\/\/(?:www\.)?(?:twitch\.tv|youtube\.com|kick\.com)\/\S+/) || [])[0];
+    const m = { id: `${game}-cal-${start}-${opp.toLowerCase().replace(/[^a-z0-9]+/g, "")}`, game, event: where || "TBD", stage: "", opp: strip(opp) || "TBD",
+      tl: 0, op: 0, status: "upcoming", date: new Date(start).toISOString().slice(0, 10), start: new Date(start).toISOString() };
+    if (!/^(tl|team liquid)$/i.test(me)) m.tlName = strip(me);
+    if (game === "other") m.gameName = sm[1];
+    if (lp) m.url = lp.replace(/[).,]+$/, "");
+    if (stream) m.stream = stream.replace(/[).,]+$/, "");
+    out.push(m);
+  }
+  return out;
+}
+
+/* ---------- main ---------- */
+const prev = await loadPrev();
+let recs;
+try {
+  if (args.fixture) {
+    const j = JSON.parse(await readFile(args.fixture, "utf8"));
+    recs = Array.isArray(j) ? j : j.result || [];
+  } else if (!API_KEY) {
+    throw new Error("LIQUIPEDIA_API_KEY is not set");
+  } else {
+    recs = await lpdb();
+  }
+} catch (e) {
+  // Keep serving the last good feed; its old updatedAt makes the widget show it is stale.
+  console.error("Update skipped:", e.message);
+  await mkdir(dirname(OUT), { recursive: true });
+  await writeFile(OUT, JSON.stringify(prev, null, 2) + "\n");
+  process.exit(0);
+}
+
+const byId = new Map();
+for (const m of recs.map(toMatch).filter(Boolean)) if (!byId.has(m.id)) byId.set(m.id, m);
+const fresh = [...byId.values()];
+const live = fresh.filter(m => m.status === "live").sort((a, b) => tsOf(b) - tsOf(a)).slice(0, 4);
+let cal = [];
+try { cal = await icsUpcoming(); } catch (e) { console.warn("Calendar skipped:", e.message); }
+const lpdbUp = fresh.filter(m => m.status === "upcoming" && tsOf(m) - NOW < 7 * 864e5);
+const dupe = c => lpdbUp.some(m => Math.abs(tsOf(m) - tsOf(c)) < 3 * 36e5 && m.opp.toLowerCase().includes(c.opp.toLowerCase().split(" ")[0]));
+const upcoming = [...lpdbUp, ...cal.filter(c => !dupe(c))].sort((a, b) => tsOf(a) - tsOf(b)).slice(0, MAX_UPCOMING);
+const notFinal = new Set([...live, ...upcoming].map(m => m.id));
+const recentMap = new Map((prev.recent || []).filter(m => m && m.id && !notFinal.has(m.id)).map(m => [m.id, m]));
+for (const m of fresh.filter(m => m.status === "final")) {
+  const old = recentMap.get(m.id) || {};
+  // Keep video links found on earlier runs unless Liquipedia now has its own.
+  recentMap.set(m.id, { ...old, ...m, vod: m.vod || old.vod || null, highlights: old.highlights || null, mediaTries: old.mediaTries, mediaAt: old.mediaAt });
+}
+const recent = [...recentMap.values()].sort((a, b) => tsOf(b) - tsOf(a)).slice(0, MAX_RECENT);
+await addMedia(recent);
+
+const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent };
+await mkdir(dirname(OUT), { recursive: true });
+await writeFile(OUT, JSON.stringify(next, null, 2) + "\n");
+
+const lines = alertsFor(prev, next);
+console.log(`Feed: ${live.length} live, ${upcoming.length} upcoming, ${recent.length} recent from ${recs.length} Liquipedia records.`);
+if (lines.length) console.log("Alerts:\n" + lines.join("\n"));
+await postSlack(lines);

@@ -1,0 +1,434 @@
+{
+  "v": 1,
+  "updatedAt": "2026-12-14T23:00:00Z",
+  "live": [],
+  "upcoming": [
+    {
+      "id": "chess-scc26-sindarov",
+      "game": "chess",
+      "event": "Speed Chess Championship 2026",
+      "stage": "Round of 16",
+      "opp": "Javokhir Sindarov",
+      "oppTag": "JS",
+      "tl": 0,
+      "op": 0,
+      "status": "upcoming",
+      "date": "2026-12-16",
+      "start": "2026-12-16T17:30:00Z",
+      "stream": "https://www.twitch.tv/Chess",
+      "url": "https://liquipedia.net/chess/Speed_Chess_Championship/2026"
+    },
+    {
+      "id": "chess-scc26-movahed",
+      "game": "chess",
+      "event": "Speed Chess Championship 2026",
+      "stage": "Round of 16",
+      "opp": "Sina Movahed",
+      "oppTag": "SM",
+      "tl": 0,
+      "op": 0,
+      "status": "upcoming",
+      "date": "2026-12-17",
+      "start": "2026-12-17T14:00:00Z",
+      "stream": "https://www.twitch.tv/Chess",
+      "url": "https://liquipedia.net/chess/Speed_Chess_Championship/2026"
+    },
+    {
+      "id": "val-blender26-p3-cgn",
+      "game": "val",
+      "event": "Project Blender 2026 Phase 3",
+      "stage": "",
+      "opp": "CGN Esports",
+      "oppTag": "CGN",
+      "tl": 0,
+      "op": 0,
+      "status": "upcoming",
+      "date": "2026-12-18",
+      "start": "2026-12-18T16:00:00Z",
+      "url": "https://liquipedia.net/valorant/Project_Blender/2026/Phase_3"
+    },
+    {
+      "id": "sc2-warditv26-clem",
+      "game": "sc2",
+      "tlName": "Clem",
+      "event": "WardiTV 2026",
+      "stage": "",
+      "opp": "TBD",
+      "tl": 0,
+      "op": 0,
+      "status": "upcoming",
+      "date": "2026-12-19",
+      "start": "2026-12-19T12:00:00Z",
+      "url": "https://liquipedia.net/starcraft2/WardiTV_2026"
+    }
+  ],
+  "recent": [
+    {
+      "id": "dota2-dl30-gf",
+      "game": "dota2",
+      "event": "DreamLeague Season 30",
+      "stage": "Grand final",
+      "bo": 5,
+      "opp": "Team Yandex",
+      "oppTag": "TY",
+      "tl": 3,
+      "op": 2,
+      "status": "final",
+      "date": "2026-12-13",
+      "title": true,
+      "note": "Down 0–2, then three straight wins to end Yandex's 20-game run. Second title in a row after BLAST Slam IX.",
+      "games": [
+        {
+          "w": "op",
+          "tl": 18,
+          "op": 29,
+          "len": "42:44"
+        },
+        {
+          "w": "op",
+          "tl": 45,
+          "op": 47,
+          "len": "59:57"
+        },
+        {
+          "w": "tl",
+          "tl": 47,
+          "op": 28,
+          "len": "1:01:35",
+          "vod": "https://www.youtube.com/watch?v=JjcHLjl1WIY"
+        },
+        {
+          "w": "tl",
+          "tl": 29,
+          "op": 19,
+          "len": "39:29",
+          "vod": "https://www.youtube.com/watch?v=W5GF6_7XnrU"
+        },
+        {
+          "w": "tl",
+          "len": "47 min",
+          "vod": "https://www.youtube.com/watch?v=anRPUil2hCk"
+        }
+      ],
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=WZygbJj49hs",
+        "label": "Official Filipino broadcast, full series"
+      },
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=Yk0Uy3MbiU8",
+        "label": "Fan upload; Russian cut also on YouTube"
+      },
+      "lookAt": [
+        {
+          "label": "ESL Dota 2 on Twitch (VODs)",
+          "url": "https://www.twitch.tv/esl_dota2/videos"
+        },
+        {
+          "label": "Liquipedia match page",
+          "url": "https://liquipedia.net/dota2/DreamLeague/30"
+        },
+        {
+          "label": "YouTube search",
+          "url": "https://www.youtube.com/results?search_query=Team+Liquid+Team+Yandex+DreamLeague+Season+30+grand+final"
+        }
+      ]
+    },
+    {
+      "id": "dota2-dl30-lbf",
+      "game": "dota2",
+      "event": "DreamLeague Season 30",
+      "stage": "Lower bracket final",
+      "bo": 3,
+      "opp": "1w Team",
+      "oppTag": "1W",
+      "tl": 2,
+      "op": 1,
+      "status": "final",
+      "date": "2026-12-13",
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=WZygbJj49hs",
+        "label": "Official Filipino broadcast of the final day (this series plays first)"
+      },
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=6ra2W2g7UZQ",
+        "label": "Russian-language highlights; no English cut found"
+      },
+      "lookAt": [
+        {
+          "label": "ESL Dota 2 on Twitch (VODs)",
+          "url": "https://www.twitch.tv/esl_dota2/videos"
+        },
+        {
+          "label": "Liquipedia match page",
+          "url": "https://liquipedia.net/dota2/DreamLeague/30"
+        }
+      ]
+    },
+    {
+      "id": "dota2-dl30-ubf",
+      "game": "dota2",
+      "event": "DreamLeague Season 30",
+      "stage": "Upper bracket final",
+      "bo": 3,
+      "opp": "Team Yandex",
+      "oppTag": "TY",
+      "tl": 0,
+      "op": 2,
+      "status": "final",
+      "date": "2026-12-12",
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=xHpeDZ8IBrg",
+        "label": "Official Filipino broadcast of the day"
+      },
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=dixwn2U_W0k",
+        "label": "YouTube"
+      },
+      "lookAt": [
+        {
+          "label": "ESL Dota 2 on Twitch (VODs)",
+          "url": "https://www.twitch.tv/esl_dota2/videos"
+        },
+        {
+          "label": "Liquipedia match page",
+          "url": "https://liquipedia.net/dota2/DreamLeague/30"
+        }
+      ]
+    },
+    {
+      "id": "dota2-dl30-ubsf",
+      "game": "dota2",
+      "event": "DreamLeague Season 30",
+      "stage": "Upper bracket semifinal",
+      "bo": 3,
+      "opp": "Natus Vincere",
+      "oppTag": "NAVI",
+      "tl": 2,
+      "op": 1,
+      "status": "final",
+      "date": "2026-12-10",
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=fivUgtKL0DE",
+        "label": "Ukrainian broadcast, full series"
+      },
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=BkipNeYQitA",
+        "label": "YouTube"
+      },
+      "lookAt": [
+        {
+          "label": "ESL Dota 2 on Twitch (VODs)",
+          "url": "https://www.twitch.tv/esl_dota2/videos"
+        },
+        {
+          "label": "Liquipedia match page",
+          "url": "https://liquipedia.net/dota2/DreamLeague/30"
+        }
+      ]
+    },
+    {
+      "id": "dota2-dl30-ubqf",
+      "game": "dota2",
+      "event": "DreamLeague Season 30",
+      "stage": "Upper bracket quarterfinal",
+      "bo": 3,
+      "opp": "LGD Gaming",
+      "oppTag": "LGD",
+      "tl": 2,
+      "op": 0,
+      "status": "final",
+      "date": "2026-12-10",
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=eJEqzbWtBdc",
+        "label": "Official Filipino broadcast of the day (this series plays first)"
+      },
+      "highlights": null,
+      "lookAt": [
+        {
+          "label": "ESL Dota 2 on Twitch (VODs)",
+          "url": "https://www.twitch.tv/esl_dota2/videos"
+        },
+        {
+          "label": "Liquipedia match page",
+          "url": "https://liquipedia.net/dota2/DreamLeague/30"
+        },
+        {
+          "label": "YouTube search",
+          "url": "https://www.youtube.com/results?search_query=Team+Liquid+LGD+DreamLeague+Season+30+highlights"
+        }
+      ]
+    },
+    {
+      "id": "cs2-sgmajor26-s2-mibr",
+      "game": "cs2",
+      "event": "PGL Major Singapore 2026",
+      "stage": "Stage 2 elimination match",
+      "bo": 3,
+      "opp": "MIBR",
+      "oppTag": "MIBR",
+      "tl": 0,
+      "op": 2,
+      "status": "final",
+      "date": "2026-11-30",
+      "note": "Knocked out of the Major with a 1–3 Stage 2 record.",
+      "games": [
+        {
+          "w": "op",
+          "map": "Cache",
+          "tl": 6,
+          "op": 13
+        },
+        {
+          "w": "op",
+          "map": "Anubis",
+          "tl": 10,
+          "op": 13
+        }
+      ],
+      "vod": null,
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=icoh4bh1jzo",
+        "label": "YouTube"
+      },
+      "lookAt": [
+        {
+          "label": "PGL on Twitch (VODs)",
+          "url": "https://www.twitch.tv/pgl/videos"
+        },
+        {
+          "label": "YouTube search",
+          "url": "https://www.youtube.com/results?search_query=Liquid+vs+MIBR+PGL+Major+Singapore+2026+full+match"
+        }
+      ]
+    },
+    {
+      "id": "dota2-slam9-gf",
+      "game": "dota2",
+      "event": "BLAST Slam IX",
+      "stage": "Grand final",
+      "bo": 5,
+      "opp": "Team Yandex",
+      "oppTag": "TY",
+      "tl": 3,
+      "op": 2,
+      "status": "final",
+      "date": "2026-11-29",
+      "title": true,
+      "vod": {
+        "url": "https://www.youtube.com/@BLASTDota/streams",
+        "label": "Official BLAST stream VOD (Grand Finals day)"
+      },
+      "highlights": null,
+      "lookAt": [
+        {
+          "label": "Full series fan upload",
+          "url": "https://www.youtube.com/watch?v=7AdsX2mOSv4"
+        },
+        {
+          "label": "YouTube search",
+          "url": "https://www.youtube.com/results?search_query=BLAST+Slam+IX+grand+final+Liquid+Yandex+highlights"
+        }
+      ]
+    },
+    {
+      "id": "r6-osaka26-qf",
+      "game": "r6",
+      "event": "BLAST R6 Major Osaka",
+      "stage": "Quarterfinal",
+      "bo": 3,
+      "opp": "DarkZero",
+      "oppTag": "DZ",
+      "tl": 1,
+      "op": 2,
+      "status": "final",
+      "date": "2026-11-13",
+      "note": "Out in the quarterfinals after a 3–0 Swiss stage.",
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=dhum8Yuopbw",
+        "label": "Official Rainbow Six Esports VOD"
+      },
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=cOG6YrIk9rg",
+        "label": "Official Rainbow Six Esports"
+      },
+      "lookAt": []
+    },
+    {
+      "id": "lol-worlds26-r4",
+      "game": "lol",
+      "event": "Worlds 2026",
+      "stage": "Swiss round 4",
+      "bo": 3,
+      "opp": "LOS",
+      "oppTag": "LOS",
+      "tl": 1,
+      "op": 2,
+      "status": "final",
+      "date": "2026-10-30",
+      "note": "Eliminated from Worlds in the Swiss stage.",
+      "vod": null,
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=6_F4SR66uv0",
+        "label": "All three games"
+      },
+      "lookAt": [
+        {
+          "label": "LoL Esports VODs",
+          "url": "https://lolesports.com/vods"
+        },
+        {
+          "label": "YouTube search",
+          "url": "https://www.youtube.com/results?search_query=Team+Liquid+vs+LOS+Worlds+2026+full+game"
+        }
+      ],
+      "games": [
+        {
+          "w": "op",
+          "tl": 7,
+          "op": 15,
+          "len": "30 min"
+        },
+        {
+          "w": "tl",
+          "tl": 15,
+          "op": 8,
+          "len": "38 min",
+          "vod": "https://www.youtube.com/watch?v=gy-0JMh6iNY"
+        },
+        {
+          "w": "op",
+          "tl": 5,
+          "op": 17,
+          "len": "47 min"
+        }
+      ]
+    },
+    {
+      "id": "val-champs26-groupc",
+      "game": "val",
+      "event": "VALORANT Champions Shanghai",
+      "stage": "Group C decider",
+      "bo": 3,
+      "opp": "G2 Esports",
+      "oppTag": "G2",
+      "tl": 0,
+      "op": 2,
+      "status": "final",
+      "date": "2026-10-03",
+      "vod": {
+        "url": "https://www.youtube.com/watch?v=pL0SOPfwJq8",
+        "label": "Official Thai broadcast of the day"
+      },
+      "highlights": {
+        "url": "https://www.youtube.com/watch?v=DubZpq3VZQo",
+        "label": "Official VCT upload titled G2 vs. TL (may be the full match)"
+      },
+      "lookAt": [
+        {
+          "label": "YouTube search",
+          "url": "https://www.youtube.com/results?search_query=G2+vs+TL+VALORANT+Champions+Shanghai+highlights"
+        }
+      ]
+    }
+  ]
+}

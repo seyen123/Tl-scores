@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TL Scores</string>
+    <string name="widget_desc">Team Liquid\'s live match, or the latest results on rotation</string>
+    <string name="channel_name">Wins and live matches</string>
+</resources>

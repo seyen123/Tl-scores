@@ -1,0 +1,49 @@
+{
+  "result": [
+    {
+      "wiki": "dota2", "match2id": "SAMPLE_0001", "pagename": "Sample_Cup/Playoffs",
+      "tournament": "Sample Cup", "date": "2026-12-20 18:00:00", "finished": 0, "bestof": 3,
+      "match2bracketdata": { "title": "Upper bracket final" },
+      "match2opponents": [
+        { "name": "Team Liquid", "score": 0, "teamtemplate": { "shortname": "Liquid" } },
+        { "name": "Team Spirit", "score": 0, "teamtemplate": { "shortname": "TS" } }
+      ],
+      "match2games": []
+    },
+    {
+      "wiki": "counterstrike", "match2id": "SAMPLE_0002", "pagename": "Sample_Masters",
+      "tournament": "Sample Masters", "date": "2026-12-14 20:30:00", "finished": 0, "bestof": 3,
+      "match2bracketdata": { "header": "Semifinals" },
+      "match2opponents": [
+        { "name": "MOUZ", "score": 0, "teamtemplate": { "shortname": "MOUZ" } },
+        { "name": "Team Liquid", "score": 1 }
+      ],
+      "match2games": [
+        { "map": "Mirage", "winner": 2, "scores": [9, 13] },
+        { "map": "Inferno", "winner": "", "scores": [4, 6] },
+        { "map": "Nuke", "winner": "", "scores": ["", ""] }
+      ]
+    },
+    {
+      "wiki": "dota2", "match2id": "SAMPLE_0003", "pagename": "Sample_Cup/Playoffs",
+      "tournament": "Sample Cup", "date": "2026-12-14 12:00:00", "finished": 1, "bestof": 5, "winner": 1,
+      "match2bracketdata": { "title": "Grand Final" },
+      "match2opponents": [
+        { "name": "Team Liquid", "score": 3 },
+        { "name": "Team Yandex", "score": 1, "teamtemplate": { "shortname": "TY" } }
+      ],
+      "match2games": [
+        { "map": "Map 1", "winner": 1, "length": "35:10" },
+        { "map": "Map 2", "winner": 2, "length": "41:02" },
+        { "map": "Map 3", "winner": 1, "length": "29:44" },
+        { "map": "Map 4", "winner": 1, "length": "38:20" },
+        { "map": "Map 5", "winner": "", "length": "" }
+      ]
+    },
+    {
+      "wiki": "leagueoflegends", "match2id": "SAMPLE_0004", "pagename": "Other",
+      "tournament": "Unrelated", "date": "2026-12-14 10:00:00", "finished": 1,
+      "match2opponents": [ { "name": "T1", "score": 2 }, { "name": "Gen.G", "score": 1 } ]
+    }
+  ]
+}

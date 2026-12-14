@@ -1,0 +1,12 @@
+{
+  "name": "tl-scores",
+  "private": true,
+  "type": "module",
+  "description": "Team Liquid live score widget fed by the Liquipedia API, published with GitHub Pages",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "test": "node scripts/update.mjs --fixture=scripts/sample-lpdb.json --prev=public/feed.json --now=2026-12-14T21:00:00Z --out=/tmp/tl-feed-test.json --dry",
+    "serve": "npx --yes http-server public -p 8080 -c-1"
+  },
+  "engines": { "node": ">=18" }
+}

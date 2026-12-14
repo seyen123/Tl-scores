@@ -1,0 +1,46 @@
+name: Build Android widget
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Work out the feed URL
+        id: url
+        run: |
+          if [ -n "${{ vars.FEED_URL }}" ]; then url="${{ vars.FEED_URL }}"
+          else owner="${GITHUB_REPOSITORY_OWNER,,}"; repo="${GITHUB_REPOSITORY#*/}"; url="https://${owner}.github.io/${repo}/feed.json"; fi
+          echo "feed=$url" >> "$GITHUB_OUTPUT"
+          echo "Feed URL baked into the app: $url"
+
+      - name: Build APK
+        working-directory: mobile/android
+        run: gradle assembleRelease --no-daemon -PfeedUrl="${{ steps.url.outputs.feed }}" -PversionCode="${{ github.run_number }}"
+
+      - name: Publish as the android-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk tl-scores.apk
+          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --title "TL Scores for Android" --notes "Latest Android widget build. Download tl-scores.apk." --latest=false
+          gh release upload android-latest tl-scores.apk --clobber
