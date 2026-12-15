@@ -11,8 +11,13 @@ The scoreboard, the office TV board (/tv/) and the corner video caption show `lo
 | `val.png` | VALORANT | added: V mark only (red), the wordmark is too small at icon size |
 | `sc2.png` | StarCraft II | added (metal finish kept; the baked-in checkerboard background removed) |
 | `chess.png` | Chess | added: Chess.com pawn (green kept) |
-| `mlbb.png`, `rl.png`, `ow.png`, `apex.png`, `hok.png` | Mobile Legends, Rocket League, Overwatch, Apex Legends, Honor of Kings | add when those teams have matches |
+| `apex.png` | Apex Legends | added: symbol only (white), the wordmark is too small at icon size |
+| `hok.png` | Honor of Kings | added: symbol only (gold kept) |
+| `mlbb.png` | Mobile Legends: Bang Bang | added: M symbol only (white) |
+| `ow.png` | Overwatch | added: dark ring turned white so it shows on navy, orange arc kept |
+| `rl.png` | Rocket League | added (colours and light outer border kept) |
 
 Use a transparent PNG, about 512 px on the long side, light or coloured artwork (the screens are dark navy).
-The originals are in `assets/logo-sources/`; `python3 assets/logo-sources/make.py` rebuilds these files from them
-(removes the background, turns black artwork white, trims).
+The originals are in `assets/logo-sources/`. From the repo root, `python3 assets/logo-sources/make.py` rebuilds every file
+(or `... make.py ow rl` for just some): it removes the background, turns dark artwork white, trims and sizes to 512 px.
+To swap a logo, replace its original there, run the script, and commit both.
