@@ -973,6 +973,9 @@ body.keyed .rhint,#live.fresh .rhint{display:flex}
 .tk{-webkit-mask-image:linear-gradient(90deg,#000 92%,rgba(0,0,0,0))}
 .upnext.on,.retn.on{margin-right:14px;padding:9px 18px;border-radius:99px;font-size:21px;background:linear-gradient(180deg,rgba(120,210,245,.26),rgba(59,176,212,.1));box-shadow:inset 0 0 0 1.5px rgba(140,220,250,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 .retn.on{background:linear-gradient(180deg,rgba(255,224,138,.26),rgba(247,201,94,.1));box-shadow:inset 0 0 0 1.5px rgba(255,224,138,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* full-screen views (live stream, player) hide the header so the clock capsule never sits on top of them */
+#screen.cover .top{visibility:hidden}
 </style>
 </head>
 <body>

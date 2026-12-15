@@ -2,15 +2,17 @@
 
 The TV board lives at **https://seyen123.github.io/Tl-scores/tv/**.
 
-It's built to be read in two seconds by someone walking past:
+It's built to be read in two seconds by someone walking past, with a liquid-glass look: translucent panels with light catching their edges, floating over a slow cyan and purple glow.
 
-- **The headline** across the top shows one thing at a time, in big letters: what's live, what we just won, what's next (with a countdown), office announcements and the next big event. It changes every 9 seconds with a wipe cut at the angle of the horse's mane.
+- **The headline** across the top shows one thing at a time, in big letters: what's live, what we just won, what's next (with a countdown), office announcements and the next big event. It changes every 10 seconds, and the most important one (live, a fresh win, a match within 3 hours) comes back every other turn. A thin line under it shows when it will change. In the last 15 minutes before a match it stays on that match.
 - **Coming up** lists the next three matches in plain words ("TOMORROW 08:00 · IN 20H"). **Results** lists the last five. Colour means the result: gold only for titles, cyan for wins, coral for losses. The game's colour is just the thin edge and the logo.
-- **The corner video** plays fresh highlights, then the newest Team Liquid YouTube uploads, then older highlights.
-- **The bottom line** shows one headline at a time: results, win streaks, upcoming matches, new videos.
+- **The corner video** plays 30 seconds of each clip: fresh highlights, the newest Team Liquid YouTube uploads (new ones twice as often for two days), then older highlights.
+- **The bottom line** shows one headline at a time: results, win streaks, upcoming matches, new videos. It changes 5 seconds after the headline, so only one thing on screen changes at a time.
 - Flip tiles are used for numbers only (the clock, scores, countdowns).
 
-The loop: the board for 30 seconds, then **This week** (every Team Liquid match in the next 7 days, in the TV's time zone), then each recent game full screen, then **Last week in TL** on Mondays and Tuesdays (series won and lost, titles, biggest moments), then back to the board.
+**The board is the landing page.** It stays up for 5 minutes, then takes a short break of at most two pages (about 25 seconds) and comes back. Breaks alternate between **This week** (every match in the next 7 days, in the TV's time zone) plus one game, and two games; the games rotate newest first, so a regular sees each one a couple of times an hour without repeats. **Last week in TL** (series won and lost, titles, biggest moments) takes the This week slot on Monday and Tuesday mornings. Ten seconds before a break, an "Up next" pill at the bottom says what's coming.
+
+The rhythm adapts: within an hour of a match the board stays up for 8 minutes and only shows This week, with no breaks at all in the last 15 minutes; after a result it shows that game first; on quiet days it breaks every 4 minutes. A celebration counts as the break. This follows signage research: passers-by look for about 2–5 seconds, so they should almost always land on the board.
 
 **Nights and weekends** (8 pm to 7 am, and Saturday and Sunday, in the TV's time) the TV switches to a quiet screen when nothing is live and no match starts within 90 minutes: a line drawing of the crest with light tracing it, a big clock, the next match, and the last 30 results as small bars. It moves a little every 5 minutes so nothing burns in. It switches back on its own 90 minutes before a match.
 
@@ -24,7 +26,7 @@ The board needs a stream link for the live game. Streams come from the match cal
 
 | Where | Keys |
 |---|---|
-| Anywhere | Any key stops the loop and shows the remote hints at the bottom (they stay hidden otherwise). If nobody presses anything for 90 seconds, the loop starts again. |
+| Anywhere | Any key stops the loop and shows the remote hints at the bottom (they stay hidden otherwise). If nobody presses anything for 90 seconds, the board takes back over; a "Back to the board in 10 s" pill counts down first. |
 | Live stream | **OK** sound on or off · any other key goes to the board (the stream comes back after 90 seconds without a key press) |
 | Board | **▲ ▼** choose a match · **OK** open it · **▶** move to the corner video · **BACK** restart the loop |
 | Match page | **◀ ▶** choose Highlights, Full VOD or a single game (G3, G4…) · **OK** play · **▲ ▼** next or previous match · **BACK** return to the board |
@@ -41,8 +43,9 @@ Add these to the end of the URL, for example `.../tv/?games=dota2&tz=America/Chi
 | `games=dota2,cs2` | Only these teams (handy for a team room) | all |
 | `tz=America/Chicago` | Time zone for match times | the TV's own |
 | `clocks=Utrecht:Europe/Amsterdam,LA:America/Los_Angeles` | Extra clocks under the main one | none |
-| `home=30` | Seconds on the board before cycling | 30 |
-| `slide=12` | Seconds per game | 12 |
+| `home=300` | Seconds on the board between short breaks (setting it turns off the automatic 8 / 5 / 4 minute rhythm) | 5 min, adaptive |
+| `slide=10` | Seconds per game page in a break | 10 |
+| `idle=90` | Seconds without a key press before the board takes back over | 90 |
 | `n=8` | How many recent games to cycle through | 8 |
 | `sound=1` | Chime on wins | off |
 | `pip=0` | Thumbnails instead of the corner video (for slow TVs) | video on |
