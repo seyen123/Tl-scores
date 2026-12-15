@@ -976,6 +976,47 @@ body.keyed .rhint,#live.fresh .rhint{display:flex}
 
 /* full-screen views (live stream, player) hide the header so the clock capsule never sits on top of them */
 #screen.cover .top{visibility:hidden}
+
+/* ================= watch prompts =================
+   Plain cues for "you can watch this": the play button marks every game with video, the results header says how,
+   and a focused row (remote) or a hovered row (pointer) shows exactly what OK or a tap will do. */
+.pbm{display:inline-block;position:relative;flex:none;width:28px;height:28px;margin-right:12px;border-radius:50%;vertical-align:middle;
+  background:linear-gradient(180deg,#a8e8fa,#3bb0d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 3px rgba(59,176,212,.18)}
+.pbm::after{content:"";position:absolute;left:11px;top:8px;border-left:9px solid #001538;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.lh .cta{display:flex;align-items:center;margin-left:auto;margin-right:26px;font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;color:#cdeefc;white-space:nowrap}
+.lh .cta kbd{display:inline-block;min-width:36px;height:26px;margin:0 7px;padding:0 6px;border-radius:13px;background:#eaf8ff;color:#001538;font:800 15px/26px "Barlow Condensed",sans-serif;text-align:center;letter-spacing:.06em}
+.lh .cta-p{display:none}
+body.pointer .lh .cta-r{display:none}
+body.pointer .lh .cta-p{display:inline}
+.lh em{margin-left:0}
+.res{position:relative}
+.row .pb,.cap .pb{flex:none;position:relative;width:40px;height:40px;margin-right:14px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(160,228,250,.4),rgba(59,176,212,.14));box-shadow:inset 0 0 0 1.5px rgba(160,228,250,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+.row .pb::after,.cap .pb::after{content:"";position:absolute;left:15px;top:12px;border-left:13px solid #eaf8ff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.row .pb.live,.cap .pb.live{background:linear-gradient(180deg,#ff7aa0,#e6245a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.row.focus .pb,body.pointer .row:hover .pb,.card.focus .cap .pb,body.pointer #pipCard:hover .cap .pb{background:linear-gradient(180deg,#c4f1ff,#3bb0d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 4px rgba(59,176,212,.28)}
+.row.focus .pb::after,body.pointer .row:hover .pb::after,.card.focus .cap .pb::after,body.pointer #pipCard:hover .cap .pb::after{border-left-color:#001538}
+.cap{position:relative}
+.cap .pb{position:absolute;right:18px;top:16px;margin:0}
+.cap b{padding-right:52px}
+.row .wtag{position:absolute;right:100%;top:50%;margin-right:14px;display:flex;align-items:center;height:44px;padding:0 18px 0 8px;border-radius:22px;white-space:nowrap;pointer-events:none;
+  opacity:0;transform:translate(12px,-50%);transition:opacity .14s ease-out,transform .14s ease-out;
+  background:linear-gradient(180deg,rgba(42,112,196,.97),rgba(8,40,104,.98));box-shadow:inset 0 0 0 1.5px rgba(160,230,255,.85),inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -10px rgba(0,0,0,.7);
+  font:800 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#fff}
+.row .wtag kbd{display:inline-block;min-width:40px;height:30px;margin-right:12px;padding:0 6px;border-radius:15px;background:#eaf8ff;color:#001538;font:800 16px/30px "Barlow Condensed",sans-serif;text-align:center;letter-spacing:.06em}
+.row .wtag .tri{display:inline-block;width:0;height:0;margin-right:9px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.row.focus .wtag,body.pointer .row:hover .wtag{opacity:1;transform:translate(0,-50%)}
+body.pointer .row .wtag kbd{display:none}
+body.pointer .row.focus:not(:hover) .wtag{opacity:0;transform:translate(12px,-50%)}
+body.pointer .row:hover{background:linear-gradient(90deg,rgba(59,176,212,.22),rgba(86,81,237,.14))}
+.acts .hint,body.keyed .acts .hint{display:inline-flex;align-items:center;height:62px;padding:0 28px;border-radius:31px;
+  background:linear-gradient(180deg,rgba(42,104,190,.55),rgba(8,34,92,.7));box-shadow:inset 0 0 0 1.5px rgba(160,228,250,.55),inset 0 1px 0 rgba(255,255,255,.4);color:#e8f7ff}
+.acts .hint .pbm{width:38px;height:38px;margin:0 14px 0 -14px}
+.acts .hint .pbm::after{left:15px;top:11px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px}
+.act .okc{display:none;min-width:40px;height:30px;margin-right:12px;padding:0 6px;border-radius:15px;background:#001538;color:#eaf8ff;font:800 16px/30px "Barlow Condensed",sans-serif;text-align:center;letter-spacing:.06em}
+.act.focus .okc{display:inline-block}
+body.pointer .act .okc{display:none}
+#hero,.thumb[data-act]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1001,10 +1042,10 @@ body.keyed .rhint,#live.fresh .rhint{display:flex}
   </header>
 
   <section class="view on" id="home">
-    <div class="hero" id="hero"><div class="hedge"></div><div class="hin" id="heroIn"><div class="mane" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="hdots" id="heroDots"></div><i class="hprog" id="heroProg"></i></div>
+    <div class="hero" id="hero" data-act="hero"><div class="hedge"></div><div class="hin" id="heroIn"><div class="mane" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="hdots" id="heroDots"></div><i class="hprog" id="heroProg"></i></div>
     <div class="lists">
       <div class="lst" id="depB"><div class="lh"><b>COMING UP</b><span id="tzNote"></span></div><div id="depRows"></div></div>
-      <div class="lst" id="arrB"><div class="lh"><b>RESULTS</b><em id="arrPg"></em></div><div id="arrRows"></div></div>
+      <div class="lst" id="arrB"><div class="lh"><b>RESULTS</b><span class="cta"><span class="pbm"></span><span class="cta-r">PRESS <kbd>OK</kbd> OR TAP A GAME TO WATCH</span><span class="cta-p">TAP A GAME TO WATCH IT</span></span><em id="arrPg"></em></div><div id="arrRows"></div></div>
     </div>
     <div class="side">
       <div class="card" id="pipCard">
@@ -1460,7 +1501,7 @@ function depRow(m, r) {
     : air ? '<span class="badge live">ON NOW</span>' : '<span class="badge ' + siClass(m) + ' si">' + esc(inText(m)) + "</span>";
   return '<div class="row' + (focusId() === m.id ? " focus" : "") + '" style="--r:' + r + '" data-r="' + r + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '" data-act="open">' +
     '<span class="edge"></span>' + logoOr(m, "lg") + '<span class="when">' + esc(air ? "ON NOW" : d ? whenRel(m) : relDay(m)) + "</span>" +
-    '<span class="vs"><b>' + esc(vsLine(m)) + "</b><span>" + esc(evLine(m)) + '</span></span><span class="res">' + res + "</span></div>";
+    '<span class="vs"><b>' + esc(vsLine(m)) + "</b><span>" + esc(evLine(m)) + '</span></span><span class="res">' + watchBits(m, air || live) + res + "</span></div>";
 }
 function arrRow(m, r, blank, feat) {
   var k = kind(m), title = k === "win" && m.title, sc = m.tl + "-" + m.op;
@@ -1468,7 +1509,13 @@ function arrRow(m, r, blank, feat) {
   return '<div class="row' + (title ? " title" : "") + (feat ? " feat" : "") + (focusId() === m.id ? " focus" : "") + '" style="--r:' + r + '" data-r="' + r + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '" data-act="open">' +
     '<span class="edge"></span>' + logoOr(m, "lg") + '<span class="when">' + esc(relDay(m)) + "</span>" +
     '<span class="vs"><b>' + esc(vsLine(m)) + "</b><span>" + esc(evLine(m)) + '</span></span><span class="res">' +
-    flap(sc, sc.length, "rm " + (title ? "champ" : k === "win" ? "won" : "lost"), "", blank) + badge + "</span></div>";
+    watchBits(m, false) + flap(sc, sc.length, "rm " + (title ? "champ" : k === "win" ? "won" : "lost"), "", blank) + badge + "</span></div>";
+}
+function canWatch(m) { var b = buildBtns(m); return b.length > 1; }
+function watchBits(m, live) {
+  var cw = canWatch(m);
+  return (cw ? '<span class="pb' + (live ? " live" : "") + '" aria-hidden="true"></span>' : "") +
+    '<span class="wtag"><kbd>OK</kbd>' + (cw ? '<i class="tri"></i>' + (live ? "WATCH LIVE" : "WATCH") : "DETAILS") + "</span>";
 }
 function buildNav() {
   nav = liveL().concat(upL()).slice(0, DEP_ROWS).map(function (m) { return m.id; }).concat(recL().map(function (m) { return m.id; }));
@@ -1787,11 +1834,11 @@ function pipCaption() {
   }
   if (c.up) {
     setAttr(card, "data-game", "other");
-    setHTML(cap, '<div class="k">NEW ON YOUTUBE · ' + esc(up(cut(String(c.u.channel).replace(/\s*\|.*$/, ""), 30))) + "</div><b>" + esc(c.u.title) + "</b><span>" + (c.u.at ? "POSTED " + esc(up(ago(Date.parse(c.u.at)))) : "TEAM LIQUID") + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>");
+    setHTML(cap, '<span class="pb" aria-hidden="true"></span><div class="k">NEW ON YOUTUBE · ' + esc(up(cut(String(c.u.channel).replace(/\s*\|.*$/, ""), 30))) + "</div><b>" + esc(c.u.title) + "</b><span>" + (c.u.at ? "POSTED " + esc(up(ago(Date.parse(c.u.at)))) : "TEAM LIQUID") + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>");
     return;
   }
   var m = c.m; setAttr(card, "data-game", gkey(m));
-  setHTML(cap, (c.live ? '<div class="k live">● LIVE NOW · ' + esc(up(c.v.k === "twc" ? "Twitch" : "YouTube")) + "</div>" : '<div class="k">NOW SHOWING · HIGHLIGHTS</div>') +
+  setHTML(cap, '<span class="pb' + (c.live ? " live" : "") + '" aria-hidden="true"></span>' + (c.live ? '<div class="k live">● LIVE NOW · ' + esc(up(c.v.k === "twc" ? "Twitch" : "YouTube")) + "</div>" : '<div class="k">NOW SHOWING · HIGHLIGHTS</div>') +
     "<b>" + (logoTag(m, "lgs") || "") + (m.status === "upcoming" ? esc(up(who(m))) + " VS " : esc(up(who(m))) + " " + m.tl + "–" + m.op + " ") + esc(up(oppN(m))) + "</b><span>" + esc(evLine(m, 40)) + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>");
 }
 function pipStill() {
@@ -1909,13 +1956,13 @@ function spotHTML(m, interactive) {
       (s.games.length ? '<div class="mr"><span class="k">GAME VODS</span><span class="ic y">✓</span><span class="v">' + s.games.map(function (x) { return "Game " + x.n; }).join(", ") + "</span></div>" : "");
   var q = spotQ(m), qUrl = q.url, qLabel = q.label, nb = buildBtns(m).length;
   var acts;
-  if (interactive) acts = '<div class="acts" id="acts">' + btns.map(function (b, i) { return '<button class="act' + (i === bfocus ? " focus" : "") + '" data-act="btn" data-i="' + i + '">' + (b.back ? "" : '<span class="tri"></span>') + esc(b.t) + "</button>"; }).join("") + "</div>";
-  else acts = '<div class="acts"><span class="hint">' + (nb > 1 ? "PRESS <kbd>OK</kbd> TO WATCH ON THIS SCREEN" : "PRESS <kbd>OK</kbd> FOR DETAILS") + "</span></div>";
+  if (interactive) acts = '<div class="acts" id="acts">' + btns.map(function (b, i) { return '<button class="act' + (i === bfocus ? " focus" : "") + '" data-act="btn" data-i="' + i + '"><kbd class="okc">OK</kbd>' + (b.back ? "" : '<span class="tri"></span>') + esc(b.t) + "</button>"; }).join("") + "</div>";
+  else acts = '<div class="acts"><span class="hint">' + (nb > 1 ? '<span class="pbm"></span>PRESS <kbd>OK</kbd> OR TAP TO WATCH HERE' + (qUrl ? " · OR SCAN THE CODE" : "") : (qUrl ? "NO VIDEO ON THIS SCREEN YET · SCAN THE CODE" : "NO VIDEO YET")) + "</span></div>";
   return '<div class="sbg"></div>' + (LOGO[g] === true ? logoTag(m, "biglogo") : '<svg class="motif" viewBox="0 0 200 200" aria-hidden="true">' + (MOTIF[g] || MOTIF.other) + "</svg>") + '<div class="wm">' + esc(gname(m)) + "</div>" +
     '<div class="sl"><div class="st"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg><div><div class="gname">' + logoTag(m, "glogo") + esc(gname(m)) + '</div><div class="stat">' + stat + "</div></div></div>" + score +
     '<div class="sev">' + esc(eventLine(m)) + (mKey(m) ? " <em>· " + esc(longDate(m)) + "</em>" : "") + "</div>" +
     (m.note ? '<p class="note">' + esc(m.note) + "</p>" : "") + (gms ? '<div class="gms">' + gms + "</div>" : "") + "</div>" +
-    '<div class="sr"><div class="thumb">' + (th ? '<img alt="" src="' + esc(th) + '">' + (nb > 1 ? '<span class="playb"></span>' : "") : '<div class="noart"><svg viewBox="-3 -3 106 120"><use href="#crestG" xlink:href="#crestG"/></svg></div>') + "</div>" +
+    '<div class="sr"><div class="thumb"' + (nb > 1 ? ' data-act="watch"' : "") + ">" + (th ? '<img alt="" src="' + esc(th) + '">' + (nb > 1 ? '<span class="playb"></span>' : "") : '<div class="noart"><svg viewBox="-3 -3 106 120"><use href="#crestG" xlink:href="#crestG"/></svg></div>') + "</div>" +
     '<div class="media">' + mediaRows + "</div>" +
     (qUrl ? '<div class="qr"><div class="code">' + qrSVG(qUrl) + "</div><div><b>" + esc(qLabel) + "</b><span>Point your phone camera at the code</span></div></div>" : "") + "</div>" +
     acts + '<div class="prog" id="prog"></div>';
@@ -2039,7 +2086,7 @@ function cadMode() {
   return { k: busy ? "normal" : "quiet", dwell: dwell(busy ? 300 : 240) };
 }
 function cycle() {
-  var md = cadMode(), games = recL().slice(0, CFG.max), pages = [], A = CAD.brk % 2 === 0, nx = nextUp();
+  var md = cadMode(), games = recL().slice(0, CFG.max), gv = games.filter(canWatch), pages = [], A = CAD.brk % 2 === 0, nx = nextUp();
   if (md.k === "pre") return md.ms < 15 * 6e4 ? [] : CFG.week && weekList().length ? [{ t: "week" }] : nx ? [{ t: "spot", m: nx }] : [];
   if (md.k === "fresh" && md.m && !CAD.fresh[md.m.id]) { CAD.fresh[md.m.id] = 1; pages.push({ t: "spot", m: md.m }); }
   if (A) {
@@ -2047,6 +2094,7 @@ function cycle() {
     else if (CFG.week && weekList().length) pages.push({ t: "week" });
   }
   if (A && CAD.brk % 4 === 2 && nx && startOf(nx) && startOf(nx).getTime() - Date.now() < 36 * 36e5 && pages.length < 2) pages.push({ t: "spot", m: nx });
+  if (gv.length) games = gv;
   var guard = 0;
   while (pages.length < 2 && games.length && guard++ < games.length) {
     var g = games[CAD.gi % games.length]; CAD.gi++;
@@ -2142,7 +2190,10 @@ document.addEventListener("keydown", function (e) {
     if (view === "spot" && spotMatch && (k === "ok" || k === "play")) return openGame(spotMatch);
     mode = "browse"; onPip = false;
     if (view === "spot" && spotMatch) { buildNav(); var ix = nav.indexOf(spotMatch.id); focus = ix >= 0 ? ix : 0; }
-    else { buildNav(); focus = Math.min(depCount(), Math.max(0, nav.length - 1)); }
+    else {
+      buildNav(); focus = Math.min(depCount(), Math.max(0, nav.length - 1));
+      for (var wi = depCount(); wi < nav.length; wi++) { var wm = byId(nav[wi]); if (wm && canWatch(wm)) { focus = wi; break; } }
+    }
     showHome(false); renderKeys(); return;
   }
   if (mode === "browse") return browseKey(k);
@@ -2197,6 +2248,8 @@ document.addEventListener("click", function (e) {
   if (!t) { if (mode === "attract" && view === "spot" && spotMatch) openGame(spotMatch); return; }
   var a = t.getAttribute("data-act");
   if (a === "open") { var m = byId(t.getAttribute("data-id")); if (m) openGame(m); }
+  else if (a === "watch") { if (mode !== "game" && spotMatch) openGame(spotMatch); if (btns[0] && !btns[0].back) { bfocus = 0; pressBtn(btns[0]); } }
+  else if (a === "hero") { var hs = HR.list[HR.i]; if (hs && hs.m) openGame(hs.m); }
   else if (a === "btn") { bfocus = Number(t.getAttribute("data-i")); pressBtn(btns[bfocus]); }
   else if (a === "pip" && P.cur) openPlayer(P.cur.v, P.cur.m, pipWhat(), mode === "attract" ? "browse" : mode);
 });

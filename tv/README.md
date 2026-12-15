@@ -32,6 +32,8 @@ The board needs a stream link for the live game. Streams come from the match cal
 | Match page | **◀ ▶** choose Highlights, Full VOD or a single game (G3, G4…) · **OK** play · **▲ ▼** next or previous match · **BACK** return to the board |
 | Video | **OK** or **⏯** pause · **◀ ▶** skip 10 s · **⏪ ⏩** skip 30 s · **BACK** close |
 
+**How people know they can watch.** Every result with a video has a round ▶ button, and the Results header says "Press OK or tap a game to watch" ("Tap a game to watch it" once a mouse or pointer is used). The first remote press jumps to the newest game that has a video. The selected row, or the row under the pointer, shows a "OK ▶ WATCH" label ("OK DETAILS" when there is no video yet). When the loop shows a game page, a pill at the bottom says "Press OK or tap to watch here", and the loop picks games that have a video. On a match page the selected button carries an OK badge. Tapping the big headline opens that game, and tapping the video picture on a game page starts it.
+
 When a video isn't available, the match page says so and shows where to look instead. When an uploader blocks a video from playing outside YouTube, the TV shows a QR code so people can watch it on their phone, and it skips that video for a day.
 
 ## Settings
