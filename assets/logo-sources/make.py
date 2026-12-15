@@ -15,6 +15,26 @@ def extract_colour(path, bg):
     canvas=Image.new('RGBA',(w+2*pad,h+2*pad),(0,0,0,0)); canvas.paste(im,(pad,pad))
     s=512/max(canvas.size)
     return canvas.resize((round(canvas.size[0]*s),round(canvas.size[1]*s)),Image.LANCZOS), 'multicolour'
+def extract_checker(path):
+    # Background is white plus a light-grey checkerboard baked into the image (a fake "transparent" preview).
+    # Remove only the light, grey pixels connected to the image edge, so highlights inside the logo stay.
+    from scipy import ndimage
+    a=np.array(Image.open(path).convert('RGB')).astype(np.float32)
+    mn,mx=a.min(-1),a.max(-1)
+    cand=(mn>=212)&((mx-mn)<=16)
+    lab,_=ndimage.label(cand)
+    edge=np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])); edge=edge[edge>0]
+    bgm=np.isin(lab,edge)
+    alpha=(~bgm).astype(np.float32)
+    alpha=ndimage.gaussian_filter(alpha,0.7)            # soften the cut edge
+    alpha=np.where(bgm,np.clip(alpha*1.4-0.25,0,1),np.maximum(alpha,0.98))
+    rgba=np.dstack([a,alpha*255]).round().astype(np.uint8)
+    ys,xs=np.where(rgba[...,3]>16)
+    im=Image.fromarray(rgba[ys.min():ys.max()+1,xs.min():xs.max()+1],'RGBA')
+    w,h=im.size; pad=int(max(w,h)*0.04)
+    canvas=Image.new('RGBA',(w+2*pad,h+2*pad),(0,0,0,0)); canvas.paste(im,(pad,pad))
+    s=512/max(canvas.size)
+    return canvas.resize((round(canvas.size[0]*s),round(canvas.size[1]*s)),Image.LANCZOS), 'multicolour'
 def extract(path, bg, out_rgb=None, crop_first_band=False):
     a=np.array(Image.open(path).convert('RGB')).astype(np.float32)
     bg=np.array(bg,np.float32)
@@ -42,13 +62,17 @@ jobs=[('cs2','cs2.png',(255,255,255),(238,238,238),False),
       ('dota2','dota2.jpg',(255,255,255),None,False),
       ('lol','league.jpg','corner','keep',False),   # League of Legends game logo (lcs.jpg is the older LCS mark)
       ('r6','r6.jpg',(255,255,255),(238,238,238),False),
-      ('val','valorant.jpg',(0,0,0),None,True)]
+      ('val','valorant.jpg',(0,0,0),None,True),
+      ('chess','chess.png',(255,255,255),'keep',False),
+      ('sc2','sc2.png','checker','checker',False)]
 for name,f,bg,col,crop in jobs:
+    if col=='checker':
+        im,fg=extract_checker(U+f); im.save(f'public/logos/{name}.png'); print(name, im.size, 'artwork colour', fg); continue
     if bg=='corner': bg=tuple(int(x) for x in np.array(Image.open(U+f).convert('RGB'))[3,3])
     im,fg=extract_colour(U+f,bg) if col=='keep' else extract(U+f,bg,col,crop)
     im.save(f'public/logos/{name}.png'); print(name, im.size, 'artwork colour', fg)
 # contact sheet on the site's navy to check the result
-sheet=Image.new('RGBA',(5*300,300),(0,21,56,255))
+sheet=Image.new('RGBA',(len(jobs)*300,300),(0,21,56,255))
 for i,(name,*_) in enumerate(jobs):
     im=Image.open(f'public/logos/{name}.png'); im.thumbnail((240,240))
     sheet.alpha_composite(im,(i*300+(300-im.size[0])//2,(300-im.size[1])//2))
