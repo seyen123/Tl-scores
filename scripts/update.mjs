@@ -14,6 +14,7 @@
 //   LIQUIPEDIA_ICS_URL  optional; your Liquipedia calendar export (liquipedia.net/calendar) for upcoming matches
 //   CLAUDE_FEED_URL     optional; TSV export of the link-shared Google Sheet the hourly Claude check writes the feed into
 //   TL_YT_CHANNELS      optional; YouTube channel IDs (UC...) whose newest uploads play on the office TVs (default: Team Liquid)
+//   YT_DAILY_CAP        optional; YouTube quota units the updater may use per day (default 8000 of Google's 10,000)
 //
 // Flags (for testing): --fixture=file.json  --prev=file.json  --now=ISO  --out=path  --dry (no Slack)
 
@@ -43,6 +44,16 @@ const https = u => typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u.trim
 const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 const MAX_RECENT = 30, MAX_UPCOMING = 30, LIVE_WINDOW_H = 10;
 const YT_CHANNELS = (process.env.TL_YT_CHANNELS || "UCdtXkZSNEv1EW8UZJBAPYKQ").split(",").map(s => s.trim()).filter(c => /^UC[\w-]{22}$/.test(c));
+
+// Every request gets a timeout: a single hung connection used to stall the whole run until GitHub killed it.
+const _fetch = globalThis.fetch;
+const fetch = (u, o = {}) => _fetch(u, { ...o, signal: o.signal || AbortSignal.timeout(o.timeoutMs || Number(process.env.FETCH_TIMEOUT_MS) || 20000) });
+// YouTube allows 10,000 quota units a day; searches cost 100, the uploads check 2. Stay well under it.
+const YT_DAILY_CAP = Number(process.env.YT_DAILY_CAP) || 8000;
+const today = () => new Date(NOW).toISOString().slice(0, 10);
+const quota = { day: today(), units: 0 };
+const ytSpend = n => { quota.units += n; };
+const ytCan = n => quota.units + n <= YT_DAILY_CAP;
 
 const num = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0; };
 const strip = s => String(s ?? "")
@@ -158,11 +169,13 @@ async function loadSheetFeed() {
 /* ---------- previous feed ---------- */
 async function loadPrev() {
   const empty = { v: 1, updatedAt: null, live: [], upcoming: [], recent: [] };
-  if (args.prev) { try { return JSON.parse(await readFile(args.prev, "utf8")); } catch (e) { return empty; } }
+  if (args.prev) { try { const f = JSON.parse(await readFile(args.prev, "utf8")); if (f.ytQuota && f.ytQuota.day === today()) quota.units = num(f.ytQuota.units); return f; } catch (e) { return empty; } }
   let pub = null, local = null;
   try {
     if (process.env.PREV_FEED_URL) {
-      const r = await fetch(process.env.PREV_FEED_URL + (process.env.PREV_FEED_URL.includes("?") ? "&" : "?") + "t=" + NOW, { headers: { "User-Agent": UA } });
+      // Two tries: if this copy can't be read the run falls back to the older copy committed in the repo.
+      const get = () => fetch(process.env.PREV_FEED_URL + (process.env.PREV_FEED_URL.includes("?") ? "&" : "?") + "t=" + NOW, { headers: { "User-Agent": UA } });
+      let r; try { r = await get(); } catch (e) { console.warn("Published feed: first try failed:", e.message); r = await get(); }
       if (r.ok) pub = await r.json(); else console.warn(`No published feed yet (HTTP ${r.status}).`);
     }
   } catch (e) { console.warn("Could not load the published feed:", e.message); }
@@ -184,7 +197,14 @@ async function loadPrev() {
       if ((o.mediaTries || 0) > (m.mediaTries || 0)) { m.mediaTries = o.mediaTries; m.mediaAt = o.mediaAt; }
     }
   }
-  console.log(`Starting from the ${label} feed (updated ${best.updatedAt || "never"}).`);
+  // The sheet copy written by Claude has no uploads or quota record; take them from whichever copy has them.
+  for (const [, other] of named) {
+    if (other === best) continue;
+    if ((!Array.isArray(best.uploads) || !best.uploads.length) && Array.isArray(other.uploads) && other.uploads.length) { best.uploads = other.uploads; best.uploadsAt = other.uploadsAt; }
+    if (!best.board && other.board) best.board = other.board;
+  }
+  for (const [, f] of named) if (f.ytQuota && f.ytQuota.day === today()) quota.units = Math.max(quota.units, num(f.ytQuota.units));
+  console.log(`Starting from the ${label} feed (updated ${best.updatedAt || "never"}).${quota.units ? ` YouTube units used today: ${quota.units}.` : ""}`);
   return best;
 }
 
@@ -215,10 +235,12 @@ async function postSlack(lines) {
 
 /* ---------- YouTube highlights and full-match videos ---------- */
 async function yt(q, after) {
+  if (!ytCan(100)) throw new Error(`daily YouTube budget reached (${quota.units} of ${YT_DAILY_CAP} units used today)`);
+  ytSpend(100);
   const u = new URL("https://www.googleapis.com/youtube/v3/search");
   u.search = new URLSearchParams({ part: "snippet", type: "video", videoEmbeddable: "true", maxResults: "8", q, key: YT_KEY, publishedAfter: after, order: "relevance" });
   const r = await fetch(u);
-  if (!r.ok) { let why = ""; try { why = ((await r.json()).error || {}).message || ""; } catch (e) {} throw new Error(`YouTube HTTP ${r.status} ${why}`.trim()); }
+  if (!r.ok) { let why = ""; try { why = ((await r.json()).error || {}).message || ""; } catch (e) {} if (r.status === 403 && /quota/i.test(why)) quota.units = YT_DAILY_CAP; throw new Error(`YouTube HTTP ${r.status} ${why}`.trim()); }
   return ((await r.json()).items || []).map(i => ({ url: `https://www.youtube.com/watch?v=${i.id.videoId}`, title: i.snippet.title || "", channel: i.snippet.channelTitle || "" }));
 }
 function pickVideo(items, m, kind) {
@@ -246,7 +268,7 @@ async function addMedia(recent) {
     try {
       if (!m.highlights) { budget--; m.highlights = pickVideo(await yt(`${base} highlights`, after), m, "highlights"); }
       if (!m.vod && budget > 0) { budget--; m.vod = pickVideo(await yt(`${base} full match`, after), m, "vod"); }
-    } catch (e) { console.warn("YouTube search failed:", e.message); budget = 0; }
+    } catch (e) { console.warn("YouTube search failed:", e.message); budget = 0; if (!ytCan(100)) break; /* out of quota: don't count a try */ }
     m.mediaTries = tries + 1; m.mediaAt = new Date(NOW).toISOString();
   }
 }
@@ -257,6 +279,8 @@ async function ytUploads(prev) {
   const keep = Array.isArray(prev.uploads) ? prev.uploads : [];
   if (!YT_KEY || !YT_CHANNELS.length) return keep;
   if (prev.uploadsAt && NOW - Date.parse(prev.uploadsAt) < 30 * 6e4) return keep;
+  if (!ytCan(YT_CHANNELS.slice(0, 3).length + 1)) return keep;
+  ytSpend(YT_CHANNELS.slice(0, 3).length + 1);
   try {
     const ids = [];
     for (const ch of YT_CHANNELS.slice(0, 3)) {
@@ -325,6 +349,12 @@ if (!args.fixture && !API_KEY) {
   // No Liquipedia key yet: keep the scores already in the feed (the hourly Claude check refreshes them),
   // but still pick up calendar games and look for YouTube highlights and VODs.
   console.log("No LIQUIPEDIA_API_KEY: keeping scores from the latest feed, checking the calendar and YouTube only.");
+  if (!prev.updatedAt && !(prev.recent || []).length) {
+    // Nothing could be read (network trouble). Don't publish an empty feed stamped "just now": it would blank the
+    // site and then outrank the real copies on the next run. Leave the committed feed.json as it is.
+    console.error("No copy of the feed could be read; leaving feed.json unchanged this run.");
+    process.exit(0);
+  }
   let cal = [];
   try { cal = await icsUpcoming(); } catch (e) { console.warn("Calendar skipped:", e.message); }
   const keep = (prev.upcoming || []).filter(m => m && m.id && tsOf(m) > NOW - 6 * 36e5);
@@ -335,10 +365,12 @@ if (!args.fixture && !API_KEY) {
   await addMedia(recent);
   if (sig() !== before) console.log("YouTube: found new highlight or VOD links.");
   const uploads = await ytUploads(prev);
-  const next = { v: 1, updatedAt: prev.updatedAt || new Date(NOW).toISOString(), live: prev.live || [], upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev) };
+  // A "live" entry that is over 10 hours old means the hourly check stopped before closing it; don't show it as live forever.
+  const live = (prev.live || []).filter(m => m && m.id && !(tsOf(m) && NOW - tsOf(m) > LIVE_WINDOW_H * 36e5));
+  const next = { v: 1, updatedAt: prev.updatedAt, live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev), ytQuota: quota };
   await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify(next, null, 2) + "\n");
-  console.log(`Feed: ${next.live.length} live, ${upcoming.length} upcoming, ${recent.length} recent (no Liquipedia key).`);
+  await writeFile(OUT, JSON.stringify(next) + "\n");
+  console.log(`Feed: ${next.live.length} live, ${upcoming.length} upcoming, ${recent.length} recent (no Liquipedia key). YouTube units today: ${quota.units}/${YT_DAILY_CAP}.`);
   process.exit(0);
 }
 try {
@@ -351,8 +383,10 @@ try {
 } catch (e) {
   // Keep serving the last good feed; its old updatedAt makes the widget show it is stale.
   console.error("Update skipped:", e.message);
-  await mkdir(dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify(prev, null, 2) + "\n");
+  if (prev.updatedAt || (prev.recent || []).length) {
+    await mkdir(dirname(OUT), { recursive: true });
+    await writeFile(OUT, JSON.stringify(prev, null, 2) + "\n");
+  }
   process.exit(0);
 }
 
@@ -376,9 +410,9 @@ const recent = [...recentMap.values()].sort((a, b) => tsOf(b) - tsOf(a)).slice(0
 await addMedia(recent);
 
 const uploads = await ytUploads(prev);
-const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev) };
+const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev), ytQuota: quota };
 await mkdir(dirname(OUT), { recursive: true });
-await writeFile(OUT, JSON.stringify(next, null, 2) + "\n");
+await writeFile(OUT, JSON.stringify(next) + "\n");
 
 const lines = alertsFor(prev, next);
 console.log(`Feed: ${live.length} live, ${upcoming.length} upcoming, ${recent.length} recent from ${recs.length} Liquipedia records.`);

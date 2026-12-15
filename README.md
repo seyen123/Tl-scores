@@ -32,6 +32,8 @@ After that it runs by itself every 10 minutes.
 
 **Android** (8+): staff download `tl-scores.apk` from the install page and sideload it, or push it with your MDM. The app has an "Add widget to home screen" button, asks for notification permission, refreshes about every 15 minutes, and rotates through recent results when nothing is live. The feed URL is baked in at build time: `https://<owner>.github.io/<repo>/feed.json`, or set the `FEED_URL` variable if you use a custom domain, then rebuild.
 
+**Windows and Mac:** the scoreboard installs as a desktop app. Open the site in Chrome or Edge and choose **Install** (the icon at the right of the address bar, or the menu → *Install Team Liquid scores*). On a Mac with Safari, use **File → Add to Dock**. It opens in its own window and keeps the celebrations, sounds and notifications from the bell menu.
+
 The app is signed with `mobile/android/shared.keystore` (password `android`) so each new build installs over the last. That key is a convenience for internal sideloading, not a secret. For Google Play or Managed Play, sign with your own key.
 
 ## Optional settings
@@ -43,6 +45,9 @@ Under *Settings → Secrets and variables → Actions → Variables*:
 | `TEAM_NAMES` | Comma list of Liquipedia team names to follow. Default: `Team Liquid,Team Liquid PH,Team Liquid Brazil,Team Liquid Alienware` |
 | `FEED_URL` | Feed URL baked into the Android app, if the site is not at the default GitHub Pages address |
 | `USER_AGENT` | How the updater identifies itself to Liquipedia, e.g. `TLScores/1.0 (you@teamliquid.com)` |
+| `TL_YT_CHANNELS` | YouTube channel IDs (`UC…`, comma-separated) whose newest uploads play on the office TVs. Default: the main Team Liquid channel |
+| `YT_DAILY_CAP` | YouTube quota units the updater may use per day. Default `8000` of Google's 10,000, so a busy match day can't exhaust the key |
+| `SELF_SCHEDULE` | Set to `off` to stop runs from queuing the next one (see Freshness below) |
 
 ## Alerts
 
@@ -63,7 +68,9 @@ There's a full-screen board for office TVs at `/tv/` on the same site: https://s
 
 ## Things to know
 
-- **Freshness:** the feed updates every 10 minutes, and GitHub sometimes starts scheduled runs a few minutes late. For tighter live scores, run `node scripts/update.mjs` from any server cron (every 1 to 2 minutes, mind your Liquipedia rate limit) and serve the `public` folder from any static host.
+- **Freshness:** GitHub's scheduler treats "every 10 minutes" loosely and on busy days starts the run only every 60 to 100 minutes. So each scheduled or manual run waits about 10 minutes and then starts the next one itself; only the newest run keeps this going, so runs never pile up. Runner time is free for public repositories. Set the variable `SELF_SCHEDULE` to `off` to go back to GitHub's own timing. For tighter live scores, run `node scripts/update.mjs` from any server cron (every 1 to 2 minutes, mind your Liquipedia rate limit) and serve the `public` folder from any static host.
+- **Until the Liquipedia key arrives,** scores come from the hourly Claude check, which writes them to a link-shared Google Sheet; the updater picks that copy up within about 10 minutes and keeps whichever copy is newest.
+- **If nothing can be read** (network trouble), the updater leaves the published feed as it is instead of publishing an empty one. Every request has a 20-second timeout, so one slow service can't stall a run.
 - **If Liquipedia fails** (bad key, outage), the updater keeps publishing the last good feed. The page then says the last update is old.
 - **Titles** are detected when TL wins a match whose bracket label reads "Grand final" or "Final". Check the first few events and adjust the pattern in `toMatch()` if a tournament labels its final differently.
 - **Field mapping** follows the LPDB v3 match schema (`match2opponents`, `match2games`, `match2bracketdata`) and was tested against `scripts/sample-lpdb.json`, not the live API. After your first real run, check the workflow log line `Feed: … from N Liquipedia records`.

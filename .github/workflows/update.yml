@@ -2,8 +2,10 @@ name: Update Team Liquid scores
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may start runs a few minutes late)
-  workflow_dispatch:          # "Run workflow" button for a manual refresh
+    # GitHub treats this as "about every 10 minutes" but in practice often runs it only every 60-100 minutes,
+    # so each scheduled or manual run also queues the next one about 10 minutes later (see the "next" job).
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:          # "Run workflow" button for a manual refresh; also how runs chain every 10 minutes
   push:
     branches: [main]
 
@@ -12,10 +14,6 @@ permissions:
   actions: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   # Build the feed and the site files, then hand them to the deploy job.
@@ -28,7 +26,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - id: pages
         uses: actions/configure-pages@v5
@@ -63,6 +61,10 @@ jobs:
     needs: update
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # One deploy at a time; a newer waiting deploy replaces an older waiting one.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -78,3 +80,29 @@ jobs:
           for p in "" tv/ tv/qrcode.js install.html feed.json TL-Scores.js logos/dota2.png logos/rl.png; do
             echo "$(curl -s -o /dev/null -w '%{http_code}' "${SITE}${p}")  ${SITE}${p}"
           done
+
+  # Keeps the 10-minute rhythm GitHub's scheduler doesn't: waits until about 10 minutes after this run started,
+  # then starts the next run. Only the newest scheduled or manual run keeps the chain going, so chains never pile up.
+  # Turn it off with the repository variable SELF_SCHEDULE = off (Settings -> Secrets and variables -> Actions -> Variables).
+  next:
+    needs: deploy
+    if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.SELF_SCHEDULE != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Queue the next update in about 10 minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          me=$(gh run view "$GITHUB_RUN_ID" --json createdAt -q .createdAt)
+          newer() { gh run list -w update.yml -L 20 --json databaseId,event,createdAt \
+            -q "[.[] | select((.event==\"schedule\" or .event==\"workflow_dispatch\") and .createdAt > \"$me\" and .databaseId != $GITHUB_RUN_ID)] | length"; }
+          wait=$(( 600 - ( $(date +%s) - $(date -d "$me" +%s) ) ))
+          if [ "$wait" -gt 0 ]; then echo "Waiting ${wait}s"; sleep "$wait"; fi
+          if [ "$(newer)" != "0" ]; then echo "A newer run is already going; this chain stops here."; exit 0; fi
+          gh workflow run update.yml --ref "${GITHUB_REF_NAME}"
+          echo "Queued the next update."
