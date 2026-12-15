@@ -102,7 +102,7 @@ Each logo appears next to that game's rows on the board, on its match page (larg
 
 ## Where the videos come from
 
-- **Team Liquid's YouTube channel:** uploads from the last 7 days that allow embedding (not Shorts or live streams) play in the corner after fresh highlights; set `TL_YT_MAX_AGE_DAYS` to change the window. When nothing new has been posted, the corner sticks to match highlights. Set the repo variable `TL_YT_CHANNELS` to a comma list of channel IDs (`UC…`) to add team channels; the default is the main Team Liquid channel.
+- **Team Liquid's YouTube channels:** the main channel plus the official team and region channels (LoL, CS2, VALORANT, Dota, Rainbow Six, Chess, MMO, Apex, PH, ID, VALORANT BR). Uploads from the last 7 days that allow embedding play in the corner after fresh highlights, at most two per channel and never Shorts, vertical clips or live streams. Set `TL_YT_MAX_AGE_DAYS` to change the window, or the repo variable `TL_YT_CHANNELS` (channel IDs or @handles, comma separated) to change the list. When nothing new has been posted, the corner sticks to match highlights. Set the repo variable `TL_YT_CHANNELS` to a comma list of channel IDs (`UC…`) to add team channels; the default is the main Team Liquid channel.
 
 - **Liquipedia:** VOD links for whole series and single games. These fill in automatically once `LIQUIPEDIA_API_KEY` is set.
 - **YouTube Data API** (`YOUTUBE_API_KEY`): searches for highlights and full matches. It only keeps videos that allow embedding, so they play on the TV.

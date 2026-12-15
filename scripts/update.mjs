@@ -13,7 +13,8 @@
 //   YOUTUBE_API_KEY     optional; finds highlight and full-match videos on YouTube
 //   LIQUIPEDIA_ICS_URL  optional; your Liquipedia calendar export (liquipedia.net/calendar) for upcoming matches
 //   CLAUDE_FEED_URL     optional; TSV export of the link-shared Google Sheet the hourly Claude check writes the feed into
-//   TL_YT_CHANNELS      optional; YouTube channel IDs (UC...) whose newest uploads play on the office TVs (default: Team Liquid)
+//   TL_YT_CHANNELS      optional; YouTube channels (UC... IDs or @handles) whose new uploads play on the office TVs
+//                       (default: the main Team Liquid channel plus the official team and region channels below)
 //   TL_YT_MAX_AGE_DAYS  optional; only uploads from the last N days play on the TVs as "new" (default 7)
 //   YT_DAILY_CAP        optional; YouTube quota units the updater may use per day (default 8000 of Google's 10,000)
 //
@@ -44,7 +45,11 @@ const ICS_URL = process.env.LIQUIPEDIA_ICS_URL || "";
 const https = u => typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u.trim()) ? u.trim() : null;
 const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 const MAX_RECENT = 30, MAX_UPCOMING = 30, LIVE_WINDOW_H = 10;
-const YT_CHANNELS = (process.env.TL_YT_CHANNELS || "UCdtXkZSNEv1EW8UZJBAPYKQ").split(",").map(s => s.trim()).filter(c => /^UC[\w-]{22}$/.test(c));
+// Official Team Liquid channels (checked on YouTube, Dec 2026): main, then team and region channels.
+const TL_CHANNELS = ["UCdtXkZSNEv1EW8UZJBAPYKQ", "@TeamLiquidLoL", "@TeamLiquidCS", "@TeamLiquidVALORANT", "@teamliquiddota",
+  "@TeamLiquidR6", "@TeamLiquidChess", "@TeamLiquidMMO", "@TeamLiquidApex", "@teamliquidPH", "@TeamLiquidID", "@TeamLiquidValorantBR"];
+const YT_CHANNELS = (process.env.TL_YT_CHANNELS ? process.env.TL_YT_CHANNELS.split(",") : TL_CHANNELS).map(s => s.trim())
+  .filter(c => /^UC[\w-]{22}$/.test(c) || /^@[\w.-]{3,40}$/.test(c)).slice(0, 16);
 
 // Every request gets a timeout: a single hung connection used to stall the whole run until GitHub killed it.
 const _fetch = globalThis.fetch;
@@ -203,6 +208,7 @@ async function loadPrev() {
     if (other === best) continue;
     if ((!Array.isArray(best.uploads) || !best.uploads.length) && Array.isArray(other.uploads) && other.uploads.length) { best.uploads = other.uploads; best.uploadsAt = other.uploadsAt; }
     if (!best.board && other.board) best.board = other.board;
+    if (!best.ytChannelIds && other.ytChannelIds) best.ytChannelIds = other.ytChannelIds;
   }
   for (const [, f] of named) if (f.ytQuota && f.ytQuota.day === today()) quota.units = Math.max(quota.units, num(f.ytQuota.units));
   console.log(`Starting from the ${label} feed (updated ${best.updatedAt || "never"}).${quota.units ? ` YouTube units used today: ${quota.units}.` : ""}`);
@@ -278,34 +284,62 @@ async function addMedia(recent) {
 function isoSecs(d) { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ""); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; }
 const UP_MAX_AGE = (Number(process.env.TL_YT_MAX_AGE_DAYS) || 7) * 864e5;
 const upFresh = u => u && u.at && NOW - Date.parse(u.at) <= UP_MAX_AGE;
+async function channelIds(prev) {
+  // @handles need one lookup each (1 quota unit); the answers are kept in the feed for a week
+  const cache = prev.ytChannelIds && typeof prev.ytChannelIds === "object" && NOW - Date.parse(prev.ytChannelIds.at || 0) < 7 * 864e5 ? prev.ytChannelIds : { at: new Date(NOW).toISOString(), map: {} };
+  const out = [];
+  for (const c of YT_CHANNELS) {
+    if (c[0] !== "@") { out.push(c); continue; }
+    if (cache.map[c]) { out.push(cache.map[c]); continue; }
+    if (!ytCan(1)) break; ytSpend(1);
+    const u = new URL("https://www.googleapis.com/youtube/v3/channels");
+    u.search = new URLSearchParams({ part: "id", forHandle: c, key: YT_KEY });
+    try { const r = await fetch(u); const j = r.ok ? await r.json() : {}; const id = j.items && j.items[0] && j.items[0].id;
+      if (id) { cache.map[c] = id; out.push(id); } else console.warn(`YouTube channel ${c} not found.`); } catch (e) { console.warn(`YouTube channel ${c}:`, e.message); }
+  }
+  prev.ytChannelIds = cache;
+  return out;
+}
 async function ytUploads(prev) {
   // Only genuinely new videos: anything older than a week drops off, even from a cached list.
   const keep = (Array.isArray(prev.uploads) ? prev.uploads : []).filter(upFresh);
   if (!YT_KEY || !YT_CHANNELS.length) return keep;
   if (prev.uploadsAt && NOW - Date.parse(prev.uploadsAt) < 30 * 6e4) return keep;
-  if (!ytCan(YT_CHANNELS.slice(0, 3).length + 1)) return keep;
-  ytSpend(YT_CHANNELS.slice(0, 3).length + 1);
   try {
+    const chans = await channelIds(prev);
+    if (!chans.length || !ytCan(chans.length + 1)) return keep;
+    ytSpend(chans.length + 1);
     const ids = [];
-    for (const ch of YT_CHANNELS.slice(0, 3)) {
+    for (const ch of chans) {
       const u = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
-      u.search = new URLSearchParams({ part: "contentDetails", playlistId: "UU" + ch.slice(2), maxResults: "50", key: YT_KEY });
-      const r = await fetch(u); if (!r.ok) throw new Error(`uploads HTTP ${r.status}`);
-      // the playlist gives each video's publish time, so old ones are dropped before the details lookup
-      for (const it of (await r.json()).items || []) {
-        const c = it.contentDetails || {};
-        if (c.videoId && c.videoPublishedAt && NOW - Date.parse(c.videoPublishedAt) <= UP_MAX_AGE) ids.push(c.videoId);
-      }
+      u.search = new URLSearchParams({ part: "contentDetails", playlistId: "UU" + ch.slice(2), maxResults: "20", key: YT_KEY });
+      try {
+        const r = await fetch(u); if (!r.ok) { console.warn(`Uploads for ${ch}: HTTP ${r.status}`); continue; }
+        // the playlist gives each video's publish time, so old ones are dropped before the details lookup
+        for (const it of (await r.json()).items || []) {
+          const c = it.contentDetails || {};
+          if (c.videoId && c.videoPublishedAt && NOW - Date.parse(c.videoPublishedAt) <= UP_MAX_AGE) ids.push(c.videoId);
+        }
+      } catch (e) { console.warn(`Uploads for ${ch}:`, e.message); }
     }
-    if (!ids.length) { prev.uploadsAt = new Date(NOW).toISOString(); console.log("YouTube uploads: nothing new in the last " + Math.round(UP_MAX_AGE / 864e5) + " days."); return []; }
+    if (!ids.length) { prev.uploadsAt = new Date(NOW).toISOString(); console.log(`YouTube uploads: nothing new in the last ${Math.round(UP_MAX_AGE / 864e5)} days across ${chans.length} channels.`); return []; }
     const v = new URL("https://www.googleapis.com/youtube/v3/videos");
-    v.search = new URLSearchParams({ part: "snippet,status,contentDetails", id: ids.slice(0, 50).join(","), key: YT_KEY });
+    v.search = new URLSearchParams({ part: "snippet,status,contentDetails,player", maxHeight: "360", id: ids.slice(0, 50).join(","), key: YT_KEY });
     const r = await fetch(v); if (!r.ok) throw new Error(`videos HTTP ${r.status}`);
-    // Only videos that may play inside another site, aren't live, and aren't Shorts (they look odd in a 16:9 corner).
-    const out = ((await r.json()).items || []).filter(x => x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" && isoSecs(x.contentDetails && x.contentDetails.duration) >= 75 && !/#shorts?\b/i.test(x.snippet.title || "") && NOW - Date.parse(x.snippet.publishedAt) <= UP_MAX_AGE)
+    // Only videos that may play inside another site, aren't live, and aren't Shorts or other vertical clips
+    // (they look odd in a 16:9 corner).
+    const per = {};
+    const out = ((await r.json()).items || []).filter(x => {
+      const pl = x.player || {}, vertical = pl.embedHeight && pl.embedWidth && Number(pl.embedHeight) > Number(pl.embedWidth);
+      return x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" &&
+        isoSecs(x.contentDetails && x.contentDetails.duration) >= 75 && !vertical && !/#shorts?\b/i.test(x.snippet.title || "") &&
+        NOW - Date.parse(x.snippet.publishedAt) <= UP_MAX_AGE;
+    })
       .map(x => ({ id: x.id, title: strip(x.snippet.title).slice(0, 140), at: x.snippet.publishedAt, channel: strip(x.snippet.channelTitle).slice(0, 40) }))
-      .sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 6);
-    console.log(`YouTube uploads: ${out.length} playable on the TVs.`);
+      .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+      .filter(u => (per[u.channel] = (per[u.channel] || 0) + 1) <= 2)   // no single channel takes over the corner
+      .slice(0, 8);
+    console.log(`YouTube uploads: ${out.length} new across ${chans.length} channels${out.length ? " (" + [...new Set(out.map(u => u.channel))].join(", ") + ")" : ""}.`);
     prev.uploadsAt = new Date(NOW).toISOString();
     return out;
   } catch (e) { console.warn("YouTube uploads skipped:", e.message); return keep; }
@@ -375,7 +409,7 @@ if (!args.fixture && !API_KEY) {
   const uploads = await ytUploads(prev);
   // A "live" entry that is over 10 hours old means the hourly check stopped before closing it; don't show it as live forever.
   const live = (prev.live || []).filter(m => m && m.id && !(tsOf(m) && NOW - tsOf(m) > LIVE_WINDOW_H * 36e5));
-  const next = { v: 1, updatedAt: prev.updatedAt, live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev), ytQuota: quota };
+  const next = { v: 1, updatedAt: prev.updatedAt, live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, ytChannelIds: prev.ytChannelIds, board: boardOf(prev), ytQuota: quota };
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(next) + "\n");
   console.log(`Feed: ${next.live.length} live, ${upcoming.length} upcoming, ${recent.length} recent (no Liquipedia key). YouTube units today: ${quota.units}/${YT_DAILY_CAP}.`);
@@ -418,7 +452,7 @@ const recent = [...recentMap.values()].sort((a, b) => tsOf(b) - tsOf(a)).slice(0
 await addMedia(recent);
 
 const uploads = await ytUploads(prev);
-const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev), ytQuota: quota };
+const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, ytChannelIds: prev.ytChannelIds, board: boardOf(prev), ytQuota: quota };
 await mkdir(dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify(next) + "\n");
 

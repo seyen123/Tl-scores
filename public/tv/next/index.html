@@ -1758,7 +1758,7 @@ function pipCands() {
   var out = [], fresh = [], old = [];
   onAir().forEach(function (m) { var s = media(m.stream); if (playable(s) && s.k !== "twv") out.push({ m: m, v: s, live: true }); });
   recL().forEach(function (m) { var h = media(m.highlights); if (playable(h) && h.k === "yt") (Date.now() - stamp(m) < 3 * 864e5 ? fresh : old).push({ m: m, v: h }); });
-  var ups = newUploads().slice(0, 4).map(function (u) { return { m: null, u: u, v: { k: "yt", id: u.id, t: 0, url: "https://www.youtube.com/watch?v=" + u.id, short: "https://youtu.be/" + u.id, label: u.channel }, up: true }; }).filter(function (c) { return playable(c.v); });
+  var ups = newUploads().slice(0, 6).map(function (u) { return { m: null, u: u, v: { k: "yt", id: u.id, t: 0, url: "https://www.youtube.com/watch?v=" + u.id, short: "https://youtu.be/" + u.id, label: u.channel }, up: true }; }).filter(function (c) { return playable(c.v); });
   var mixed = [], i;
   for (i = 0; i < Math.max(fresh.length, ups.length); i++) { if (fresh[i]) mixed.push(fresh[i]); if (ups[i]) mixed.push(ups[i]); }
   return out.concat(mixed, old).slice(0, 14);
@@ -1787,7 +1787,7 @@ function pipCaption() {
   }
   if (c.up) {
     setAttr(card, "data-game", "other");
-    setHTML(cap, '<div class="k">NEW ON YOUTUBE · ' + esc(up(c.u.channel)) + "</div><b>" + esc(c.u.title) + "</b><span>" + (c.u.at ? "POSTED " + esc(up(ago(Date.parse(c.u.at)))) : "TEAM LIQUID") + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>");
+    setHTML(cap, '<div class="k">NEW ON YOUTUBE · ' + esc(up(cut(String(c.u.channel).replace(/\s*\|.*$/, ""), 30))) + "</div><b>" + esc(c.u.title) + "</b><span>" + (c.u.at ? "POSTED " + esc(up(ago(Date.parse(c.u.at)))) : "TEAM LIQUID") + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>");
     return;
   }
   var m = c.m; setAttr(card, "data-game", gkey(m));
