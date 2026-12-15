@@ -134,18 +134,31 @@ function toMatch(rec) {
 /* ---------- previous feed ---------- */
 async function loadPrev() {
   const empty = { v: 1, updatedAt: null, live: [], upcoming: [], recent: [] };
+  if (args.prev) { try { return JSON.parse(await readFile(args.prev, "utf8")); } catch (e) { return empty; } }
+  let pub = null, local = null;
   try {
-    if (args.prev) return JSON.parse(await readFile(args.prev, "utf8"));
     if (process.env.PREV_FEED_URL) {
       const r = await fetch(process.env.PREV_FEED_URL + (process.env.PREV_FEED_URL.includes("?") ? "&" : "?") + "t=" + NOW, { headers: { "User-Agent": UA } });
-      if (r.ok) return await r.json();
-      console.warn(`No published feed yet (HTTP ${r.status}); starting from the repo copy.`);
+      if (r.ok) pub = await r.json(); else console.warn(`No published feed yet (HTTP ${r.status}).`);
     }
-    return JSON.parse(await readFile(OUT, "utf8"));
-  } catch (e) {
-    console.warn("Could not load the previous feed:", e.message);
-    return empty;
+  } catch (e) { console.warn("Could not load the published feed:", e.message); }
+  try { local = JSON.parse(await readFile(OUT, "utf8")); } catch (e) { /* no repo copy */ }
+  const t = f => (f && Date.parse(f.updatedAt)) || 0;
+  // The repo copy wins when it is newer: the hourly Claude check commits it until Liquipedia is connected.
+  const best = t(local) > t(pub) ? local : (pub || local);
+  if (!best) return empty;
+  const other = best === local ? pub : local;
+  if (other) {
+    // Keep video links and YouTube search counts from the other copy, so the daily quota isn't spent twice.
+    const om = new Map([...(other.recent || []), ...(other.live || [])].filter(m => m && m.id).map(m => [m.id, m]));
+    for (const m of best.recent || []) {
+      const o = om.get(m.id); if (!o) continue;
+      for (const k of ["highlights", "vod"]) if (!m[k] && o[k]) m[k] = o[k];
+      if ((o.mediaTries || 0) > (m.mediaTries || 0)) { m.mediaTries = o.mediaTries; m.mediaAt = o.mediaAt; }
+    }
   }
+  console.log(`Starting from the ${best === local ? "repo copy" : "published"} feed (updated ${best.updatedAt || "never"}).`);
+  return best;
 }
 
 /* ---------- Slack ---------- */
@@ -178,7 +191,7 @@ async function yt(q, after) {
   const u = new URL("https://www.googleapis.com/youtube/v3/search");
   u.search = new URLSearchParams({ part: "snippet", type: "video", videoEmbeddable: "true", maxResults: "8", q, key: YT_KEY, publishedAfter: after, order: "relevance" });
   const r = await fetch(u);
-  if (!r.ok) throw new Error(`YouTube HTTP ${r.status}`);
+  if (!r.ok) { let why = ""; try { why = ((await r.json()).error || {}).message || ""; } catch (e) {} throw new Error(`YouTube HTTP ${r.status} ${why}`.trim()); }
   return ((await r.json()).items || []).map(i => ({ url: `https://www.youtube.com/watch?v=${i.id.videoId}`, title: i.snippet.title || "", channel: i.snippet.channelTitle || "" }));
 }
 function pickVideo(items, m, kind) {
@@ -246,12 +259,29 @@ async function icsUpcoming() {
 /* ---------- main ---------- */
 const prev = await loadPrev();
 let recs;
+if (!args.fixture && !API_KEY) {
+  // No Liquipedia key yet: keep the scores already in the feed (the hourly Claude check refreshes them),
+  // but still pick up calendar games and look for YouTube highlights and VODs.
+  console.log("No LIQUIPEDIA_API_KEY: keeping scores from the latest feed, checking the calendar and YouTube only.");
+  let cal = [];
+  try { cal = await icsUpcoming(); } catch (e) { console.warn("Calendar skipped:", e.message); }
+  const keep = (prev.upcoming || []).filter(m => m && m.id && tsOf(m) > NOW - 6 * 36e5);
+  const upcoming = [...keep, ...cal.filter(c => !keep.some(m => Math.abs(tsOf(m) - tsOf(c)) < 3 * 36e5))].sort((a, b) => tsOf(a) - tsOf(b)).slice(0, MAX_UPCOMING);
+  const recent = (prev.recent || []).filter(m => m && m.id).slice(0, MAX_RECENT);
+  const sig = () => JSON.stringify(recent.map(m => [m.highlights, m.vod]));
+  const before = sig();
+  await addMedia(recent);
+  if (sig() !== before) console.log("YouTube: found new highlight or VOD links.");
+  const next = { v: 1, updatedAt: prev.updatedAt || new Date(NOW).toISOString(), live: prev.live || [], upcoming, recent };
+  await mkdir(dirname(OUT), { recursive: true });
+  await writeFile(OUT, JSON.stringify(next, null, 2) + "\n");
+  console.log(`Feed: ${next.live.length} live, ${upcoming.length} upcoming, ${recent.length} recent (no Liquipedia key).`);
+  process.exit(0);
+}
 try {
   if (args.fixture) {
     const j = JSON.parse(await readFile(args.fixture, "utf8"));
     recs = Array.isArray(j) ? j : j.result || [];
-  } else if (!API_KEY) {
-    throw new Error("LIQUIPEDIA_API_KEY is not set");
   } else {
     recs = await lpdb();
   }
