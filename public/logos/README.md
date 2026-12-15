@@ -1,1 +1,18 @@
-Drop official game logos here as PNG files named after the game key: dota2.png, cs2.png, lol.png, val.png, r6.png, mlbb.png, rl.png, ow.png, apex.png, hok.png, sc2.png, chess.png. Transparent background, about 512 px square. The scoreboard and the office TV board (/tv/) show each one with matches of that game; games without a file keep the drawn pattern. On GitHub: open public/logos, Add file → Upload files, commit.
+# Game logos
+
+The scoreboard, the office TV board (/tv/) and the corner video caption show `logos/<game>.png` for each game. Games without a file keep the drawn pattern.
+
+| File | Game | Status |
+|---|---|---|
+| `dota2.png` | Dota 2 | added (red, knocked out) |
+| `cs2.png` | Counter-Strike 2 | added (white) |
+| `lol.png` | League of Legends | added: LCS mark (white); shows on every League match, Worlds included |
+| `r6.png` | Rainbow Six Siege | added (white) |
+| `val.png` | VALORANT | added: V mark only (red), the wordmark is too small at icon size |
+| `sc2.png` | StarCraft II | missing |
+| `chess.png` | Chess | missing |
+| `mlbb.png`, `rl.png`, `ow.png`, `apex.png`, `hok.png` | Mobile Legends, Rocket League, Overwatch, Apex Legends, Honor of Kings | add when those teams have matches |
+
+Use a transparent PNG, about 512 px on the long side, light or coloured artwork (the screens are dark navy).
+The originals are in `assets/logo-sources/`; `python3 assets/logo-sources/make.py` rebuilds these files from them
+(removes the background, turns black artwork white, trims).
