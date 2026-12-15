@@ -44,6 +44,7 @@ jobs:
           WIDGET_URL: ${{ steps.pages.outputs.base_url }}/
           USER_AGENT: ${{ vars.USER_AGENT }}
           TEAM_NAMES: ${{ vars.TEAM_NAMES }}
+          TL_YT_CHANNELS: ${{ vars.TL_YT_CHANNELS }}
         run: node scripts/update.mjs
 
       - name: Add the phone widgets to the site

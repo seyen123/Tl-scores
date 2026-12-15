@@ -59,7 +59,7 @@ Each finished match shows a **Full VOD** and a **Highlights** button. Links come
 
 ## Office TVs
 
-There's a full-screen board for office TVs at `/tv/` on the same site: https://seyen123.github.io/Tl-scores/tv/. It has an airport flip-board look, with upcoming games and past results. It plays highlights in the corner, cycles through each recent game, plays live games full screen with scores down the side, and lets anyone pick a game with the TV remote and watch its highlights or VOD. To put it on Samsung TVs, see [tv/README.md](tv/README.md).
+There's a full-screen board for office TVs at `/tv/` on the same site: https://seyen123.github.io/Tl-scores/tv/. It's made to be read from across the room: one big headline at a time (live now, we won, next up with a countdown), the next three matches and last five results, highlights and new Team Liquid uploads in the corner, a "This week" page, a Monday recap, a quiet screen for nights and weekends, watch-party banners before finals, and office announcements from a sheet comms fill in (TV only). Live games play full screen automatically, and anyone can pick a game with the TV remote and watch its highlights or VOD. To put it on Samsung TVs, see [tv/README.md](tv/README.md).
 
 ## Things to know
 

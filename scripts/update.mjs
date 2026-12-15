@@ -13,6 +13,7 @@
 //   YOUTUBE_API_KEY     optional; finds highlight and full-match videos on YouTube
 //   LIQUIPEDIA_ICS_URL  optional; your Liquipedia calendar export (liquipedia.net/calendar) for upcoming matches
 //   CLAUDE_FEED_URL     optional; TSV export of the link-shared Google Sheet the hourly Claude check writes the feed into
+//   TL_YT_CHANNELS      optional; YouTube channel IDs (UC...) whose newest uploads play on the office TVs (default: Team Liquid)
 //
 // Flags (for testing): --fixture=file.json  --prev=file.json  --now=ISO  --out=path  --dry (no Slack)
 
@@ -40,7 +41,8 @@ const YT_KEY = process.env.YOUTUBE_API_KEY || "";
 const ICS_URL = process.env.LIQUIPEDIA_ICS_URL || "";
 const https = u => typeof u === "string" && /^https:\/\/[^\s"'<>]+$/.test(u.trim()) ? u.trim() : null;
 const ytSearch = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-const MAX_RECENT = 12, MAX_UPCOMING = 4, LIVE_WINDOW_H = 10;
+const MAX_RECENT = 30, MAX_UPCOMING = 30, LIVE_WINDOW_H = 10;
+const YT_CHANNELS = (process.env.TL_YT_CHANNELS || "UCdtXkZSNEv1EW8UZJBAPYKQ").split(",").map(s => s.trim()).filter(c => /^UC[\w-]{22}$/.test(c));
 
 const num = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : 0; };
 const strip = s => String(s ?? "")
@@ -249,6 +251,41 @@ async function addMedia(recent) {
   }
 }
 
+/* ---------- newest Team Liquid uploads, for the office TVs' corner video (2 quota units a run) ---------- */
+function isoSecs(d) { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ""); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; }
+async function ytUploads(prev) {
+  const keep = Array.isArray(prev.uploads) ? prev.uploads : [];
+  if (!YT_KEY || !YT_CHANNELS.length) return keep;
+  if (prev.uploadsAt && NOW - Date.parse(prev.uploadsAt) < 30 * 6e4) return keep;
+  try {
+    const ids = [];
+    for (const ch of YT_CHANNELS.slice(0, 3)) {
+      const u = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+      u.search = new URLSearchParams({ part: "contentDetails", playlistId: "UU" + ch.slice(2), maxResults: "10", key: YT_KEY });
+      const r = await fetch(u); if (!r.ok) throw new Error(`uploads HTTP ${r.status}`);
+      for (const it of (await r.json()).items || []) if (it.contentDetails && it.contentDetails.videoId) ids.push(it.contentDetails.videoId);
+    }
+    if (!ids.length) return keep;
+    const v = new URL("https://www.googleapis.com/youtube/v3/videos");
+    v.search = new URLSearchParams({ part: "snippet,status,contentDetails", id: ids.slice(0, 50).join(","), key: YT_KEY });
+    const r = await fetch(v); if (!r.ok) throw new Error(`videos HTTP ${r.status}`);
+    // Only videos that may play inside another site, aren't live, and aren't Shorts (they look odd in a 16:9 corner).
+    const out = ((await r.json()).items || []).filter(x => x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" && isoSecs(x.contentDetails && x.contentDetails.duration) >= 75)
+      .map(x => ({ id: x.id, title: strip(x.snippet.title).slice(0, 140), at: x.snippet.publishedAt, channel: strip(x.snippet.channelTitle).slice(0, 40) }))
+      .sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 6);
+    console.log(`YouTube uploads: ${out.length} playable on the TVs.`);
+    prev.uploadsAt = new Date(NOW).toISOString();
+    return out;
+  } catch (e) { console.warn("YouTube uploads skipped:", e.message); return keep; }
+}
+// Extra things for the office TVs that the hourly Claude check writes (e.g. the next big event); passed through as they are.
+function boardOf(prev) {
+  const b = prev && prev.board && typeof prev.board === "object" ? prev.board : null;
+  if (!b) return undefined;
+  const s = JSON.stringify(b);
+  return s.length < 20000 ? JSON.parse(s) : undefined;
+}
+
 /* ---------- Liquipedia calendar export (upcoming matches, player games too) ---------- */
 const ICS_GAMES = { dota: "dota2", dota2: "dota2", cs: "cs2", cs2: "cs2", csgo: "cs2", lol: "lol", val: "val", valorant: "val", r6: "r6", r6s: "r6", mlbb: "mlbb", rl: "rl", ow: "ow", apex: "apex", hok: "hok", sc2: "sc2", chess: "chess" };
 async function icsUpcoming() {
@@ -297,7 +334,8 @@ if (!args.fixture && !API_KEY) {
   const before = sig();
   await addMedia(recent);
   if (sig() !== before) console.log("YouTube: found new highlight or VOD links.");
-  const next = { v: 1, updatedAt: prev.updatedAt || new Date(NOW).toISOString(), live: prev.live || [], upcoming, recent };
+  const uploads = await ytUploads(prev);
+  const next = { v: 1, updatedAt: prev.updatedAt || new Date(NOW).toISOString(), live: prev.live || [], upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev) };
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(next, null, 2) + "\n");
   console.log(`Feed: ${next.live.length} live, ${upcoming.length} upcoming, ${recent.length} recent (no Liquipedia key).`);
@@ -337,7 +375,8 @@ for (const m of fresh.filter(m => m.status === "final")) {
 const recent = [...recentMap.values()].sort((a, b) => tsOf(b) - tsOf(a)).slice(0, MAX_RECENT);
 await addMedia(recent);
 
-const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent };
+const uploads = await ytUploads(prev);
+const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, board: boardOf(prev) };
 await mkdir(dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify(next, null, 2) + "\n");
 

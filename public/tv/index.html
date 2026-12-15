@@ -8,7 +8,7 @@
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#000a1f;overflow:hidden;cursor:none}
 body.pointer{cursor:default}
@@ -61,88 +61,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .c.md{width:34px;height:52px;font-size:40px;line-height:52px;border-radius:4px}
 
 /* header */
-.top{position:absolute;left:0;right:0;top:0;height:118px;display:flex;align-items:center;padding:0 48px;border-bottom:2px solid #13202d;background:linear-gradient(180deg,rgba(7,16,26,.95),rgba(4,8,12,.6))}
-.brand{display:flex;align-items:center}
-.brand svg{width:66px;height:75px;margin-right:20px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
-.brand b{display:block;font:800 46px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
-.brand span{display:block;margin-top:4px;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.32em;color:#cdb553}
-.mid{flex:1;display:flex;justify-content:center;padding:0 30px}
-.pill{display:inline-flex;align-items:center;max-width:820px;height:56px;padding:0 26px;border-radius:99px;background:#0d1a27;border:1px solid #1d3043;font:700 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d6e2}
-.pill.live{background:#3a0d10;border-color:#a3171d;color:#fff}
-.pill i{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;margin-right:14px;background:#cdb553}
-.pill.live i{background:#ff3b42;animation:pulse 1.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,66,.7)}70%,100%{box-shadow:0 0 0 14px rgba(255,59,66,0)}}
-.pill em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
-.clock{text-align:right}
-.clock .date{margin-top:8px;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#8ea3b8}
-.clock .more{margin-top:5px;font:600 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#6f8399}
 
 /* views */
 .view{position:absolute;left:0;right:0;top:118px;height:880px;opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .55s}
 .view.on{opacity:1;visibility:visible;transition:opacity .55s,visibility 0s}
 
 /* boards */
-.boards{position:absolute;left:48px;top:22px;width:1196px;height:836px}
-.board{position:relative;border-radius:12px;background:#070d13;border:1px solid #16232f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.35);overflow:hidden}
-.board+.board{margin-top:22px}
-.bh{display:flex;align-items:center;height:54px;padding:0 22px;background:linear-gradient(180deg,#0e1925,#0a121b);border-bottom:1px solid #18283a}
-.bh svg{width:38px;height:38px;margin-right:16px;fill:none;stroke:#cdb553;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.bh b{font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#cdb553}
-.bh span{margin-left:18px;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:#6f8399}
-.bh .pg{margin-left:auto;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#6f8399}
-.cols,.row{display:grid;grid-column-gap:12px;column-gap:12px;align-items:center;padding:0 20px 0 0}
-.dep .cols,.dep .row{grid-template-columns:8px 154px 128px 128px 1fr 84px 206px}
-.arr .cols,.arr .row{grid-template-columns:8px 154px 128px 1fr 128px 232px}
-.cols{height:30px;font:700 17px/30px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#5d7186;border-bottom:1px solid #121e2a}
-.row{position:relative;height:56px;border-bottom:1px solid #0f1922;cursor:pointer}
-.row:nth-child(odd){background:rgba(255,255,255,.012)}
-.row:last-child{border-bottom:0}
-.row .bar{align-self:stretch;background:var(--g)}
-.vs{overflow:hidden;white-space:nowrap}
-.vs b{display:block;overflow:hidden;text-overflow:ellipsis;font:700 28px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.vs small{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;font:600 17px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f93a8}
-.vs .tagx{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:5px;background:#cdb553;color:#0b1520;font:800 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;vertical-align:4px}
-.gate{font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#9fb3c6;text-transform:uppercase}
-.row.title .vs b{color:#f1de8e}
-.row.focus{background:#132a40!important;box-shadow:inset 0 0 0 3px #e9d47f}
-.row.focus .vs b{color:#f1de8e}
-.row.feat .bar{box-shadow:0 0 12px var(--g)}
-.empty{height:56px;padding:0 28px;font:700 26px/56px "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#5d7186}
 
 /* right column */
-.side{position:absolute;left:1272px;top:22px;width:600px;height:836px}
-.card{border-radius:12px;background:#070d13;border:1px solid #16232f;overflow:hidden}
-.card+.card{margin-top:16px}
-.ch{display:flex;align-items:center;height:46px;padding:0 18px;font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:#cdb553;border-bottom:1px solid #16232f}
-.ch .r{margin-left:auto;color:#6f8399;letter-spacing:.14em;font-weight:700}
-.ch .live{color:#ff5a60}
-.pip{position:relative;width:600px;height:338px;background:#000;overflow:hidden}
 .pip iframe,.pip .pv,#fullv,#fullv iframe,.tw{position:absolute;left:0;top:0;width:100%;height:100%;border:0;pointer-events:none}
-.pip img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.pip .shade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
-.pip .noart{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#143657,#070d13 70%);color:#8ea3b8;font:700 24px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-align:center}
-.pip .noart svg{width:110px;height:125px;margin-bottom:14px}
-.pip .tag{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:6px;background:rgba(4,8,12,.8);font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#fff}
-.pip .tag.live{background:#c81e25}
-.card.focus{box-shadow:0 0 0 3px #e9d47f}
-.cap{height:80px;padding:10px 18px 0;cursor:pointer}
-.cap b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 30px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.cap>span{display:block;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 19px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7f93a8}
-.chip{display:inline-block;padding:3px 9px;margin-right:10px;border-radius:5px;background:var(--g);color:var(--gd);font:800 18px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.1em;vertical-align:3px}
-.next{height:156px;padding:12px 18px 0}
-.next .who{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 30px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.next .ev{margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 19px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#7f93a8;text-transform:uppercase}
-.cd{display:flex;margin-top:10px}
-.cd div{margin-right:22px;text-align:center}
-.cd small{display:block;margin-top:5px;font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:#6f8399}
-.nonext{padding-top:30px;font:700 26px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#5d7186;text-align:center}
-.form{height:86px;padding:12px 18px 0}
-.tiles{display:flex}
-.tile{width:50px;margin-right:6px;text-align:center}
-.tile b{display:block;height:50px;border-radius:6px;background:#1a2a3a;color:#8ea3b8;font:800 30px/50px "Barlow Condensed",sans-serif}
-.tile.w b{background:#cdb553;color:#0b1520}
-.tile.t b{background:linear-gradient(180deg,#f3e3a0,#cdb553);color:#0b1520;box-shadow:0 0 14px rgba(233,212,127,.55)}
-.tile span{display:block;margin-top:6px;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--g)}
 
 /* spotlight */
 #spot{overflow:hidden}
@@ -197,25 +124,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .act.off{opacity:.45}
 .hint{font:700 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#9fb3c6;text-transform:uppercase}
 .hint kbd{display:inline-block;min-width:46px;height:38px;margin:0 8px;padding:0 10px;border-radius:7px;background:#e9d47f;color:#0b1520;font:800 22px/38px "Barlow Condensed",sans-serif;text-align:center}
-.updn{position:absolute;right:80px;bottom:56px;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#6f8399;text-transform:uppercase}
 .prog{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--g);opacity:.9}
 
 /* footer */
-.foot{position:absolute;left:0;right:0;bottom:0;height:82px;display:flex;align-items:center;border-top:2px solid #13202d;background:#05090d}
-.keys{flex:none;display:flex;align-items:center;height:82px;padding:0 26px 0 48px;background:#0a131c;border-right:2px solid #13202d;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#8ea3b8;text-transform:uppercase}
-.keys kbd{display:inline-block;min-width:36px;height:32px;margin:0 8px 0 0;padding:0 8px;border-radius:6px;background:#1c2d3e;color:#e9d47f;font:800 18px/32px "Barlow Condensed",sans-serif;text-align:center}
-.keys span{margin-right:22px}
-.tick{position:relative;flex:1;height:82px;overflow:hidden}
-.tick .in{position:absolute;left:0;top:0;height:82px;white-space:nowrap;font:600 26px/82px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c3d0dc;will-change:transform}
-.tick .in b{color:#cdb553;font-weight:800}
-.tick .in i{display:inline-block;width:10px;height:10px;margin:0 30px;border-radius:50%;background:#cdb553;vertical-align:4px}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.upd{flex:none;padding:0 48px 0 26px;font:600 19px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#6f8399;text-align:right;text-transform:uppercase;border-left:2px solid #13202d;height:82px;display:flex;flex-direction:column;justify-content:center}
 
 /* official game logos (public/logos/<game>.png), shown when present */
-.vs.hl{position:relative;padding-left:48px}
-.vs .lgo{position:absolute;left:0;top:50%;width:38px;height:38px;margin-top:-19px;object-fit:contain}
-img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-align:-7px}
 .biglogo{position:absolute;right:600px;top:20px;width:820px;height:820px;object-fit:contain;opacity:.13}
 .st .glogo{width:58px;height:58px;margin-right:16px;object-fit:contain;vertical-align:middle}
 .st .gname{display:flex;align-items:center}
@@ -339,55 +252,9 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
 @keyframes sweep{from{transform:translateX(-1400px)}to{transform:translateX(2100px)}}
 
 /* header */
-.top{background:linear-gradient(180deg,rgba(0,16,43,.94),rgba(0,21,56,.3));border-bottom:0}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,rgba(59,176,212,0),#3bb0d4 18%,#5651ed 50%,#3bb0d4 82%,rgba(59,176,212,0));background-size:200% 100%;animation:flow 9s linear infinite}
-@keyframes flow{to{background-position:-200% 0}}
-.brand svg{animation:glow 7s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(59,176,212,.35))}
-@keyframes glow{50%{filter:drop-shadow(0 0 28px rgba(59,176,212,.8))}}
-.brand span{color:var(--cy)}
-.pill{background:rgba(0,32,80,.55);border:1px solid rgba(59,176,212,.4);color:#d9e8f6;box-shadow:inset 0 0 30px rgba(59,176,212,.1)}
-.pill i{background:var(--g1);box-shadow:0 0 12px var(--g1)}
-.pill.live{background:rgba(110,8,48,.6);border-color:#ff3d6e}
-.pill.live i{background:#ff3d6e}
 /* headline banner: a label saying what kind of news it is, then the news in plain words */
-.pill{padding:0 26px 0 8px}
-.pill b{flex:none;display:inline-flex;align-items:center;height:42px;margin-right:18px;padding:0 14px;border-radius:99px;font:800 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;background:linear-gradient(135deg,#5cc6e6,#3bb0d4);color:#001538}
-.pill.title b{background:linear-gradient(135deg,#f7c95e,#f09f26);color:#1a1200;box-shadow:0 0 18px rgba(247,201,94,.45)}
-.pill.live b{background:#ff3d6e;color:#fff}
-.pill.live b::before{content:"";width:12px;height:12px;margin-right:10px;border-radius:50%;background:#fff;animation:blink 1.3s steps(1,end) infinite}
-.clock .date,.clock .more{color:var(--mu)}
 
 /* liquid-glass panels */
-.board,.card{border:1px solid transparent;border-radius:16px;
-  background:linear-gradient(165deg,rgba(10,44,100,.6),rgba(0,17,46,.84)) padding-box,
-             linear-gradient(140deg,rgba(59,176,212,.75),rgba(59,176,212,.08) 32%,rgba(86,81,237,.08) 68%,rgba(86,81,237,.7)) border-box;
-  box-shadow:0 26px 60px rgba(0,4,18,.55),inset 0 1px 0 rgba(255,255,255,.07)}
-.board.scan::after{content:"";position:absolute;left:0;right:0;top:-160px;height:160px;background:linear-gradient(180deg,rgba(59,176,212,0),rgba(59,176,212,.22),rgba(86,81,237,0));animation:scan 1.6s cubic-bezier(.4,0,.2,1)}
-@keyframes scan{to{transform:translateY(1100px)}}
-.bh{background:linear-gradient(90deg,rgba(59,176,212,.18),rgba(59,176,212,0) 70%);border-bottom:1px solid rgba(59,176,212,.2)}
-.bh svg{stroke:var(--cy);filter:drop-shadow(0 0 8px rgba(59,176,212,.7))}
-.bh b{color:var(--mw)}
-.bh span,.bh .pg{color:var(--mu)}
-.cols{color:#6d8fbd;border-bottom-color:rgba(59,176,212,.16)}
-.row{border-bottom-color:rgba(120,170,230,.08)}
-.row:nth-child(odd){background:rgba(59,176,212,.03)}
-.vs small{color:var(--mu)}
-.gate{color:#a9c6e6}
-.vs .tagx{background:var(--cy);color:#001538}
-.row.title .vs b{color:var(--g1)}
-.row.focus{background:linear-gradient(90deg,rgba(59,176,212,.3),rgba(86,81,237,.2))!important;box-shadow:inset 0 0 0 2px var(--cy),0 0 34px rgba(59,176,212,.35)}
-.row.focus .vs b{color:#fff}
-.rin .row{animation:rowin .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r) * 70ms)}
-@keyframes rowin{from{opacity:0;transform:translateX(-40px)}}
-.empty{color:var(--mu2)}
-.ch{color:var(--cy);border-bottom-color:rgba(59,176,212,.2)}
-.ch .r{color:var(--mu)}
-.card.focus{box-shadow:0 0 0 2px var(--cy),0 0 44px rgba(59,176,212,.5)}
-.pip{background:#000a1f}
-.cap>span,.next .ev,.cd small,.nonext{color:var(--mu)}
-.tile b{background:rgba(59,176,212,.12);color:#8fb4dc}
-.tile.w b{background:linear-gradient(180deg,var(--g1),var(--g2));color:#241500}
-.tile.t b{background:linear-gradient(180deg,#fff3c9,var(--g1) 40%,var(--g2));color:#241500;box-shadow:0 0 18px rgba(247,201,94,.65)}
 
 /* flip tiles in navy glass */
 .c{background:linear-gradient(180deg,#0e2f63 0,#0a244f 48.5%,#000716 48.5%,#000716 51.5%,#082146 51.5%,#061a3b 100%);box-shadow:inset 0 1px 0 rgba(150,210,255,.14),0 1px 3px rgba(0,0,0,.6);color:#eeeeee}
@@ -431,14 +298,6 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
 @keyframes riseR{from{opacity:0;transform:translateX(60px)}}
 
 /* footer */
-.foot{background:rgba(0,11,30,.9);border-top:1px solid rgba(59,176,212,.22)}
-.keys{background:rgba(59,176,212,.09);border-right-color:rgba(59,176,212,.2);color:#a9c6e6}
-.keys kbd{background:rgba(59,176,212,.2);color:#c6ecfb}
-.tick{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0),#000 5%,#000 95%,rgba(0,0,0,0))}
-.tick .in{color:#d8e5f3}
-.tick .in b{color:var(--cy)}
-.tick .in i{background:var(--fp);box-shadow:0 0 10px var(--fp)}
-.upd{color:var(--mu);border-left-color:rgba(59,176,212,.2)}
 
 /* live */
 #live{background:#000a1f}
@@ -478,6 +337,348 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
 .cel h1.gold{color:#f7c95e;background:linear-gradient(180deg,#fff4cf,#f7c95e 45%,#f09f26);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 34px rgba(247,201,94,.55))}
 .cel .sc .d{color:#5f7ea8}
 .cel .ev{color:#d8e5f3}
+
+/* ================= v4: glance mode =================
+   Built for people walking past: one big headline, few rows, big type, colour = result
+   (gold only for titles, cyan for wins, coral for losses); game colour only on logos and a thin edge.
+   Kept to what a 2021 Samsung TV browser (Chromium 76) supports: no flex gap, clamp(), :is() or @property. */
+.view{top:92px;height:912px}
+.anton{font-family:Anton,"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:400}
+
+/* header: brand left, time right; nothing in the middle to puzzle over */
+.top{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;padding:0 48px;background:linear-gradient(180deg,rgba(0,16,43,.94),rgba(0,21,56,.2));z-index:2}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,rgba(59,176,212,0),#3bb0d4 18%,#5651ed 50%,#3bb0d4 82%,rgba(59,176,212,0));opacity:.8}
+.brand{position:relative;display:flex;align-items:center}
+.brand .cg{position:absolute;left:-18px;top:50%;width:90px;height:90px;margin-top:-45px;border-radius:50%;background:radial-gradient(closest-side,rgba(59,176,212,.6),rgba(59,176,212,0));animation:cglow 7s ease-in-out infinite;pointer-events:none}
+@keyframes cglow{0%,100%{opacity:.3}50%{opacity:1}}
+.brand svg{position:relative;width:48px;height:55px;margin-right:16px}
+.brand b{display:block;font:400 36px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.06em}
+.brand span{display:block;margin-top:6px;font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.36em;color:var(--cy)}
+.hmid{flex:1}
+.clock{display:flex;align-items:center}
+.clock .dt{margin-right:20px;text-align:right}
+.clock .date{font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;color:#cfe0f2}
+.clock .more{margin-top:7px;font:600 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:var(--mu)}
+#screen.night .top,#screen.night .foot{opacity:0;transition:opacity 1.2s}
+
+/* ---------- the hero: one thing at a time, big enough to read from across the room ---------- */
+.hero{position:absolute;left:48px;top:14px;width:1824px;height:236px;border-radius:22px;overflow:hidden;--hc:#3bb0d4;
+  background:linear-gradient(110deg,rgba(59,176,212,.55),rgba(86,81,237,.35) 60%,rgba(59,176,212,.4));box-shadow:0 30px 70px rgba(0,4,18,.55)}
+.hero.title{--hc:#f7c95e;background:linear-gradient(110deg,rgba(247,201,94,.85),rgba(240,159,38,.45) 60%,rgba(247,201,94,.6))}
+.hero.live{--hc:#ff3d6e;background:linear-gradient(110deg,rgba(255,61,110,.8),rgba(86,81,237,.4) 60%,rgba(255,61,110,.55))}
+.hero.loss{--hc:#ff8a80}
+.hero.party{--hc:#ff9f43;background:linear-gradient(110deg,rgba(255,159,67,.8),rgba(255,61,110,.45) 60%,rgba(255,159,67,.6))}
+.hero.drop,.hero.event,.hero.note{--hc:#8f8bff;background:linear-gradient(110deg,rgba(86,81,237,.85),rgba(59,176,212,.4) 60%,rgba(86,81,237,.6))}
+.hedge{position:absolute;left:50%;top:50%;width:2000px;height:2000px;margin:-1000px 0 0 -1000px;opacity:0;transition:opacity .6s;
+  background:conic-gradient(rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 230deg,var(--hc) 318deg,#ffffff 352deg,rgba(255,255,255,0) 360deg);animation:spin var(--spin,12s) linear infinite}
+.hero.next .hedge,.hero.party .hedge,.hero.drop .hedge,.hero.event .hedge{opacity:1}
+.hin{position:absolute;left:3px;top:3px;right:3px;bottom:3px;border-radius:19px;overflow:hidden;
+  background:radial-gradient(700px 300px at 0 0,rgba(59,176,212,.22),rgba(59,176,212,0) 70%),linear-gradient(110deg,#07285e 0,#001a45 50%,#15125a 100%)}
+.hero.title .hin{background:radial-gradient(700px 300px at 0 0,rgba(247,201,94,.2),rgba(247,201,94,0) 70%),linear-gradient(110deg,#07285e 0,#001a45 50%,#2a1a3e 100%)}
+.hero.live .hin{background:radial-gradient(700px 300px at 0 0,rgba(255,61,110,.24),rgba(255,61,110,0) 70%),linear-gradient(110deg,#2a0f4e 0,#001a45 50%,#15125a 100%)}
+.hst{position:absolute;left:0;top:0;width:100%;height:100%}
+.hst.in{animation:hin .75s cubic-bezier(.2,.8,.2,1) both}
+.hst.out{animation:hout .45s ease-in both}
+@keyframes hin{from{opacity:0;transform:translateX(70px)}}
+@keyframes hout{to{opacity:0;transform:translateX(-50px)}}
+.hbg{position:absolute;right:-60px;top:-110px;width:460px;height:460px;object-fit:contain;opacity:.09}
+.hlogo{position:absolute;left:34px;top:38px;width:156px;height:156px;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+svg.hlogo{width:138px;height:156px;left:44px}
+.htext{position:absolute;left:226px;top:30px;width:1060px}
+.hero.wide .htext{width:1520px}
+.hchip{display:inline-block;height:40px;padding:0 16px;border-radius:99px;background:var(--hc);color:#001538;font:800 22px/40px "Barlow Condensed",sans-serif;letter-spacing:.18em;white-space:nowrap}
+.hero.live .hchip{color:#fff}
+.hero.live .hchip::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;border-radius:50%;background:#fff;vertical-align:1px;animation:blink 1.3s steps(1,end) infinite}
+.hchip em{font-style:normal;margin-left:12px;opacity:.75}
+.hhead{margin-top:12px;font:400 92px/1.04 Anton,"Barlow Condensed",sans-serif;letter-spacing:.012em;white-space:nowrap;text-transform:uppercase}
+.hsub{margin-top:12px;font:700 30px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#b8d3ee;white-space:nowrap;overflow:hidden;text-transform:uppercase}
+.hsub b{color:#fff}
+.hinst{position:absolute;right:46px;top:0;height:100%;display:flex;align-items:center}
+.hdots{position:absolute;right:26px;bottom:14px;z-index:3;display:flex}
+.hdots i{width:10px;height:10px;margin-left:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.hdots i.on{background:var(--hc);box-shadow:0 0 10px var(--hc)}
+/* instruments on the right of the hero */
+.cdn{display:flex;align-items:flex-start}
+.cdn div{margin-left:16px;text-align:center}
+.cdn small{display:block;margin-top:8px;font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;color:#9fc0e2}
+.c.hx{width:66px;height:100px;font:400 82px/100px Anton,"Barlow Condensed",sans-serif;margin-right:4px;border-radius:8px}
+.hsc{display:flex;align-items:center}
+.hsc .dash{margin:0 12px;font:400 70px/1 Anton,sans-serif;color:#5f7ea8}
+.gauge{position:relative;width:190px;height:190px}
+.gauge svg{position:absolute;left:0;top:0;width:190px;height:190px;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:12}
+.gauge .bgc{stroke:rgba(255,255,255,.12)}
+.gauge .fgc{stroke:var(--hc);stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 8px var(--hc))}
+.gauge b{position:absolute;left:0;right:0;top:46px;text-align:center;font:400 70px/1 Anton,sans-serif}
+.gauge small{position:absolute;left:0;right:0;top:124px;text-align:center;font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;color:#9fc0e2}
+.hinst .gauge{margin-left:28px}
+.ribbon{display:block}
+.ribbon .ln{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ribbon text{font:800 17px "Barlow Condensed",sans-serif;letter-spacing:.12em;fill:#9fc0e2}
+.ribwrap{margin-right:30px;text-align:center}
+.ribwrap small{display:block;margin-top:2px;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.24em;color:#9fc0e2}
+
+/* gold foil for titles: a slow glint runs across the lettering */
+.foil{background:linear-gradient(100deg,#f09f26 0,#f7c95e 30%,#fff6d8 42%,#f7c95e 54%,#f09f26 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f7c95e;animation:foil 5s linear infinite}
+@keyframes foil{from{background-position:130% 0}to{background-position:-130% 0}}
+
+/* mane stripes: the wipe used between views and hero states, cut at the angle of the horse's mane */
+.mane{position:absolute;left:0;top:0;height:100%;width:900px;pointer-events:none;transform:translateX(-1000px);will-change:transform}
+.mane i{position:absolute;top:-10%;height:120%;transform:skewX(-24deg)}
+.mane i:nth-child(1){left:0;width:260px;background:linear-gradient(90deg,rgba(59,176,212,0),rgba(59,176,212,.55))}
+.mane i:nth-child(2){left:300px;width:90px;background:rgba(86,81,237,.75)}
+.mane i:nth-child(3){left:420px;width:22px;background:rgba(238,238,238,.9)}
+.mane.go{animation:mane 1.05s cubic-bezier(.62,0,.32,1)}
+@keyframes mane{from{transform:translateX(-1000px)}to{transform:translateX(2200px)}}
+.hin .mane{z-index:4}
+.hin .mane.go{animation-duration:.9s}
+#sweep{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:45;pointer-events:none;transform:none;overflow:hidden}
+#sweep .mane{width:1100px}
+#sweep .mane i:nth-child(1){width:380px}
+#sweep .mane i:nth-child(2){left:430px;width:120px}
+#sweep .mane i:nth-child(3){left:600px;width:28px}
+#sweep .mane.go{animation:sweepm 1.15s cubic-bezier(.62,0,.32,1)}
+@keyframes sweepm{from{transform:translateX(-1300px)}to{transform:translateX(2300px)}}
+
+/* ---------- lists: three coming up, five results ---------- */
+.lists{position:absolute;left:48px;top:266px;width:1184px}
+.lst,.card{position:relative;border:1px solid transparent;border-radius:18px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(10,44,100,.62),rgba(0,17,46,.86)) padding-box,
+             linear-gradient(140deg,rgba(59,176,212,.7),rgba(59,176,212,.08) 32%,rgba(86,81,237,.08) 68%,rgba(86,81,237,.65)) border-box;
+  box-shadow:0 26px 60px rgba(0,4,18,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.lst+.lst{margin-top:16px}
+.lh{display:flex;align-items:center;height:50px;padding:0 22px;background:linear-gradient(90deg,rgba(59,176,212,.16),rgba(59,176,212,0) 70%);border-bottom:1px solid rgba(59,176,212,.2)}
+.lh b{font:400 28px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.1em}
+.lh span,.lh em{margin-left:auto;font:700 19px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.2em;color:var(--mu)}
+.row{position:relative;display:flex;align-items:center;height:66px;padding-right:20px;border-bottom:1px solid rgba(120,170,230,.08);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:nth-child(even){background:rgba(59,176,212,.035)}
+.row .edge{flex:none;width:6px;align-self:stretch;margin-right:16px;background:var(--g)}
+.row .lg{flex:none;width:46px;height:46px;margin-right:18px;object-fit:contain}
+.row .lgx{flex:none;width:46px;height:46px;margin-right:18px;border-radius:10px;background:var(--gbg);color:var(--g);font:800 15px/46px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-align:center}
+.row .when{flex:none;width:262px;white-space:nowrap;font:400 31px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.03em}
+.row .when small{margin-left:10px;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--mu)}
+.row .vs{flex:1;min-width:0;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,0))}
+.row .vs b{font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.row .vs span{margin-left:14px;font:600 25px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.row .res{flex:none;display:flex;align-items:center;margin-left:14px}
+.row.focus{background:linear-gradient(90deg,rgba(59,176,212,.32),rgba(86,81,237,.22))!important;box-shadow:inset 0 0 0 2px var(--cy),0 0 34px rgba(59,176,212,.35)}
+.row.feat .edge{box-shadow:0 0 14px var(--g)}
+.rin .row{animation:rowin .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--r) * 70ms)}
+@keyframes rowin{from{opacity:0;transform:translateX(-40px)}}
+.empty{height:66px;padding:0 28px;font:700 26px/66px "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--mu2)}
+.badge{display:inline-block;min-width:112px;height:44px;margin-left:14px;padding:0 14px;border-radius:10px;font:400 25px/44px Anton,"Barlow Condensed",sans-serif;letter-spacing:.08em;text-align:center;white-space:nowrap}
+.badge.win{background:rgba(59,176,212,.16);color:#8fe2fa;box-shadow:inset 0 0 0 2px rgba(59,176,212,.55)}
+.badge.loss,.badge.draw{background:rgba(255,120,110,.1);color:#ff9a90;box-shadow:inset 0 0 0 2px rgba(255,120,110,.4)}
+.badge.title{background:linear-gradient(135deg,#ffe8a8,#f7c95e 45%,#f09f26);color:#241500;box-shadow:0 0 18px rgba(247,201,94,.4)}
+.badge.live{background:#e6245a;color:#fff}
+.badge.soon{background:rgba(59,176,212,.14);color:#cfefff;box-shadow:inset 0 0 0 2px rgba(59,176,212,.35)}
+.badge.now{background:linear-gradient(135deg,#5cc6e6,#3bb0d4);color:#001538}
+.row .fl .c{width:30px;height:46px;font-size:38px;line-height:46px}
+.rm.won .c{color:#8fe2fa}
+.rm.lost .c,.rm.draw .c{color:#ff9a90}
+.rm.champ .c{color:#241500}
+.row.title .vs b{color:#f7c95e}
+
+/* right: video and recent form */
+.side{position:absolute;left:1256px;top:266px;width:616px}
+.card+.card{margin-top:16px}
+.pip{position:relative;width:614px;height:345px;background:#000a1f;overflow:hidden}
+.pip img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.pip .shade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
+.pip .noart{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(86,81,237,.4),#000f2b 72%);color:var(--mu);font:700 24px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-align:center}
+.pip .noart svg{width:100px;height:114px;margin-bottom:14px}
+.pip .tag{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:6px;background:rgba(0,12,32,.82);font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:#fff}
+.pip .tag.live{background:#e6245a}
+.pip .tag.new{background:linear-gradient(135deg,#5651ed,#3bb0d4)}
+.card.focus{box-shadow:0 0 0 2px var(--cy),0 0 44px rgba(59,176,212,.5)}
+.cap{height:108px;padding:14px 20px 0;cursor:pointer}
+.cap .k{font:800 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;color:var(--cy)}
+.cap .k.live{color:#ff6b8e}
+.cap b{display:block;margin-top:9px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,0));font:700 31px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.cap>span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;font:600 21px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:var(--mu);text-transform:uppercase}
+img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-align:-5px}
+.ch{display:flex;align-items:center;height:44px;padding:0 18px;font:400 22px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.14em;border-bottom:1px solid rgba(59,176,212,.2)}
+.ch .r{margin-left:auto;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:var(--mu)}
+.form{height:112px;padding:12px 16px 0}
+.tiles{display:flex}
+.tile{width:50px;margin-right:9px;text-align:center}
+.tile b{display:block;height:54px;border-radius:9px;font:400 30px/54px Anton,"Barlow Condensed",sans-serif;background:rgba(255,120,110,.14);color:#ff9a90}
+.tile.w b{background:rgba(59,176,212,.22);color:#bdeeff;box-shadow:inset 0 0 0 2px rgba(59,176,212,.5)}
+.tile.d b{background:rgba(255,255,255,.08);color:#cfe0f2}
+.tile.t b{background:linear-gradient(180deg,#fff3c9,#f7c95e 40%,#f09f26);color:#241500;box-shadow:0 0 18px rgba(247,201,94,.6)}
+.tile span{display:block;margin-top:8px;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--g)}
+
+/* footer: one headline at a time; remote hints only once someone picks up the remote */
+.foot{position:absolute;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;background:rgba(0,11,30,.92);border-top:1px solid rgba(59,176,212,.22);z-index:2}
+.keys{display:none;flex:none;align-items:center;height:76px;padding:0 26px 0 48px;background:rgba(59,176,212,.1);border-right:1px solid rgba(59,176,212,.2);font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:#a9c6e6;text-transform:uppercase}
+body.keyed .keys{display:flex}
+.keys kbd{display:inline-block;min-width:36px;height:32px;margin-right:8px;padding:0 8px;border-radius:6px;background:rgba(59,176,212,.25);color:#d6f3ff;font:800 18px/32px "Barlow Condensed",sans-serif;text-align:center}
+.keys span{margin-right:22px}
+.tick{position:relative;flex:1;height:76px;overflow:hidden;padding-left:48px;-webkit-perspective:600px;perspective:600px}
+body.keyed .tick{padding-left:30px}
+.tk{height:76px;white-space:nowrap;overflow:hidden;font:600 29px/76px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e3eef9;transform-origin:50% 50% -20px}
+.tk.in{animation:tkin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tkin{from{opacity:0;transform:rotateX(-80deg)}}
+.tk b{display:inline-block;margin-right:14px;padding:0 12px;height:38px;border-radius:7px;background:rgba(59,176,212,.2);color:#9fe3f7;font:800 22px/38px "Barlow Condensed",sans-serif;letter-spacing:.14em;vertical-align:4px}
+.tk b.g{background:linear-gradient(135deg,#ffe8a8,#f7c95e 45%,#f09f26);color:#241500}
+.tk b.l{background:#e6245a;color:#fff}
+.tk b.p{background:rgba(86,81,237,.4);color:#dcdaff}
+.tk i{font-style:normal;color:var(--mu)}
+.upd{flex:none;height:76px;display:flex;flex-direction:column;justify-content:center;padding:0 48px 0 26px;border-left:1px solid rgba(59,176,212,.2);font:600 18px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--mu);text-align:right;text-transform:uppercase}
+
+/* game page: plain words for status, flip tiles for the numbers only */
+.sbadge{display:inline-block;height:52px;padding:0 20px;border-radius:12px;font:400 32px/52px Anton,"Barlow Condensed",sans-serif;letter-spacing:.08em}
+.sbadge.win{background:rgba(59,176,212,.18);color:#8fe2fa;box-shadow:inset 0 0 0 2px rgba(59,176,212,.6)}
+.sbadge.loss,.sbadge.draw{background:rgba(255,120,110,.12);color:#ff9a90;box-shadow:inset 0 0 0 2px rgba(255,120,110,.45)}
+.sbadge.title{background:linear-gradient(135deg,#ffe8a8,#f7c95e 45%,#f09f26);color:#241500;box-shadow:0 0 24px rgba(247,201,94,.45)}
+.sbadge.live{background:#e6245a;color:#fff}
+.sbadge.up{background:rgba(59,176,212,.16);color:#cfefff;box-shadow:inset 0 0 0 2px rgba(59,176,212,.45)}
+.spotrib{margin-top:22px}
+.acts .hint{display:none}
+body.keyed .acts .hint{display:inline}
+.sr .qr b{font-size:34px}
+
+/* ---------- this week ---------- */
+#week,#recap{overflow:hidden}
+.pgh{position:absolute;left:48px;top:20px;right:48px;height:96px;display:flex;align-items:flex-end}
+.pgh h2{margin:0;font:400 76px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
+.pgh .sub{margin-left:26px;padding-bottom:10px;font:700 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;color:var(--mu);text-transform:uppercase}
+.pgh .rt{margin-left:auto;padding-bottom:8px;text-align:right;font:700 24px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#cfe0f2;text-transform:uppercase}
+.pgh .rt b{display:block;font:400 34px/1.1 Anton,sans-serif;letter-spacing:.04em;color:#fff}
+.wk{position:absolute;left:48px;top:140px;width:1824px;height:744px;display:flex}
+.wd{position:relative;flex:none;width:248px;height:744px;margin-right:14px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(10,44,100,.55),rgba(0,17,46,.7));box-shadow:inset 0 0 0 1px rgba(59,176,212,.25)}
+.wd:last-child{margin-right:0}
+.wd.today{box-shadow:inset 0 0 0 2px var(--cy),0 0 40px rgba(59,176,212,.3)}
+.wd.none{opacity:.55}
+.wdh{height:82px;padding:14px 18px 0;border-bottom:1px solid rgba(59,176,212,.2)}
+.wdh b{display:block;font:400 36px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.06em}
+.wdh span{display:block;margin-top:6px;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;color:var(--mu)}
+.wd.today .wdh b{color:#8fe2fa}
+.wm2{position:relative;height:104px;margin:10px 10px 0;padding:10px 12px 0 16px;border-radius:12px;background:rgba(0,21,56,.7);overflow:hidden}
+.wm2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--g)}
+.wm2 .t{display:flex;align-items:center;font:400 32px/1 Anton,sans-serif;letter-spacing:.03em}
+.wm2 .t img{width:34px;height:34px;margin-right:10px;object-fit:contain}
+.wm2 .t .lgx{width:34px;height:34px;margin-right:10px;border-radius:7px;background:var(--gbg);color:var(--g);font:800 12px/34px "Barlow Condensed",sans-serif;text-align:center}
+.wm2 .o{margin-top:8px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 85%,rgba(0,0,0,0));font:700 25px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.wm2 .e{margin-top:4px;white-space:nowrap;overflow:hidden;font:600 17px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.wm2.live{background:rgba(110,8,48,.6);box-shadow:inset 0 0 0 2px #ff3d6e}
+.wmore{margin:12px 16px 0;font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:var(--mu)}
+.wnone{padding:22px 18px;font:700 22px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--mu2)}
+#week.on .wd{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+
+/* ---------- last week in TL ---------- */
+.rc{position:absolute;left:48px;top:140px;width:1824px;height:744px}
+.rcl{position:absolute;left:0;top:0;width:620px;height:744px;border-radius:22px;padding:34px 40px;background:linear-gradient(160deg,rgba(10,44,100,.7),rgba(0,17,46,.85));box-shadow:inset 0 0 0 1px rgba(59,176,212,.3)}
+.rcl .lab{font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;color:var(--cy)}
+.rcl .big{display:flex;align-items:center;margin-top:16px}
+.rcl .big .dash{margin:0 14px;font:400 90px/1 Anton,sans-serif;color:#5f7ea8}
+.rcl .cap2{margin-top:12px;font:700 24px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#cfe0f2;text-transform:uppercase}
+.rcl .tt{margin-top:34px}
+.rcl .tt .lab{margin:0 0 6px;font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;color:var(--cy)}
+.rcl .tt div.foil{margin-top:14px;font:400 38px/1.1 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.rcl .tt small{display:block;margin-top:4px;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;color:var(--mu)}
+.rcg{display:flex;flex-wrap:wrap;margin-top:30px}
+.rcg span{margin:0 10px 10px 0;padding:8px 12px;border-radius:9px;background:rgba(0,21,56,.75);box-shadow:inset 0 0 0 1px rgba(59,176,212,.25);font:700 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em}
+.rcg span img{width:24px;height:24px;margin-right:8px;object-fit:contain;vertical-align:-5px}
+.rcr{position:absolute;left:650px;top:0;width:1174px}
+.rcr .lst .row{height:72px}
+
+/* ---------- standby: nights and weekends with nothing on ---------- */
+#standby{top:0;height:1080px;z-index:20;background:radial-gradient(1200px 800px at 50% 40%,rgba(7,42,102,.7),rgba(0,11,30,0) 70%),#000a1f}
+.sbx{position:absolute;left:0;top:0;width:1920px;height:1080px;transition:opacity 1.5s}
+.sbx.fade{opacity:0}
+.sbc{position:absolute;left:50%;top:150px;width:300px;height:340px;margin-left:-150px}
+.sbc svg{width:300px;height:340px;overflow:visible}
+.sbc .base{fill:none;stroke:rgba(59,176,212,.5);stroke-width:.9}
+.sbc .trace{fill:none;stroke:#d8f5ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:140 820;animation:trace 10s linear infinite;filter:drop-shadow(0 0 4px #3bb0d4)}
+@keyframes trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-960}}
+.sbt{position:absolute;left:0;right:0;top:540px;text-align:center}
+.sbt .c.xl{background:linear-gradient(180deg,#0b2a5a 0,#082249 48.5%,#000716 48.5%,#000716 51.5%,#071d40 51.5%,#051733 100%)}
+.sbd{position:absolute;left:0;right:0;top:760px;text-align:center;font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;color:var(--mu)}
+.sbn{position:absolute;left:0;right:0;top:820px;text-align:center;font:600 34px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:#cfe0f2;text-transform:uppercase}
+.sbn b{color:#8fe2fa}
+.sbk{position:absolute;left:50%;top:930px;width:900px;margin-left:-450px;height:90px}
+.sbk .bars{display:flex;align-items:flex-end;justify-content:center;height:64px}
+.sbk i{width:18px;margin:0 6px;border-radius:4px;background:#ff9a90;height:20px;opacity:.75}
+.sbk i.w{background:#3bb0d4;height:44px;opacity:1}
+.sbk i.t{background:linear-gradient(180deg,#fff3c9,#f7c95e 40%,#f09f26);height:64px;box-shadow:0 0 14px rgba(247,201,94,.7)}
+.sbk small{display:block;margin-top:10px;text-align:center;font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.3em;color:var(--mu2)}
+
+/* ---------- going live: an arming sequence before the stream takes over ---------- */
+.aur .a4{left:500px;top:100px;width:1400px;height:1000px;background:radial-gradient(closest-side,rgba(255,61,110,.38),rgba(255,61,110,0));opacity:0;transition:opacity 2.5s}
+#screen.onair .aur .a4{opacity:1}
+#arm{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:48;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(900px 700px at 50% 50%,rgba(120,10,60,.85),rgba(0,10,31,.96) 70%);pointer-events:none}
+#arm .ring{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:6px solid #ff3d6e;opacity:0;animation:ring 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+#arm .ring:nth-child(2){animation-delay:.5s}
+#arm .ring:nth-child(3){animation-delay:1s}
+@keyframes ring{0%{opacity:0;transform:scale(.25)}15%{opacity:1}100%{opacity:0;transform:scale(3.2)}}
+#arm .k{position:relative;font:800 32px/1 "Barlow Condensed",sans-serif;letter-spacing:.4em;color:#ffb3c6;text-transform:uppercase;animation:rise .6s .1s both}
+#arm h1{position:relative;margin:18px 0 0;font:400 150px/1 Anton,sans-serif;letter-spacing:.02em;color:#fff;animation:pop .6s .25s cubic-bezier(.2,1.4,.4,1) both}
+#arm .v{position:relative;margin-top:18px;font:700 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#ffe0e8;text-transform:uppercase;animation:rise .6s .45s both}
+
+/* ---------- the big banner for wins and watch parties (not a full takeover) ---------- */
+.bnr{position:absolute;left:48px;top:106px;width:1824px;height:236px;z-index:30;border-radius:22px;overflow:hidden;opacity:0;transform:translateY(-40px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;
+  background:linear-gradient(110deg,rgba(247,201,94,.95),rgba(240,159,38,.7))}
+.bnr.on{opacity:1;transform:none}
+.bnr.party{background:linear-gradient(110deg,rgba(255,159,67,.95),rgba(255,61,110,.75))}
+.bnr.cy{background:linear-gradient(110deg,rgba(59,176,212,.95),rgba(86,81,237,.75))}
+.bnr .bi{position:absolute;left:3px;top:3px;right:3px;bottom:3px;border-radius:19px;display:flex;align-items:center;padding:0 40px;background:linear-gradient(110deg,#0a2d66,#001a45 55%,#241a52)}
+.bnr img,.bnr svg{flex:none;width:156px;height:156px;margin-right:40px;object-fit:contain}
+.bnr .bk{font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;color:#f7c95e}
+.bnr.party .bk{color:#ffb36b}
+.bnr.cy .bk{color:#8fe2fa}
+.bnr .bh2{margin-top:14px;white-space:nowrap;overflow:hidden;font:400 88px/1.04 Anton,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.bnr .bs{margin-top:12px;white-space:nowrap;font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#cfe0f2;text-transform:uppercase}
+
+/* live: one big scorebug under the stream (it doesn't cover the broadcast), the rail fades at the edges */
+#live{top:0;height:1004px}
+.lvv{height:864px}
+.rail{height:1004px}
+.rfeed{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0),#000 7%,#000 88%,rgba(0,0,0,0))}
+.rhint{display:none}
+body.keyed .rhint,#live.fresh .rhint{display:flex}
+.rtop .lck{margin-left:12px;font:400 30px/1 Anton,sans-serif}
+.rmeta{margin-top:16px;font:600 20px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:var(--mu);text-transform:uppercase}
+.rmeta b{color:#cfe0f2}
+.lbot{top:864px;height:140px;padding:0 30px}
+.bug{flex:1;display:flex;align-items:center;min-width:0}
+.bug svg{flex:none;width:76px;height:86px;margin-right:22px}
+.bug .tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font:400 54px/1 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.bug .tn.op{text-align:right;color:#cfe0f2}
+.bug .sc{flex:none;display:flex;align-items:center;margin:0 26px}
+.bug .sc .dash{margin:0 10px;font:400 64px/1 Anton,sans-serif;color:#5f7ea8}
+.c.sb{width:62px;height:96px;font:400 80px/96px Anton,"Barlow Condensed",sans-serif;margin-right:4px;border-radius:8px}
+.bugg{flex:none;display:flex;margin-left:26px}
+.bugg div{width:64px;margin-left:8px;padding:8px 0;border-radius:9px;background:rgba(0,32,80,.6);box-shadow:inset 0 0 0 1px rgba(59,176,212,.28);text-align:center}
+.bugg div.gw{box-shadow:inset 0 0 0 2px #3bb0d4;background:rgba(59,176,212,.2)}
+.bugg div.gl{box-shadow:inset 0 0 0 2px rgba(255,120,110,.5)}
+.bugg div.gon{box-shadow:inset 0 0 0 2px #ff3d6e;background:rgba(255,61,110,.2)}
+.bugg small{display:block;font:800 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--mu)}
+.bugg b{display:block;margin-top:6px;font:400 26px/1 Anton,sans-serif}
+.bugvs{flex:1;display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;font:400 54px/1 Anton,sans-serif;text-transform:uppercase}
+.bugvs span{margin:0 24px;color:#5f7ea8}
+
+/* flip tiles settle with a tiny overshoot */
+.c.s{animation:settle .22s cubic-bezier(.3,1.8,.5,1)}
+@keyframes settle{0%{transform:scaleY(.82)}100%{transform:none}}
+.hhead{overflow:hidden}
+.cel h1{font:400 150px/1 Anton,"Barlow Condensed",sans-serif;letter-spacing:.02em}
+.cel h1.foil{filter:drop-shadow(0 0 30px rgba(247,201,94,.45))}
+.cel.mid svg.cr{width:180px;height:205px}
+.cel.mid h1{font-size:128px}
+.cel .k{font:800 32px/1 "Barlow Condensed",sans-serif}
+
+.wk.big .wm2{height:150px;padding-top:14px}
+.wk.big .wm2 .t{font-size:42px}
+.wk.big .wm2 .t img,.wk.big .wm2 .t .lgx{width:44px;height:44px;line-height:44px}
+.wk.big .wm2 .o{margin-top:10px;white-space:normal;-webkit-mask-image:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:27px;line-height:1.05}
+.wk.big .wm2 .e{margin-top:6px;font-size:18px}
+.pip .tag.hl{display:none}
+.it b em{color:#8fe2fa}
+.it b em.t{color:#f7c95e}
+.it b em.l{color:#ff9a90}
 </style>
 </head>
 <body>
@@ -495,47 +696,45 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
 </svg>
 
 <div id="screen">
-  <div class="aur" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b></b></div>
+  <div class="aur" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><b></b></div>
   <header class="top">
-    <div class="brand"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg><div><b>TEAM LIQUID</b><span>MATCH CENTER</span></div></div>
-    <div class="mid"><div class="pill" id="pill"><b id="pillTag">MATCH CENTER</b><em id="pillText">Loading matches</em></div></div>
-    <div class="clock"><div id="clk"></div><div class="date" id="date"></div><div class="more" id="clocks"></div></div>
+    <div class="brand"><span class="cg"></span><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg><div><b>TEAM LIQUID</b><span>MATCH CENTER</span></div></div>
+    <div class="hmid"></div>
+    <div class="clock"><div class="dt"><div class="date" id="date"></div><div class="more" id="clocks"></div></div><div id="clk"></div></div>
   </header>
 
   <section class="view on" id="home">
-    <div class="boards">
-      <div class="board dep" id="depB">
-        <div class="bh"><svg><use href="#cal" xlink:href="#cal"/></svg><b>UPCOMING GAMES</b><span id="tzNote"></span></div>
-        <div class="cols"><span></span><span>DATE</span><span id="timeCol">TIME</span><span>GAME</span><span>VERSUS</span><span>WATCH</span><span>STARTS IN</span></div>
-        <div id="depRows"></div>
-      </div>
-      <div class="board arr" id="arrB">
-        <div class="bh"><svg><use href="#cup" xlink:href="#cup"/></svg><b>PAST RESULTS</b><em class="pg" id="arrPg"></em></div>
-        <div class="cols"><span></span><span>DATE</span><span>GAME</span><span>VERSUS</span><span>SCORE</span><span>RESULT</span></div>
-        <div id="arrRows"></div>
-      </div>
+    <div class="hero" id="hero"><div class="hedge"></div><div class="hin" id="heroIn"><div class="mane" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="hdots" id="heroDots"></div></div>
+    <div class="lists">
+      <div class="lst" id="depB"><div class="lh"><b>COMING UP</b><span id="tzNote"></span></div><div id="depRows"></div></div>
+      <div class="lst" id="arrB"><div class="lh"><b>RESULTS</b><em id="arrPg"></em></div><div id="arrRows"></div></div>
     </div>
     <div class="side">
       <div class="card" id="pipCard">
-        <div class="ch"><span id="pipHead">NOW SHOWING</span><span class="r" id="pipRight">HIGHLIGHTS</span></div>
         <div class="pip" id="pip"><div class="pv" id="pipv"></div></div>
         <div class="cap" id="pipCap" data-act="pip"></div>
       </div>
-      <div class="card"><div class="ch">NEXT GAME<span class="r" id="nextWhen"></span></div><div class="next" id="next"></div></div>
-      <div class="card"><div class="ch">RECENT FORM<span class="r" id="formRec"></span></div><div class="form" id="form"></div></div>
+      <div class="card"><div class="ch">LAST 10 SERIES<span class="r" id="formRec"></span></div><div class="form" id="form"></div></div>
     </div>
   </section>
 
   <section class="view" id="spot"></section>
 
+  <section class="view" id="week"></section>
+
+  <section class="view" id="recap"></section>
+
   <section class="view" id="live"></section>
+
+  <section class="view" id="standby"></section>
 
   <footer class="foot">
     <div class="keys" id="keys"></div>
-    <div class="tick"><div class="in" id="tick"></div></div>
+    <div class="tick"><div class="tk" id="tick"></div></div>
     <div class="upd" id="upd"></div>
   </footer>
 
+  <div class="bnr" id="bnr"></div>
   <div class="ann" id="ann"><b id="annK">UPDATE</b><span id="annT"></span></div>
 
   <div id="player" hidden>
@@ -549,11 +748,9 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
 
   <div class="cel" id="cel" hidden data-game="other"></div>
 
-  <div id="sweep" aria-hidden="true"><svg viewBox="0 0 1300 1080" preserveAspectRatio="none">
-    <defs><linearGradient id="swg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3bb0d4" stop-opacity="0"/><stop offset=".38" stop-color="#3bb0d4" stop-opacity=".5"/><stop offset=".62" stop-color="#5651ed" stop-opacity=".72"/><stop offset="1" stop-color="#001538" stop-opacity="0"/></linearGradient></defs>
-    <path fill="url(#swg)" d="M260 0C390 180 150 360 290 540S170 900 300 1080H1040C1150 900 920 720 1050 540S930 180 1080 0Z"/>
-    <path fill="none" stroke="#9fe3f7" stroke-opacity=".9" stroke-width="5" d="M1080 0C930 180 1050 540 1050 540S1150 900 1040 1080"/>
-  </svg></div>
+  <div id="arm" hidden></div>
+
+  <div id="sweep" aria-hidden="true"><div class="mane"><i></i><i></i><i></i></div></div>
 </div>
 
 <script src="qrcode.js"></script>
@@ -572,6 +769,11 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
    ?pip=0        no video on the home board (thumbnails instead)
    ?autolive=0   don't switch to a live game's stream automatically
    ?livesound=1  play live streams with sound straight away (otherwise press OK)
+   ?standby=0    never switch to the quiet night/weekend screen (?standby=1 shows it now, to preview)
+   ?night=20-7   hours (TV's local time) that count as night for the quiet screen; ?weekend=0 keeps weekends normal
+   ?week=0       skip the "This week" page; ?recap=always shows "Last week in TL" every loop (default Mon and Tue)
+   ?party=Lounge where watch parties happen, shown 15 minutes before finals
+   ?notes=<Google Sheet ID>  office announcements and drop countdowns from a sheet comms fill in (TV only)
 */
 var Q = new URLSearchParams(location.search);
 function qn(k, d, lo, hi) { var v = Number(Q.get(k)); return isFinite(v) && v > 0 ? Math.min(hi, Math.max(lo, v)) : d; }
@@ -582,6 +784,10 @@ var CFG = {
   tz: okTz(Q.get("tz")), sound: Q.get("sound") === "1", pip: Q.get("pip") !== "0",
   autolive: Q.get("autolive") !== "0", livesound: Q.get("livesound") === "1",
   feed: Q.get("feed") && /^(\.\.?\/|\/)[\w./-]+\.json$/.test(Q.get("feed")) ? Q.get("feed") : "../feed.json",
+  standby: Q.get("standby") !== "0", weekend: Q.get("weekend") !== "0", week: Q.get("week") !== "0", recap: Q.get("recap") || "",
+  night: (function () { var m = /^(\d{1,2})-(\d{1,2})$/.exec(Q.get("night") || ""); return m && +m[1] < 24 && +m[2] < 24 ? [+m[1], +m[2]] : [20, 7]; })(),
+  party: (Q.get("party") || "").replace(/[^\w &'-]/g, "").slice(0, 30),
+  notes: /^[\w-]{20,80}$/.test(Q.get("notes") || "") ? Q.get("notes") : "",
   clocks: (Q.get("clocks") || "").split(",").map(function (s) { var p = s.split(":"); return p.length === 2 && okTz(p[1]) ? { n: p[0].slice(0, 14), z: p[1] } : null; }).filter(Boolean).slice(0, 3)
 };
 
@@ -622,6 +828,71 @@ function kind(m) { return m.status === "live" ? "live" : m.status === "upcoming"
 function gameOk(m) { return !CFG.games.length || CFG.games.indexOf(m.game) >= 0; }
 function trim(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
 function eventLine(m) { return [m.event, m.stage, m.bo ? "Bo" + m.bo : ""].filter(Boolean).join(" · "); }
+function cut(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); if (s.length <= n) return s; var t = s.slice(0, n + 1), i = t.lastIndexOf(" "); return (i > n * 0.5 ? t.slice(0, i) : s.slice(0, n)).replace(/[\s·:,(\-]+$/, ""); }
+function shortEvent(m, n) {
+  var e = String(m.eventShort || m.event || "");
+  e = e.replace(/\b20\d\d\b/g, "").replace(/\bSeason\s+(\d+)/i, "S$1").replace(/\bChampionship\b/i, "Champs").replace(/\bPremier\b/i, "").replace(/\bQualifiers?\b/i, "Qual").replace(/\s{2,}/g, " ").trim();
+  return cut(e, n || 30);
+}
+function shortStage(s) {
+  s = String(s || "");
+  return s.replace(/^upper bracket\s*/i, "UB ").replace(/^lower bracket\s*/i, "LB ").replace(/^(UB|LB) quarterfinal/i, "$1 QF").replace(/^(UB|LB) semifinal/i, "$1 SF").replace(/elimination match/i, "elim").replace(/\s+/g, " ").trim();
+}
+function evLine(m, n) { return cut([shortEvent(m, 26), shortStage(m.stage)].filter(Boolean).join(" · "), n || 44); }
+function solo(m) { return m.game === "chess" || m.game === "sc2"; }
+function nm(n, m) { n = String(n || "TBD"); if (solo(m) && n.length > 13 && n.indexOf(" ") > 0) return n.split(" ").pop(); return n; }
+function who(m) { return m.tlName ? nm(m.tlName, m) : "Team Liquid"; }
+function oppN(m) { return nm(m.opp || "TBD", m); }
+function vsLine(m) { return (m.tlName ? who(m) + " vs " : "vs ") + oppN(m); }
+function dayDiff(m) { var k = mKey(m); return k ? Math.round((keyUTC(k) - keyUTC(dayKey(new Date()))) / 864e5) : null; }
+function wdName(k, len) { return up(new Intl.DateTimeFormat("en-GB", { weekday: len || "long", timeZone: "UTC" }).format(new Date(keyUTC(k)))); }
+function dmName(k) { return up(new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(keyUTC(k)))).replace(".", ""); }
+function relDay(m) {
+  var k = mKey(m), dd = dayDiff(m); if (!k) return "DATE TBA";
+  if (dd === 0) return "TODAY"; if (dd === 1) return "TOMORROW"; if (dd === -1) return "YESTERDAY";
+  if (dd > 1 && dd < 7) return wdName(k); if (dd < -1 && dd > -7) return wdName(k, "short").replace(".", "");
+  return dmName(k);
+}
+function whenRel(m) { var d = startOf(m); return d ? relDay(m) + " " + hhmm(d) : relDay(m); }
+function inText(m) {
+  var d = startOf(m); if (!d) return "TBA";
+  var ms = d.getTime() - Date.now(), u = untilParts(ms);
+  if (ms < 10 * 6e4) return "STARTING";
+  if (ms < 36e5) return "IN " + u.m + " MIN";
+  if (ms < 864e5) return "IN " + u.h + "H" + (u.h < 10 && u.m ? " " + u.m + "M" : "");
+  return "IN " + u.d + (u.d === 1 ? " DAY" : " DAYS");
+}
+var MAJOR = /\b(the international|worlds|world championship|majors?|masters|champions|world finals?|esports world cup|ewc|msi|iem|blast premier|world cup|grand slam|olympic)\b/i;
+var WEEKLY = /(weekly|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|#\d+|showmatch|daily|open cup|titled tuesday|qualif)/i;
+function tierOf(m) { if (/^(major|weekly|regular)$/.test(m.tier || "")) return m.tier; var e = String(m.event || ""); return WEEKLY.test(e) ? "weekly" : MAJOR.test(e) ? "major" : "regular"; }
+function isBig(m) { return m.party === true || /final|decider|playoff|semi/i.test(m.stage || "") || (m.bo || 0) >= 5; }
+function logoOr(m, cls) { return LOGO[gkey(m)] === true ? '<img class="' + cls + '" alt="" src="../logos/' + gkey(m) + '.png">' : '<span class="lgx">' + esc(gcode(m)) + "</span>"; }
+function fitText(el, max, min) {
+  if (!el) return; var s = max; el.style.fontSize = s + "px";
+  while (s > min && el.scrollWidth > el.clientWidth + 1) { s -= 4; el.style.fontSize = s + "px"; }
+}
+var ribN = 0;
+function ribbonSVG(m, W, H) {
+  var gs = (m.games || []).filter(function (g) { return g.w === "tl" || g.w === "op"; });
+  if (gs.length < 2) return "";
+  var pts = [0], d = 0; gs.forEach(function (g) { d += g.w === "tl" ? 1 : -1; pts.push(d); });
+  var mx = 1; pts.forEach(function (v) { mx = Math.max(mx, Math.abs(v)); });
+  var n = pts.length, px = 26, top = 16, bot = H - 30, id = "rg" + (++ribN);
+  function X(i) { return px + i * (W - px * 2) / (n - 1); }
+  function Y(v) { return top + (bot - top) * (1 - (v + mx) / (2 * mx)); }
+  var path = pts.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
+  var end = d > 0 ? (m.title ? "#f7c95e" : "#3bb0d4") : "#ff8a80";
+  var h = '<svg class="ribbon" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5651ed"/><stop offset="1" stop-color="' + end + '"/></linearGradient></defs>' +
+    '<line x1="' + px + '" x2="' + (W - px) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-dasharray="6 8"/>' +
+    '<path class="ln" d="' + path + '" stroke="url(#' + id + ')"/>';
+  gs.forEach(function (g, i) {
+    var w = g.w === "tl";
+    h += '<circle cx="' + X(i + 1).toFixed(1) + '" cy="' + Y(pts[i + 1]).toFixed(1) + '" r="8" fill="' + (w ? "#3bb0d4" : "#ff8a80") + '" stroke="#001538" stroke-width="3"/>' +
+      '<text x="' + X(i + 1).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">G' + (i + 1) + "</text>";
+  });
+  return h + "</svg>";
+}
+function crestSVG(cls) { return '<svg class="' + (cls || "") + '" viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg>'; }
 
 var store = (function () { try { localStorage.setItem("tltv:t", "1"); localStorage.removeItem("tltv:t"); return localStorage; } catch (e) { return null; } })();
 var mem = {};
@@ -679,7 +950,12 @@ function norm(raw) {
     return o;
   }
   function list(a, n) { return Array.isArray(a) ? a.filter(function (m) { return m && typeof m === "object" && m.id != null; }).slice(0, n).map(fix) : []; }
-  return { updatedAt: typeof d.updatedAt === "string" ? d.updatedAt : null, live: list(d.live, 4), upcoming: list(d.upcoming, 8), recent: list(d.recent, 16) };
+  var ups = Array.isArray(d.uploads) ? d.uploads.filter(function (u) { return u && /^[\w-]{11}$/.test(u.id || ""); }).slice(0, 8).map(function (u) {
+    return { id: u.id, title: String(u.title || "").slice(0, 140), at: typeof u.at === "string" ? u.at : null, channel: String(u.channel || "Team Liquid").slice(0, 40) };
+  }) : [];
+  var b = d.board && typeof d.board === "object" ? d.board : {}, ne = b.nextEvent && typeof b.nextEvent === "object" ? b.nextEvent : null;
+  var board = { nextEvent: ne && ne.name && !isNaN(Date.parse(ne.start)) ? { name: String(ne.name).slice(0, 60), game: String(ne.game || ""), start: ne.start, stage: String(ne.stage || "").slice(0, 40) } : null };
+  return { updatedAt: typeof d.updatedAt === "string" ? d.updatedAt : null, live: list(d.live, 4), upcoming: list(d.upcoming, 40), recent: list(d.recent, 40), uploads: ups, board: board };
 }
 var feed = { updatedAt: null, live: [], upcoming: [], recent: [] }, loaded = false, lastOk = 0;
 function liveL() { return feed.live.filter(gameOk); }
@@ -730,10 +1006,10 @@ function liveCand() { var a = onAir(); for (var i = 0; i < a.length; i++) { var 
 var LOGO = {}, logoT = 0;
 function logoTag(m, cls) { var g = gkey(m); return LOGO[g] === true ? '<img class="' + cls + '" alt="" src="../logos/' + g + '.png">' : ""; }
 function loadLogos() {
-  allL().forEach(function (m) {
+  allL().concat(feed.board && feed.board.nextEvent ? [{ game: feed.board.nextEvent.game }] : []).forEach(function (m) {
     var g = gkey(m); if (g === "other" || g in LOGO) return;
     LOGO[g] = null; var im = new Image();
-    im.onload = function () { LOGO[g] = true; clearTimeout(logoT); logoT = setTimeout(function () { if (view === "home" && mode !== "player") { renderBoards(""); pipCaption(); } }, 500); };
+    im.onload = function () { LOGO[g] = true; clearTimeout(logoT); logoT = setTimeout(function () { if (view === "home" && mode !== "player") { renderBoards(""); pipCaption(); renderHero(false, true); } }, 500); };
     im.onerror = function () { LOGO[g] = false; };
     im.src = "../logos/" + g + ".png";
   });
@@ -787,9 +1063,9 @@ function flipTick() {
     var f = flipQ[j];
     if (f.c._f !== f) continue;
     if (now < f.at) { keep.push(f); continue; }
-    if (f.n > 0) { f.c.textContent = CH.charAt((Math.random() * CH.length) | 0); f.n--; keep.push(f); }
-    else { f.c.innerHTML = f.ch === " " ? "&nbsp;" : esc(f.ch); f.c._f = null; }
-    f.c.className = f.c.className.indexOf(" a") >= 0 ? f.c.className.replace(" a", " b") : f.c.className.replace(" b", "") + " a";
+    if (f.n > 0) { f.c.textContent = CH.charAt((Math.random() * CH.length) | 0); f.n--; keep.push(f);
+      f.c.className = f.c.className.indexOf(" a") >= 0 ? f.c.className.replace(" a", " b") : f.c.className.replace(/ [bs](?= |$)/g, "") + " a"; }
+    else { f.c.innerHTML = f.ch === " " ? "&nbsp;" : esc(f.ch); f.c._f = null; f.c.className = f.c.className.replace(/ [abs](?= |$)/g, "") + " s"; }
   }
   flipQ = keep;
   if (!keep.length) { clearInterval(flipT); flipT = 0; }
@@ -803,29 +1079,26 @@ function scramble(root, rowDelay) {
 
 /* ---------- state ---------- */
 var mode = "attract", view = "home", lastKey = Date.now();
-var nav = [], focus = 0, onPip = false, arrStart = 0, ARR_ROWS = 7, DEP_ROWS = 4;
+var nav = [], focus = 0, onPip = false, arrStart = 0, ARR_ROWS = 5, DEP_ROWS = 3;
 var spotId = null, btns = [], bfocus = 0, spotMatch = null;
 
 /* ---------- home board ---------- */
-function siClass(m) { var t = startsIn(m); return t === "LIVE NOW" ? "live blink" : t === "STARTING" ? "board blink" : t === "TBA" ? "tba" : /MIN$/.test(t) ? "soon" : "ontime"; }
-function depRow(m, r, blank) {
-  var k = kind(m), live = k === "live", d = startOf(m);
-  var rm = [startsIn(m), siClass(m)];
-  var st = media(m.stream), gate = st ? (st.k === "twc" || st.k === "twv" ? "Twitch" : st.k === "yt" || st.k === "ytc" ? "YouTube" : (st.host || "").split(".")[0]) : "—";
+function siClass(m) { var t = inText(m); return airing(m) ? "live" : t === "STARTING" || /MIN$/.test(t) ? "now" : "soon"; }
+function depRow(m, r) {
+  var d = startOf(m), air = airing(m), live = m.status === "live";
+  var res = live ? flap(m.tl + "-" + m.op, String(m.tl + "-" + m.op).length, "rm won", "") + '<span class="badge live">LIVE</span>'
+    : air ? '<span class="badge live">ON NOW</span>' : '<span class="badge ' + siClass(m) + ' si">' + esc(inText(m)) + "</span>";
   return '<div class="row' + (focusId() === m.id ? " focus" : "") + '" style="--r:' + r + '" data-r="' + r + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '" data-act="open">' +
-    '<span class="bar"></span>' + flap(dateFlap(m), 6, "", "", blank) + flap(live ? center(m.tl + "-" + m.op, 5) : d ? hhmm(d) : "--:--", 5, live ? "rm live" : "", "", blank) +
-    flap(gcode(m), 5, "gc", "", blank) +
-    '<span class="vs' + (LOGO[gkey(m)] === true ? " hl" : "") + '">' + logoTag(m, "lgo") + '<b>VS ' + esc(m.opp || "TBD") + '</b><small>' + esc(eventLine(m)) + '</small></span>' +
-    '<span class="gate">' + esc(gate) + '</span>' + flap(rm[0], 8, "rm si " + rm[1], "", blank) + "</div>";
+    '<span class="edge"></span>' + logoOr(m, "lg") + '<span class="when">' + esc(air ? "ON NOW" : d ? whenRel(m) : relDay(m)) + "</span>" +
+    '<span class="vs"><b>' + esc(vsLine(m)) + "</b><span>" + esc(evLine(m)) + '</span></span><span class="res">' + res + "</span></div>";
 }
 function arrRow(m, r, blank, feat) {
-  var k = kind(m), title = k === "win" && m.title;
-  var rm = title ? ["CHAMPIONS", "champ"] : k === "win" ? ["WON", "won"] : k === "loss" ? ["LOST", "lost"] : ["DRAW", "draw"];
-  var key = mKey(m);
+  var k = kind(m), title = k === "win" && m.title, sc = m.tl + "-" + m.op;
+  var badge = title ? '<span class="badge title">TITLE</span>' : '<span class="badge ' + (k === "win" ? "win" : k) + '">' + (k === "win" ? "WON" : k === "loss" ? "LOST" : "DRAW") + "</span>";
   return '<div class="row' + (title ? " title" : "") + (feat ? " feat" : "") + (focusId() === m.id ? " focus" : "") + '" style="--r:' + r + '" data-r="' + r + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '" data-act="open">' +
-    '<span class="bar"></span>' + flap(key ? dateFlap(m) : "", 6, "", "", blank) + flap(gcode(m), 5, "gc", "", blank) +
-    '<span class="vs' + (LOGO[gkey(m)] === true ? " hl" : "") + '">' + logoTag(m, "lgo") + '<b>VS ' + esc(m.opp || "?") + (feat ? '<em class="tagx">ON SCREEN</em>' : "") + '</b><small>' + esc(eventLine(m)) + '</small></span>' +
-    flap(center(m.tl + "-" + m.op, 5), 5, rm[1] === "lost" || rm[1] === "draw" ? "rm lost" : "rm won", "", blank) + flap(rm[0], 9, "rm " + rm[1], "", blank) + "</div>";
+    '<span class="edge"></span>' + logoOr(m, "lg") + '<span class="when">' + esc(relDay(m)) + "</span>" +
+    '<span class="vs"><b>' + esc(vsLine(m)) + "</b><span>" + esc(evLine(m)) + '</span></span><span class="res">' +
+    flap(sc, sc.length, "rm " + (title ? "champ" : k === "win" ? "won" : "lost"), "", blank) + badge + "</span></div>";
 }
 function buildNav() {
   nav = liveL().concat(upL()).slice(0, DEP_ROWS).map(function (m) { return m.id; }).concat(recL().map(function (m) { return m.id; }));
@@ -835,97 +1108,211 @@ function focusId() { return mode === "browse" && !onPip ? nav[focus] : null; }
 function depCount() { return Math.min(DEP_ROWS, liveL().concat(upL()).length); }
 function renderBoards(anim) {
   buildNav();
-  var deps = liveL().concat(upL()).slice(0, DEP_ROWS), arr = recL(), featId = P.cur && !P.cur.live ? P.cur.m.id : null;
+  var deps = liveL().concat(upL()).slice(0, DEP_ROWS), arr = recL(), featId = P.cur && !P.cur.live && P.cur.m ? P.cur.m.id : null;
   if (focusId()) { var fi = focus - depCount(); if (fi >= 0) { if (fi < arrStart) arrStart = fi; if (fi >= arrStart + ARR_ROWS) arrStart = fi - ARR_ROWS + 1; } }
   arrStart = Math.max(0, Math.min(arrStart, Math.max(0, arr.length - ARR_ROWS)));
   var blank = anim === "all";
-  $("#depRows").innerHTML = deps.length ? deps.map(function (m, i) { return depRow(m, i, blank); }).join("") : '<div class="empty">NO GAMES ON THE CALENDAR YET</div>';
+  $("#depRows").innerHTML = deps.length ? deps.map(function (m, i) { return depRow(m, i); }).join("") : '<div class="empty">NO MATCHES ON THE CALENDAR YET</div>';
   $("#arrRows").innerHTML = arr.length ? arr.slice(arrStart, arrStart + ARR_ROWS).map(function (m, i) { return arrRow(m, i + deps.length, blank, m.id === featId); }).join("") : '<div class="empty">NO RECENT RESULTS</div>';
-  $("#arrPg").textContent = arr.length > ARR_ROWS ? (arrStart + 1) + "–" + Math.min(arr.length, arrStart + ARR_ROWS) + " OF " + arr.length : "";
+  $("#arrPg").textContent = arr.length > ARR_ROWS ? (mode === "browse" ? (arrStart + 1) + "–" + Math.min(arr.length, arrStart + ARR_ROWS) + " OF " + arr.length : "LATEST " + ARR_ROWS + " OF " + arr.length) : "";
   $("#depRows").classList.toggle("rin", blank); $("#arrRows").classList.toggle("rin", blank);
-  if (blank) {
-    scramble($("#depRows"), 110); scramble($("#arrRows"), 110);
-    ["#depB", "#arrB"].forEach(function (id, i) { var b = $(id); b.classList.remove("scan"); void b.offsetWidth; setTimeout(function () { b.classList.add("scan"); }, i * 260); });
-  }
-  var tz = tzAbbr(); $("#timeCol").textContent = tz ? "TIME \u00b7 " + tz : "TIME"; $("#tzNote").textContent = tz ? "TIMES IN " + tz : "";
+  if (blank) { scramble($("#depRows"), 110); scramble($("#arrRows"), 110); }
+  var tz = tzAbbr(); $("#tzNote").textContent = tz ? "TIMES IN " + tz : "";
+  $$("#home .row").forEach(fitRow);
   renderSide();
 }
 function nextUp() { return upL().filter(function (m) { return !airing(m); })[0]; }
 function renderSide() {
-  var nx = nextUp();
-  if (nx) {
-    var d = startOf(nx);
-    $("#next").setAttribute("data-game", gkey(nx));
-    $("#next").innerHTML = '<div class="who">' + (logoTag(nx, "lgs") || '<span class="chip">' + esc(gcode(nx)) + '</span>') + 'VS ' + esc(nx.opp || "TBD") + '</div><div class="ev">' + esc(eventLine(nx)) + '</div>' +
-      (d ? '<div class="cd" id="cd"><div>' + flap("00", 2, "", "md") + '<small id="cdA">DAYS</small></div><div>' + flap("00", 2, "", "md") + '<small id="cdB">HRS</small></div><div>' + flap("00", 2, "", "md") + '<small id="cdC">MIN</small></div></div>' : '<div class="ev" style="margin-top:20px">START TIME TO BE ANNOUNCED</div>');
-    $("#nextWhen").textContent = d ? whenLine(nx) : "";
-    tickCountdown(true);
-  } else { $("#next").innerHTML = '<div class="nonext">NO MATCHES ON THE CALENDAR YET</div>'; $("#nextWhen").textContent = ""; }
   var last = recL().slice(0, 10), w = 0, l = 0;
   $("#form").innerHTML = '<div class="tiles">' + last.map(function (m) { var k = kind(m); if (k === "win") w++; else if (k === "loss") l++;
-    return '<div class="tile ' + (k === "win" ? (m.title ? "t" : "w") : "") + '" data-game="' + gkey(m) + '"><b>' + (k === "win" ? "W" : k === "loss" ? "L" : "D") + "</b><span>" + esc(gcode(m)) + "</span></div>"; }).join("") + "</div>";
-  $("#formRec").textContent = last.length ? w + "W – " + l + "L · LAST " + last.length : "";
+    return '<div class="tile ' + (k === "win" ? (m.title ? "t" : "w") : k === "draw" ? "d" : "") + '" data-game="' + gkey(m) + '"><b>' + (k === "win" ? (m.title ? "T" : "W") : k === "loss" ? "L" : "D") + "</b><span>" + esc(gcode(m)) + "</span></div>"; }).join("") + "</div>";
+  $("#formRec").textContent = last.length ? w + " WON · " + l + " LOST" : "";
 }
-function tickCountdown(force) {
-  var nx = nextUp(), cd = $("#cd"); if (!nx || !cd) return;
-  var d = startOf(nx); if (!d) return;
-  var ms = d.getTime() - Date.now(), u = untilParts(ms), g = $$(".fl", cd);
-  var vals = u.d > 0 ? [pad2(Math.min(99, u.d)), pad2(u.h), pad2(u.m)] : [pad2(u.h), pad2(u.m), pad2(u.s)];
-  var labs = u.d > 0 ? ["DAYS", "HRS", "MIN"] : ["HRS", "MIN", "SEC"];
-  if (ms <= 0) { vals = ["00", "00", "00"]; }
-  g.forEach(function (el, i) { if (force || el.getAttribute("data-v") !== vals[i]) setFlap(el, vals[i], 0, !!force, force ? null : 2); });
-  $("#cdA").textContent = labs[0]; $("#cdB").textContent = labs[1]; $("#cdC").textContent = labs[2];
+var STAGE_ABBR = [[/grand final/i, "GF"], [/quarterfinal/i, "QF"], [/semifinal/i, "SF"], [/round of (\d+)/i, "RO$1"], [/group stage/i, "Groups"], [/playoffs?/i, "Playoffs"]];
+function fitRow(row) {
+  var vs = $(".vs", row), sp = $(".vs span", row), m = byId(row.getAttribute("data-id")); if (!vs || !sp || !m) return;
+  if (vs.scrollWidth <= vs.clientWidth + 1) return;
+  var st = shortStage(m.stage), ab = st; STAGE_ABBR.forEach(function (x) { ab = ab.replace(x[0], x[1]); });
+  var tries = [[shortEvent(m, 26), ab], [shortEvent(m, 18), ab], [shortEvent(m, 18), ""], [/final/i.test(st) ? st : shortEvent(m, 14), ""], ["", ""]];
+  for (var i = 0; i < tries.length; i++) { sp.textContent = tries[i].filter(Boolean).join(" \u00b7 "); if (vs.scrollWidth <= vs.clientWidth + 1) return; }
 }
+function refreshRows() {
+  $$("#depRows .row").forEach(function (row) { var m = byId(row.getAttribute("data-id")), el = $(".si", row); if (!m || !el) return; var v = inText(m); if (el.textContent !== v) { el.textContent = v; el.className = "badge " + siClass(m) + " si"; } });
+}
+function tickCountdown() { heroTick(); }
 
 /* ---------- header, footer ---------- */
-function renderPill() {
-  var lv = onAir()[0], pill = $("#pill"), tag = $("#pillTag"), txt = $("#pillText");
-  function who(m) { return up(m.tlName || "Team Liquid"); }
-  if (lv) {
-    pill.className = "pill live"; tag.textContent = "LIVE NOW";
-    txt.textContent = up(gname(lv)) + " · " + who(lv) + " VS " + up(lv.opp || "TBD") + (lv.status === "live" ? " · " + lv.tl + "–" + lv.op : "");
-    return;
+var HR = { list: [], i: 0, sig: "", at: 0 };
+function bigEvent() {
+  var e = feed.board && feed.board.nextEvent; if (!e) return null;
+  var t = Date.parse(e.start); if (!(t > Date.now()) || t - Date.now() > 60 * 864e5) return null;
+  return e;
+}
+function partyMatch() {
+  return upL().filter(function (m) { var d = startOf(m); if (!d || airing(m)) return false; var ms = d.getTime() - Date.now(); return ms > -6e4 && ms <= 15 * 6e4 && isBig(m); })[0] || null;
+}
+function heroStates() {
+  var out = [], now = Date.now(), rec = recL();
+  onAir().slice(0, 2).forEach(function (m) { out.push({ k: "live", m: m }); });
+  var pm = partyMatch(); if (pm) out.push({ k: "party", m: pm });
+  var ts = rec.filter(function (m) { return kind(m) === "win" && m.title && now - stamp(m) < 7 * 864e5; }).slice(0, 2);
+  var w = rec.filter(function (m) { return kind(m) === "win" && !m.title && now - stamp(m) < 2 * 864e5; })[0];
+  ts.forEach(function (m) { out.push({ k: "title", m: m }); });
+  if (!ts.length && w) out.push({ k: "win", m: w });
+  else if (!ts.length && rec[0] && now - stamp(rec[0]) < 2 * 864e5) out.push({ k: "result", m: rec[0] });
+  var nx = nextUp(); if (nx && (!pm || pm.id !== nx.id)) out.push({ k: "next", m: nx });
+  notesActive().slice(0, 2).forEach(function (n) { out.push({ k: n.cd ? "drop" : "note", n: n }); });
+  var be = bigEvent(); if (be) out.push({ k: "event", e: be });
+  if (!out.length && rec[0]) out.push({ k: "result", m: rec[0] });
+  if (!out.length) out.push({ k: "idle" });
+  return out.slice(0, 5);
+}
+function hsig(s) { return s.k + "|" + (s.m ? s.m.id + "|" + s.m.status + s.m.tl + s.m.op : "") + (s.n ? s.n.text : "") + (s.e ? s.e.name : ""); }
+function cdVals(ms) {
+  var u = untilParts(ms);
+  if (u.d >= 3) return [[String(Math.min(999, u.d)), "DAYS TO GO"]];
+  if (u.d > 0) return [[pad2(u.d), u.d === 1 ? "DAY" : "DAYS"], [pad2(u.h), "HRS"], [pad2(u.m), "MIN"]];
+  if (u.h > 0) return [[pad2(u.h), "HRS"], [pad2(u.m), "MIN"]];
+  return [[pad2(u.m), "MIN"], [pad2(u.s), "SEC"]];
+}
+function cdHTML(ms, big) {
+  var v = cdVals(ms);
+  return '<div class="cdn" id="hcd" data-n="' + v.length + ":" + v[0][0].length + '">' + v.map(function (x) { return "<div>" + flap(x[0], x[0].length, "", big || "hx") + "<small>" + x[1] + "</small></div>"; }).join("") + "</div>";
+}
+function gaugeHTML(ms, label) {
+  var mins = Math.max(0, Math.ceil(ms / 6e4)), r = 82, c = 2 * Math.PI * r, f = Math.min(1, ms / 36e5);
+  return '<div class="gauge" id="hg"><svg viewBox="0 0 190 190"><circle class="bgc" cx="95" cy="95" r="' + r + '"/><circle class="fgc" cx="95" cy="95" r="' + r + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '"/></svg><b>' + mins + "</b><small>" + (label || "MIN TO GO") + "</small></div>";
+}
+function heroHTML(s) {
+  var m = s.m, logo = m ? (LOGO[gkey(m)] === true ? '<img class="hlogo" alt="" src="../logos/' + gkey(m) + '.png">' : crestSVG("hlogo")) : crestSVG("hlogo");
+  var bg = m && LOGO[gkey(m)] === true ? '<img class="hbg" alt="" src="../logos/' + gkey(m) + '.png">' : "";
+  var chip = "", head = "", sub = "", inst = "", cls = s.k, foil = false, d, ms;
+  if (s.k === "live") {
+    chip = "LIVE NOW<em>" + esc(up(gname(m))) + "</em>"; head = up(who(m)) + " VS " + up(oppN(m));
+    sub = up(evLine(m, 50)) + (m.status === "live" && m.now ? " · <b>" + esc(up(m.now)) + "</b>" : "");
+    inst = m.status === "live" ? '<div class="hsc">' + flap(String(m.tl), String(m.tl).length, "rm won", "hx") + '<span class="dash">–</span>' + flap(String(m.op), String(m.op).length, "", "hx") + "</div>" : '<span class="badge live" style="height:60px;line-height:60px;font-size:34px">ON AIR</span>';
+  } else if (s.k === "title" || s.k === "win" || s.k === "result") {
+    var k = kind(m), major = tierOf(m) !== "weekly";
+    if (s.k === "title") { chip = major ? "CHAMPIONS" : "TITLE WON"; head = up(who(m)) + " WON " + up(shortEvent(m, 34)); foil = true;
+      sub = esc(up(gname(m))) + " · BEAT " + esc(up(oppN(m))) + " " + m.tl + "–" + m.op + (m.stage ? " IN THE " + esc(up(shortStage(m.stage))) : "") + " · " + esc(relDay(m)); }
+    else if (s.k === "win") { chip = "WE WON"; head = up(who(m)) + " BEAT " + up(oppN(m));
+      sub = esc(up(gname(m))) + " · " + esc(up(evLine(m, 40))) + " · " + esc(relDay(m)); }
+    else { cls = "result loss"; chip = "LAST RESULT"; head = up(who(m)) + (k === "loss" ? " LOST TO " : k === "draw" ? " DREW WITH " : " BEAT ") + up(oppN(m));
+      sub = esc(up(gname(m))) + " · " + esc(up(evLine(m, 40))) + " · " + esc(relDay(m)); }
+    var rib = ribbonSVG(m, 380, 150);
+    inst = (rib ? '<div class="ribwrap">' + rib + "<small>HOW THE SERIES WENT</small></div>" : "") +
+      '<div class="hsc">' + flap(String(m.tl), String(m.tl).length, "rm " + (s.k === "title" ? "champ" : k === "win" ? "won" : "lost"), "hx") + '<span class="dash">–</span>' + flap(String(m.op), String(m.op).length, "", "hx") + "</div>";
+  } else if (s.k === "next") {
+    d = startOf(m); ms = d ? d.getTime() - Date.now() : 0;
+    chip = "NEXT UP<em>" + esc(up(gname(m))) + "</em>"; head = up(who(m)) + " VS " + up(oppN(m));
+    sub = esc(up(evLine(m, 40))) + " · <b>" + esc(d ? whenRel(m) + " " + tzAbbr(d) : relDay(m)) + "</b>";
+    inst = !d ? '<span class="badge soon" style="height:60px;line-height:60px;font-size:30px">TIME TBA</span>' : ms < 36e5 ? gaugeHTML(ms) : cdHTML(ms);
+  } else if (s.k === "party") {
+    d = startOf(m); ms = d.getTime() - Date.now();
+    chip = "WATCH PARTY"; head = up(gname(m)) + " " + up(shortStage(m.stage) || "FINAL") + " IN " + Math.max(1, Math.ceil(ms / 6e4)) + " MIN";
+    sub = esc(up(who(m))) + " VS " + esc(up(oppN(m))) + " · <b>" + (CFG.party ? "JOIN US IN THE " + esc(up(CFG.party)) : "WATCH IT RIGHT HERE") + "</b>";
+    inst = gaugeHTML(ms, "MIN TO START");
+  } else if (s.k === "drop" || s.k === "note") {
+    var n = s.n; chip = esc(n.label); head = up(n.text); sub = esc(up(n.sub || (n.cd ? fmt(n.cd, { weekday: "long", day: "numeric", month: "long" }) + " · " + hhmm(n.cd) : "")));
+    if (n.cd) { ms = n.cd.getTime() - Date.now(); inst = ms > 0 ? cdHTML(ms) : '<span class="badge now" style="height:60px;line-height:60px;font-size:34px">OUT NOW</span>'; }
+    else if (n.link) inst = '<div style="width:176px;height:176px;padding:8px;border-radius:12px;background:#fff">' + qrSVG(n.link) + "</div>";
+    else cls += " wide";
+  } else if (s.k === "event") {
+    var e = s.e, eg = { game: e.game }; ms = Date.parse(e.start) - Date.now();
+    logo = LOGO[gkey(eg)] === true ? '<img class="hlogo" alt="" src="../logos/' + gkey(eg) + '.png">' : crestSVG("hlogo");
+    chip = "NEXT BIG EVENT"; head = up(e.name); sub = esc(up([GAMES[e.game] ? GAMES[e.game][1] : "", e.stage].filter(Boolean).join(" · "))) + " · <b>" + esc(up(fmt(new Date(Date.parse(e.start)), { weekday: "short", day: "numeric", month: "short" }))) + "</b>";
+    inst = cdHTML(ms);
+  } else {
+    cls = "idle wide"; chip = "MATCH CENTER"; head = loaded ? "TEAM LIQUID" : "LOADING THE SCORES";
+    sub = loaded ? "RESULTS, MATCHES AND HIGHLIGHTS FROM EVERY TEAM" : "WAITING FOR THE SCORES FEED";
   }
-  var t = recL().filter(function (m) { return kind(m) === "win" && m.title; })[0], r = recL()[0];
-  if (t && Date.now() - stamp(t) < 21 * 864e5) {
-    pill.className = "pill title"; tag.textContent = "LATEST TITLE";
-    txt.textContent = who(t) + " WON " + up(t.event || "THE TOURNAMENT") + " · " + up(gname(t));
-    return;
+  if (s.k === "title") cls += " title";
+  return { cls: cls, html: bg + logo + '<div class="htext"><span class="hchip">' + chip + '</span><div class="hhead' + (foil ? " foil" : "") + '">' + esc(head) + '</div><div class="hsub">' + sub + '</div></div><div class="hinst">' + inst + "</div>" };
+}
+function heroDots() { $("#heroDots").innerHTML = HR.list.length > 1 ? HR.list.map(function (x, i) { return '<i class="' + (i === HR.i ? "on" : "") + '"></i>'; }).join("") : ""; }
+function renderHero(advance, force) {
+  var list = heroStates(), sigs = list.map(hsig), cur = HR.list[HR.i], j = cur ? sigs.indexOf(hsig(cur)) : -1, has = !!$("#hero .hst");
+  if (!advance && !force && has && j >= 0) { HR.list = list; HR.i = j; heroDots(); heroTick(); return; }
+  var anim = !(force && j >= 0);
+  HR.i = advance ? (j >= 0 ? j + 1 : 0) % list.length : (j >= 0 ? j : 0);
+  HR.list = list; HR.at = Date.now();
+  var s = list[HR.i], o = heroHTML(s), box = $("#heroIn"), hero = $("#hero");
+  hero.className = "hero " + o.cls;
+  var old = $$(".hst", box);
+  old.forEach(function (n) { if (!anim) { n.parentNode.removeChild(n); return; } n.classList.remove("in"); n.classList.add("out"); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 460); });
+  box.insertAdjacentHTML("beforeend", '<div class="hst' + (anim ? " in" : "") + '">' + o.html + "</div>");
+  var st = box.lastChild, hi = $(".hinst", st), ht = $(".htext", st);
+  if (hi && ht && hi.offsetWidth) ht.style.width = Math.max(620, 1818 - 46 - hi.offsetWidth - 226 - 40) + "px";
+  fitText($(".hhead", st), 92, 56);
+  if (anim && old.length) { var mn = $(".mane", box); if (mn) { mn.classList.remove("go"); void mn.offsetWidth; mn.classList.add("go"); } }
+  heroDots(); if (anim) scramble(st, 0); heroSpin();
+}
+function renderPill() { renderHero(false); }
+function heroSpin() {
+  var s = HR.list[HR.i], hero = $("#hero"); if (!s || !hero) return;
+  var t = s.m && startOf(s.m) ? startOf(s.m).getTime() : s.n && s.n.cd ? s.n.cd.getTime() : s.e ? Date.parse(s.e.start) : 0, ms = t - Date.now();
+  hero.style.setProperty("--spin", (ms < 6e5 ? 1.4 : ms < 36e5 ? 2.6 : ms < 6 * 36e5 ? 5 : ms < 864e5 ? 8 : 13) + "s");
+}
+function heroTick() {
+  var s = HR.list[HR.i]; if (!s) return;
+  var t = s.k === "next" || s.k === "party" ? (startOf(s.m) || { getTime: function () { return 0; } }).getTime() : s.n && s.n.cd ? s.n.cd.getTime() : s.k === "event" ? Date.parse(s.e.start) : 0;
+  if (!t) return;
+  var ms = t - Date.now(), cd = $("#hcd"), g = $("#hg");
+  if (cd) {
+    if (s.k === "next" && ms < 36e5) return renderHero(false, true);
+    var cv = cdVals(ms);
+    if (cd.getAttribute("data-n") !== cv.length + ":" + cv[0][0].length) { cd.outerHTML = cdHTML(ms); scramble($("#hcd"), 0); return; }
+    $$(".fl", cd).forEach(function (el, i) { if (el.getAttribute("data-v") !== cv[i][0]) setFlap(el, cv[i][0], 0, false, 2); });
+    $$("small", cd).forEach(function (el, i) { el.textContent = cv[i][1]; });
   }
-  if (r) {
-    var k = kind(r);
-    pill.className = "pill"; tag.textContent = "LAST RESULT";
-    txt.textContent = up(gname(r)) + " · " + (k === "win" ? who(r) + " BEAT " + up(r.opp) + " " + r.tl + "–" + r.op : k === "loss" ? who(r) + " LOST " + r.tl + "–" + r.op + " TO " + up(r.opp) : who(r) + " DREW " + up(r.opp) + " " + r.tl + "–" + r.op);
-    return;
+  if (g) {
+    var r = 82, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, ms / 36e5)), mins = Math.max(0, Math.ceil(ms / 6e4));
+    $(".fgc", g).setAttribute("stroke-dashoffset", (c * (1 - f)).toFixed(1));
+    if ($("b", g).textContent !== String(mins)) $("b", g).textContent = mins;
+    if (s.k === "party") { var hh = $("#hero .hhead"); if (hh) hh.textContent = up(gname(s.m)) + " " + up(shortStage(s.m.stage) || "FINAL") + " IN " + Math.max(1, mins) + " MIN"; }
   }
-  pill.className = "pill"; tag.textContent = "MATCH CENTER"; txt.textContent = "TEAM LIQUID RESULTS AND UPCOMING GAMES";
 }
 var clkLast = "";
 function tickClock() {
   var now = new Date(), t = hhmm(now);
-  if (!$("#clk").firstChild) $("#clk").innerHTML = flap(t, 5, "", "lg");
+  if (!$("#clk").firstChild) $("#clk").innerHTML = flap(t, 5, "", "md");
   if (t !== clkLast) {
     setFlap($("#clk .fl"), t, 0, false, 3); clkLast = t;
-    $$("#depRows .row").forEach(function (row) { var m = byId(row.getAttribute("data-id")), el = $(".si", row); if (!m || !el) return; var v = startsIn(m); if (el.getAttribute("data-v") !== v) { el.className = "fl rm si " + siClass(m); setFlap(el, v, 0, false, 3); } });
+    refreshRows();
     if ($("#lclk")) $("#lclk").textContent = t;
+    var sb = $("#sbclk .fl"); if (sb) setFlap(sb, t, 0, false, 4);
   }
-  $("#date").textContent = up(fmt(now, { weekday: "short", day: "numeric", month: "short", year: "numeric" }));
+  $("#date").textContent = up(fmt(now, { weekday: "short", day: "numeric", month: "short" })).replace(",", "");
   $("#clocks").textContent = CFG.clocks.map(function (c) { return up(c.n) + " " + hhmm(now, c.z); }).join("  ·  ");
 }
-function renderTicker() {
-  var items = [];
-  onAir().forEach(function (m) { items.push("<b>LIVE NOW</b> " + esc(gname(m)) + " vs " + esc(m.opp || "TBD") + (m.status === "live" ? " · " + m.tl + "–" + m.op + (m.now ? " · " + esc(m.now) : "") : " · " + esc(streamName(media(m.stream))))); });
-  recL().slice(0, 8).forEach(function (m) {
+var TK = { items: [], i: 0, sig: "" };
+function streaks() {
+  var by = {}, out = [];
+  recL().forEach(function (m) { var g = gkey(m); if (!(g in by)) by[g] = { n: 0, done: false, m: m }; var b = by[g]; if (b.done) return; if (kind(m) === "win") b.n++; else b.done = true; });
+  Object.keys(by).forEach(function (g) { if (by[g].n >= 3) out.push({ m: by[g].m, n: by[g].n }); });
+  return out;
+}
+function tickerItems() {
+  var items = [], now = Date.now();
+  onAir().forEach(function (m) { items.push('<b class="l">LIVE NOW</b>' + esc(gname(m)) + " · " + esc(who(m)) + " vs " + esc(oppN(m)) + (m.status === "live" ? " · " + m.tl + "–" + m.op + (m.now ? " · " + esc(m.now) : "") : "")); });
+  notesActive().forEach(function (n) { items.push('<b class="p">' + esc(n.label) + "</b>" + esc(n.text) + (n.cd && n.cd.getTime() > now ? " <i>· " + esc(inText({ start: n.cd.toISOString() }).toLowerCase()) + "</i>" : "")); });
+  recL().slice(0, 6).forEach(function (m) {
     var k = kind(m);
-    items.push("<b>" + esc(gname(m)) + "</b> " + (k === "win" ? (m.title ? "Champions! " : "Won ") : k === "loss" ? "Lost " : "Drew ") + m.tl + "–" + m.op + " vs " + esc(m.opp) + " · " + esc(m.event || "") + (m.note ? " — " + esc(trim(m.note, 140)) : ""));
+    items.push((m.title && k === "win" ? '<b class="g">TITLE</b>' : "<b>" + esc(up(gname(m))) + "</b>") + esc(cut((k === "win" ? (m.title ? who(m) + " won " + shortEvent(m) + ", " + m.tl + "–" + m.op + " over " + oppN(m) : who(m) + " beat " + oppN(m) + " " + m.tl + "–" + m.op) : k === "loss" ? who(m) + " lost " + m.tl + "–" + m.op + " to " + oppN(m) : who(m) + " drew " + oppN(m) + " " + m.tl + "–" + m.op) + (m.title ? "" : " · " + evLine(m)), 92)) + " <i>· " + esc(relDay(m).toLowerCase()) + "</i>");
   });
-  upL().filter(function (m) { return !airing(m); }).slice(0, 3).forEach(function (m) { items.push("<b>UP NEXT</b> " + esc(gname(m)) + " vs " + esc(m.opp || "TBD") + " · " + esc(whenLine(m))); });
-  if (!items.length) items.push("<b>TEAM LIQUID</b> Match center");
-  var html = items.join("<i></i>") + "<i></i>", el = $("#tick");
-  if (el.getAttribute("data-h") === html) return;
-  el.setAttribute("data-h", html); el.innerHTML = html + html;
-  el.style.animation = "none";
-  setTimeout(function () { var w = el.scrollWidth / 2; el.style.animation = "marquee " + Math.max(30, Math.round(w / 85)) + "s linear infinite"; }, 50);
+  streaks().forEach(function (s) { items.push("<b>" + esc(up(gname(s.m))) + "</b>" + s.n + " series wins in a row"); });
+  var tt = recL().filter(function (m) { return kind(m) === "win" && m.title && now - stamp(m) < 30 * 864e5; });
+  if (tt.length >= 2) items.push('<b class="g">' + tt.length + " TITLES</b>" + esc(cut("in the last 30 days: " + tt.map(function (m) { return shortEvent(m, 22); }).join(", "), 92)));
+  upL().filter(function (m) { return !airing(m); }).slice(0, 3).forEach(function (m) { items.push("<b>UP NEXT</b>" + esc(gname(m)) + " · " + esc(vsLine(m)) + " <i>· " + esc(whenRel(m).toLowerCase()) + "</i>"); });
+  var be = bigEvent(); if (be) items.push('<b class="p">BIG EVENT</b>' + esc(be.name) + " <i>· " + esc(inText({ start: be.start }).toLowerCase()) + "</i>");
+  (feed.uploads || []).slice(0, 2).forEach(function (u) { items.push("<b>NEW VIDEO</b>" + esc(cut(u.title, 90))); });
+  if (!items.length) items.push("<b>TEAM LIQUID</b>Match center");
+  return items;
+}
+function showTick() { var el = $("#tick"); if (!el) return; el.classList.remove("in"); void el.offsetWidth; el.innerHTML = TK.items[TK.i] || ""; el.classList.add("in"); }
+function renderTicker() {
+  var items = tickerItems(), sig = items.join("|"); if (sig === TK.sig) return;
+  TK.items = items; TK.sig = sig; if (TK.i >= items.length) TK.i = 0; showTick();
 }
 function renderKeys() {
   var k = mode === "live" ? [["OK", L.sound ? "SOUND OFF" : "SOUND ON"], ["BACK", "SCORES BOARD"]]
@@ -936,7 +1323,7 @@ function renderKeys() {
 }
 function renderUpd() {
   var t = feed.updatedAt ? Date.parse(feed.updatedAt) : 0;
-  $("#upd").innerHTML = (t ? "UPDATED " + esc(up(ago(t))) : "WAITING FOR DATA") + "<br>DATA: LIQUIPEDIA";
+  $("#upd").innerHTML = (t ? "UPDATED " + esc(up(ago(t))) : "WAITING FOR DATA") + "<br>SCORES: LIQUIPEDIA";
 }
 
 /* ---------- picture-in-picture video on the home board ---------- */
@@ -956,12 +1343,14 @@ function loadYT() {
   return ytP;
 }
 function pipCands() {
-  var out = [];
+  var out = [], fresh = [], old = [];
   onAir().forEach(function (m) { var s = media(m.stream); if (playable(s) && s.k !== "twv") out.push({ m: m, v: s, live: true }); });
-  recL().forEach(function (m) { var h = media(m.highlights); if (playable(h) && h.k === "yt") out.push({ m: m, v: h }); });
-  return out.slice(0, 12);
+  recL().forEach(function (m) { var h = media(m.highlights); if (playable(h) && h.k === "yt") (Date.now() - stamp(m) < 3 * 864e5 ? fresh : old).push({ m: m, v: h }); });
+  var ups = (feed.uploads || []).slice(0, 4).map(function (u) { return { m: null, u: u, v: { k: "yt", id: u.id, t: 0, url: "https://www.youtube.com/watch?v=" + u.id, short: "https://youtu.be/" + u.id, label: u.channel }, up: true }; }).filter(function (c) { return playable(c.v); });
+  return out.concat(fresh, ups, old).slice(0, 12);
 }
-function sameCand(a, b) { return a && b && a.m.id === b.m.id && a.v.id === b.v.id; }
+function sameCand(a, b) { return !!(a && b && (a.m ? a.m.id : "u") === (b.m ? b.m.id : "u") && a.v.id === b.v.id); }
+function pipWhat() { return P.cur.live ? "Live stream" : P.cur.up ? P.cur.u.title : "Highlights"; }
 function pipPick(advance) {
   var c = pipCands(); P.list = c;
   if (!c.length) { P.cur = null; return null; }
@@ -975,15 +1364,18 @@ function pipCaption() {
   var c = P.cur, cap = $("#pipCap"), card = $("#pipCard");
   if (!c) {
     var r = recL()[0];
-    $("#pipHead").textContent = "NOW SHOWING"; $("#pipRight").textContent = "";
-    cap.innerHTML = "<b>NO HIGHLIGHTS ON YOUTUBE YET</b><span>THEY USUALLY APPEAR WITHIN A DAY OF THE MATCH</span>";
+    cap.innerHTML = '<div class="k">NOW SHOWING</div><b>NO HIGHLIGHTS ON YOUTUBE YET</b><span>THEY USUALLY APPEAR WITHIN A DAY OF THE MATCH</span>';
     card.setAttribute("data-game", r ? gkey(r) : "other");
     return;
   }
+  if (c.up) {
+    card.setAttribute("data-game", "other");
+    cap.innerHTML = '<div class="k">NEW ON YOUTUBE · ' + esc(up(c.u.channel)) + "</div><b>" + esc(c.u.title) + "</b><span>" + (c.u.at ? "POSTED " + esc(up(ago(Date.parse(c.u.at)))) : "TEAM LIQUID") + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>";
+    return;
+  }
   var m = c.m; card.setAttribute("data-game", gkey(m));
-  $("#pipHead").innerHTML = c.live ? '<span class="live">● LIVE NOW</span>' : "NOW SHOWING";
-  $("#pipRight").textContent = c.live ? up(c.v.k === "twc" ? "Twitch" : "YouTube") : "HIGHLIGHTS";
-  cap.innerHTML = "<b>" + (logoTag(m, "lgs") || '<span class="chip">' + esc(gcode(m)) + "</span>") + (m.status === "upcoming" ? "TL VS " : "TL " + m.tl + "–" + m.op + " ") + esc(m.opp || "TBD") + "</b><span>" + esc(eventLine(m)) + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>";
+  cap.innerHTML = (c.live ? '<div class="k live">● LIVE NOW · ' + esc(up(c.v.k === "twc" ? "Twitch" : "YouTube")) + "</div>" : '<div class="k">NOW SHOWING · HIGHLIGHTS</div>') +
+    "<b>" + (logoTag(m, "lgs") || "") + (m.status === "upcoming" ? esc(up(who(m))) + " VS " : esc(up(who(m))) + " " + m.tl + "–" + m.op + " ") + esc(up(oppN(m))) + "</b><span>" + esc(evLine(m, 40)) + (mode === "browse" && onPip ? " · OK TO WATCH WITH SOUND" : "") + "</span>";
 }
 function pipStill() {
   if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
@@ -1001,7 +1393,7 @@ function pipPlay(advance) {
   if ((c.v.k === "twc" || c.v.k === "ytc") && tw0 && tw0.getAttribute("data-ch") === c.v.id) return;
   $$(".still,.noart,.shade,iframe.tw", box).forEach(function (n) { n.parentNode.removeChild(n); });
   var tag = $(".tag", box); if (!tag) { box.insertAdjacentHTML("beforeend", '<span class="tag"></span>'); tag = $(".tag", box); }
-  tag.className = "tag" + (c.live ? " live" : ""); tag.textContent = c.live ? "● LIVE" : up(gname(c.m)) + " HIGHLIGHTS";
+  tag.className = "tag" + (c.live ? " live" : c.up ? " new" : " hl"); tag.textContent = c.live ? "● LIVE" : c.up ? "NEW ON YOUTUBE" : up(gname(c.m)) + " HIGHLIGHTS";
   if (c.v.k === "twc" || c.v.k === "ytc") {
     if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
     $("#pipv").style.visibility = "hidden";
@@ -1044,14 +1436,14 @@ function buildBtns(m) {
 function spotHTML(m, interactive) {
   var k = kind(m), g = gkey(m), s = mediaSet(m), d = startOf(m), title = k === "win" && m.title;
   var si = k === "up" ? startsIn(m) : "", sTxt = si === "LIVE NOW" || si === "STARTING" || si === "TBA" ? si : "STARTS IN " + si;
-  var stat = k === "live" ? flap("LIVE NOW", 8, "rm live blink", "md") : k === "up" ? flap(sTxt, sTxt.length, "rm " + siClass(m), "md")
-    : flap(title ? "CHAMPIONS" : k === "win" ? "WON" : k === "loss" ? "LOST" : "DRAW", title ? 9 : 4, "rm " + (title ? "champ" : k === "win" ? "won" : "lost"), "md");
+  var stat = k === "live" ? '<span class="sbadge live">LIVE NOW</span>' : k === "up" ? '<span class="sbadge up">' + esc(airing(m) ? "ON NOW" : d ? whenRel(m) + " \u00b7 " + inText(m) : "DATE TBA") + "</span>"
+    : '<span class="sbadge ' + (title ? "title" : k === "win" ? "win" : k) + '">' + (title ? (tierOf(m) === "weekly" ? "TITLE WON" : "CHAMPIONS") : k === "win" ? "WON" : k === "loss" ? "LOST" : "DRAW") + "</span>";
   var wide = m.tl > 9 || m.op > 9, nmW = wide ? ' style="width:230px"' : "";
-  var opp = esc(m.opp || "TBD"), oppSize = (m.opp || "").length > 16 ? 34 : (m.opp || "").length > 11 ? 40 : 46;
+  var opp = esc(oppN(m)), oppSize = oppN(m).length > 16 ? 34 : oppN(m).length > 11 ? 40 : 46;
   var score = k === "up"
-    ? '<div class="score"><span class="nm op" style="width:auto">TEAM LIQUID</span><span class="vsx">VS</span><span class="nm tl" style="width:auto;margin-left:0;font-size:' + oppSize + 'px">' + opp + "</span></div>" +
+    ? '<div class="score"><span class="nm op" style="width:auto">' + esc(up(who(m))) + '</span><span class="vsx">VS</span><span class="nm tl" style="width:auto;margin-left:0;font-size:' + oppSize + 'px">' + opp + "</span></div>" +
       (d ? '<div class="score" style="margin-top:22px">' + flap(hhmm(d), 5, "", "xl") + '<span class="tz">' + esc(tzAbbr(d)) + "</span></div>" : "")
-    : '<div class="score"><span class="nm op"' + nmW + '>TEAM LIQUID</span>' + flap(String(m.tl), String(m.tl).length, "", "xl") + '<span class="dash">–</span>' + flap(String(m.op), String(m.op).length, "", "xl") + '<span class="nm tl" style="font-size:' + oppSize + "px" + (wide ? ";width:230px" : "") + '">' + opp + "</span></div>";
+    : '<div class="score"><span class="nm op"' + nmW + '>' + esc(up(who(m))) + '</span>' + flap(String(m.tl), String(m.tl).length, "", "xl") + '<span class="dash">–</span>' + flap(String(m.op), String(m.op).length, "", "xl") + '<span class="nm tl" style="font-size:' + oppSize + "px" + (wide ? ";width:230px" : "") + '">' + opp + "</span></div>";
   var gms = (m.games || []).slice(0, 7).map(function (x, i) {
     var w = x.w === "tl", sc = x.tl != null && x.op != null ? num(x.tl) + "–" + num(x.op) : w ? "WIN" : x.w === "op" ? "LOSS" : "—";
     return '<div class="gm' + (w ? " w" : "") + '"><b>G' + (i + 1) + "</b><strong>" + (x.w ? (w ? "W" : "L") : "•") + "</strong><span>" + esc(sc) + "</span>" + (x.len ? "<span>" + esc(x.len) + "</span>" : "") + (media(x.vod) ? "<i>VOD</i>" : "") + "</div>";
@@ -1086,36 +1478,123 @@ function spotHTML(m, interactive) {
     (qUrl ? '<div class="qr"><div class="code">' + qrSVG(qUrl) + "</div><div><b>" + esc(qLabel) + "</b><span>Point your phone camera at the code</span></div></div>" : "") + "</div>" +
     acts + '<div class="prog" id="prog"></div>';
 }
-function sweep() { var s = $("#sweep"); if (!s) return; s.classList.remove("go"); void s.offsetWidth; s.classList.add("go"); }
+function sweep() { var s = $("#sweep .mane"); if (!s) return; s.classList.remove("go"); void s.offsetWidth; s.classList.add("go"); }
+var VIEWS = ["home", "spot", "week", "recap", "standby", "live"];
+function setView(v) {
+  if (v !== "live") leaveLive();
+  if (v !== "standby") $("#screen").classList.remove("night");
+  VIEWS.forEach(function (n) { var el = $("#" + n); if (el) el.classList.toggle("on", n === v); });
+  if (v !== "home") pipPause();
+  view = v;
+}
 function showSpot(m, interactive, dur) {
   if (view !== "spot" || !interactive) sweep();
   spotMatch = m; spotId = m.id;
   if (interactive) { btns = buildBtns(m); if (bfocus >= btns.length) bfocus = 0; }
   var el = $("#spot"); el.setAttribute("data-game", gkey(m)); el.innerHTML = spotHTML(m, interactive);
-  if (view !== "spot") { leaveLive(); view = "spot"; $("#home").classList.remove("on"); el.classList.add("on"); pipPause(); }
+  if (view !== "spot") setView("spot");
   scramble(el, 0);
   var pr = $("#prog");
   if (pr && dur) { pr.style.transition = "none"; pr.style.width = "0"; setTimeout(function () { pr.style.transition = "width " + dur + "ms linear"; pr.style.width = "100%"; }, 60); }
 }
 function showHome(anim) {
   if (view !== "home") sweep();
-  leaveLive(); view = "home";
-  $("#spot").classList.remove("on"); $("#home").classList.add("on");
+  setView("home");
   renderBoards(anim ? "all" : "");
+  renderHero(false);
   pipPlay(false);
+}
+function weekList() { return liveL().concat(upL()).filter(function (m) { var d = startOf(m); return d && d.getTime() - Date.now() < 7 * 864e5; }); }
+function showWeek(dur) {
+  sweep();
+  var today = dayKey(new Date()), days = [], i, tz = tzAbbr();
+  for (i = 0; i < 7; i++) { var t = new Date(keyUTC(today) + i * 864e5), k = t.toISOString().slice(0, 10); days.push({ k: k, items: [] }); }
+  weekList().forEach(function (m) { var k = mKey(m); days.forEach(function (d) { if (d.k === k) d.items.push(m); }); });
+  var n = 0; days.forEach(function (d) { n += d.items.length; });
+  var be = bigEvent();
+  var h = '<div class="pgh"><h2>THIS WEEK</h2><span class="sub">EVERY TEAM LIQUID MATCH' + (tz ? " · TIMES IN " + esc(tz) : "") + "</span>" +
+    '<div class="rt">' + (be ? "NEXT BIG EVENT · " + esc(up(inText({ start: be.start }))) + "<b>" + esc(up(be.name)) + "</b>" : "<b>" + n + (n === 1 ? " MATCH" : " MATCHES") + "</b>IN THE NEXT 7 DAYS") + "</div></div><div class=\"wk\">";
+  days.forEach(function (d, i) {
+    var lab = i === 0 ? "TODAY" : i === 1 ? "TOMORROW" : wdName(d.k);
+    h += '<div class="wd' + (i === 0 ? " today" : "") + (d.items.length ? "" : " none") + '" style="--i:' + i + '"><div class="wdh"><b>' + lab + "</b><span>" + esc(dmName(d.k)) + "</span></div>" +
+      d.items.slice(0, 5).map(function (m) { var s = startOf(m);
+        return '<div class="wm2' + (airing(m) ? " live" : "") + '" data-id="' + esc(m.id) + '" data-game="' + gkey(m) + '"><div class="t">' + (LOGO[gkey(m)] === true ? '<img alt="" src="../logos/' + gkey(m) + '.png">' : '<span class="lgx">' + esc(gcode(m)) + "</span>") + (airing(m) ? "LIVE" : s ? hhmm(s) : "TBA") + '</div><div class="o">' + esc(vsLine(m)) + '</div><div class="e">' + esc(evLine(m, 28)) + "</div></div>"; }).join("") +
+      (d.items.length > 5 ? '<div class="wmore">+' + (d.items.length - 5) + " MORE</div>" : "") + (d.items.length ? "" : '<div class="wnone">NO MATCHES</div>') + "</div>";
+  });
+  var most = 0; days.forEach(function (d) { most = Math.max(most, d.items.length); });
+  $("#week").innerHTML = h.replace('<div class="wk">', '<div class="wk' + (most <= 3 ? " big" : "") + '">') + "</div>";
+  $$("#week .wm2").forEach(function (el) {
+    var m = byId(el.getAttribute("data-id")), e = $(".e", el); if (!m || !e) return;
+    var tries = [evLine(m, 28), shortEvent(m, 20), shortEvent(m, 14)];
+    for (var i = 0; i < tries.length; i++) { e.textContent = tries[i]; if (e.scrollWidth <= e.clientWidth + 1) break; }
+  });
+  setView("week");
+}
+function recapDue() {
+  if (CFG.recap === "0") return false;
+  var rs = recL().filter(function (m) { return Date.now() - stamp(m) < 7 * 864e5; });
+  if (!rs.length) return false;
+  if (CFG.recap === "always") return true;
+  var wd = fmt(new Date(), { weekday: "short" }); return wd === "Mon" || wd === "Tue";
+}
+function showRecap() {
+  sweep();
+  var rs = recL().filter(function (m) { return Date.now() - stamp(m) < 7 * 864e5; }), w = 0, l = 0, games = {}, titles = [];
+  rs.forEach(function (m) { var k = kind(m), g = gkey(m); if (!games[g]) games[g] = { m: m, w: 0, l: 0 }; if (k === "win") { w++; games[g].w++; if (m.title) titles.push(m); } else if (k === "loss") { l++; games[g].l++; } });
+  var from = new Date(Date.now() - 6 * 864e5), rng = up(fmt(from, { day: "numeric", month: "short" })) + " – " + up(fmt(new Date(), { day: "numeric", month: "short" }));
+  var picks = rs.slice().sort(function (a, b) { function sc(m) { var k = kind(m); return (m.title && k === "win" ? 100 : 0) + (k === "win" && isBig(m) ? 40 : 0) + (k === "win" ? 20 : 0) + stamp(m) / 1e13; } return sc(b) - sc(a); }).slice(0, 7);
+  var h = '<div class="pgh"><h2>LAST WEEK IN TL</h2><span class="sub">' + esc(rng) + " · SCORES FROM LIQUIPEDIA</span></div>" +
+    '<div class="rc"><div class="rcl"><div class="lab">SERIES WON – LOST</div><div class="big">' + flap(String(w), String(w).length, "rm won", "xl") + '<span class="dash">–</span>' + flap(String(l), String(l).length, "rm lost", "xl") + "</div>" +
+    '<div class="cap2">' + rs.length + (rs.length === 1 ? " SERIES" : " SERIES") + " ACROSS " + Object.keys(games).length + (Object.keys(games).length === 1 ? " GAME" : " GAMES") + "</div>" +
+    (titles.length ? '<div class="tt"><div class="lab">' + (titles.length === 1 ? "TITLE" : titles.length + " TITLES") + "</div>" + titles.slice(0, 3).map(function (m) { return '<div class="foil">' + esc(up(shortEvent(m, 28))) + "<small>" + esc(up(gname(m))) + (m.tlName ? " · " + esc(up(m.tlName)) : "") + "</small></div>"; }).join("") + "</div>" : "") +
+    '<div class="rcg">' + Object.keys(games).map(function (g) { var x = games[g]; return '<span data-game="' + g + '">' + (LOGO[g] === true ? '<img alt="" src="../logos/' + g + '.png">' : "") + esc(gcode(x.m)) + " " + x.w + "–" + x.l + "</span>"; }).join("") + "</div></div>" +
+    '<div class="rcr"><div class="lst"><div class="lh"><b>BIGGEST MOMENTS</b></div>' + picks.map(function (m, i) { return arrRow(m, i, false, false).replace(' data-act="open"', ""); }).join("") + "</div></div></div>";
+  $("#recap").innerHTML = h;
+  setView("recap"); scramble($("#recap"), 60);
+}
+function standbyNow() {
+  var sb = Q.get("standby"); if (sb === "1") return true; if (!CFG.standby) return false;
+  if (onAir().length || partyMatch()) return false;
+  var nx = upL()[0]; if (nx && startOf(nx) && startOf(nx).getTime() - Date.now() < 90 * 6e4) return false;
+  var now = new Date(), h = Number(fmt(now, { hour: "2-digit", hour12: false })) % 24, wd = fmt(now, { weekday: "short" });
+  var a = CFG.night[0], b = CFG.night[1], night = a === b ? false : a > b ? (h >= a || h < b) : (h >= a && h < b);
+  return night || (CFG.weekend && (wd === "Sat" || wd === "Sun"));
+}
+var SB = { t: 0, pos: 0 };
+function showStandby() {
+  var el = $("#standby");
+  if (view !== "standby") {
+    el.innerHTML = '<div class="sbx" id="sbx"><div class="sbc"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use class="base" href="#hp" xlink:href="#hp"/><use class="trace" href="#hp" xlink:href="#hp"/></svg></div>' +
+      '<div class="sbt" id="sbclk">' + flap(hhmm(new Date()), 5, "", "xl") + '</div><div class="sbd" id="sbdate"></div><div class="sbn" id="sbnext"></div><div class="sbk" id="sbticks"></div></div>';
+    setView("standby"); $("#screen").classList.add("night"); SB.t = Date.now(); SB.pos = 0;
+  }
+  var nx = nextUp();
+  $("#sbdate").textContent = up(fmt(new Date(), { weekday: "long", day: "numeric", month: "long" }));
+  $("#sbnext").innerHTML = nx ? "NEXT · <b>" + esc(up(gname(nx))) + "</b> · " + esc(up(vsLine(nx))) + " · " + esc(whenRel(nx)) : "TEAM LIQUID · MATCH CENTER";
+  var rs = recL().slice(0, 30).reverse();
+  $("#sbticks").innerHTML = rs.length ? '<div class="bars">' + rs.map(function (m) { var k = kind(m); return '<i class="' + (k === "win" ? (m.title ? "t" : "w") : "") + '"></i>'; }).join("") + "</div><small>LAST " + rs.length + " SERIES · TALLER = WIN · GOLD = TITLE</small>" : "";
+  if (Date.now() - SB.t > 5 * 6e4) {
+    SB.t = Date.now(); var box = $("#sbx"), P2 = [[0, 0], [-120, -30], [110, 20], [-60, 30], [80, -24]]; SB.pos = (SB.pos + 1) % P2.length;
+    box.classList.add("fade"); setTimeout(function () { box.style.transform = "translate(" + P2[SB.pos][0] + "px," + P2[SB.pos][1] + "px)"; box.classList.remove("fade"); }, 1600);
+  }
 }
 
 /* ---------- attract loop: home, then each game, then back home ---------- */
 var A = { t: 0, i: -1 };
 function cycle() {
-  var out = liveL().slice(), nx = upL()[0];
-  if (nx && startOf(nx) && startOf(nx).getTime() - Date.now() < 36 * 36e5) out.push(nx);
-  return out.concat(recL().slice(0, CFG.max));
+  var out = [], nx = upL()[0];
+  if (CFG.week && weekList().length >= 2) out.push({ t: "week" });
+  if (nx && startOf(nx) && startOf(nx).getTime() - Date.now() < 36 * 36e5) out.push({ t: "spot", m: nx });
+  recL().slice(0, CFG.max).forEach(function (m) { out.push({ t: "spot", m: m }); });
+  if (recapDue()) out.push({ t: "recap" });
+  return out;
 }
 function attract() {
   mode = "attract"; onPip = false; clearTimeout(A.t); A.i = -1;
+  document.body.classList.remove("keyed");
   $("#pipCard").classList.remove("focus");
   if (CFG.autolive && liveCand()) return goLive();
+  if (standbyNow()) { showStandby(); renderKeys(); A.t = setTimeout(attract, 60000); maybeReload(); return; }
   showHome(true); renderKeys();
   A.t = setTimeout(stepAttract, CFG.home * 1000);
   maybeReload();
@@ -1124,9 +1603,11 @@ function stepAttract() {
   if (mode !== "attract") return;
   if (CFG.autolive && liveCand()) return goLive();
   var c = cycle(); A.i++;
-  if (A.i >= c.length) { A.i = -1; showHome(true); A.t = setTimeout(stepAttract, CFG.home * 1000); maybeReload(); return; }
-  var dur = CFG.slide * 1000 * (kind(c[A.i]) === "up" ? 0.75 : 1);
-  showSpot(c[A.i], false, dur);
+  if (A.i >= c.length) { if (standbyNow()) return attract(); A.i = -1; showHome(true); A.t = setTimeout(stepAttract, CFG.home * 1000); maybeReload(); return; }
+  var it = c[A.i], dur;
+  if (it.t === "week") { dur = 15000; showWeek(dur); }
+  else if (it.t === "recap") { dur = 16000; showRecap(); }
+  else { dur = CFG.slide * 1000 * (kind(it.m) === "up" ? 0.75 : 1); showSpot(it.m, false, dur); }
   A.t = setTimeout(stepAttract, dur);
 }
 var bootAt = Date.now();
@@ -1149,7 +1630,7 @@ function keyOf(e) {
 }
 document.addEventListener("keydown", function (e) {
   var k = keyOf(e); if (!k) return;
-  e.preventDefault(); lastKey = Date.now(); document.body.classList.remove("pointer");
+  e.preventDefault(); lastKey = Date.now(); document.body.classList.remove("pointer"); document.body.classList.add("keyed");
   if (!$("#cel").hidden) { closeCel(); return; }
   if (mode === "player") return playerKey(k);
   if (mode === "live") return liveKey(k);
@@ -1168,7 +1649,7 @@ function browseKey(k) {
   if (k === "back") return attract();
   if (onPip) {
     if (k === "left" || k === "back") { onPip = false; $("#pipCard").classList.remove("focus"); renderBoards(""); return; }
-    if (k === "ok" || k === "play") { if (P.cur) openPlayer(P.cur.v, P.cur.m, P.cur.live ? "Live stream" : "Highlights", "browse"); return; }
+    if (k === "ok" || k === "play") { if (P.cur) openPlayer(P.cur.v, P.cur.m, pipWhat(), "browse"); return; }
     return;
   }
   if (k === "up") focus = Math.max(0, focus - 1);
@@ -1214,7 +1695,7 @@ document.addEventListener("click", function (e) {
   var a = t.getAttribute("data-act");
   if (a === "open") { var m = byId(t.getAttribute("data-id")); if (m) openGame(m); }
   else if (a === "btn") { bfocus = Number(t.getAttribute("data-i")); pressBtn(btns[bfocus]); }
-  else if (a === "pip" && P.cur) openPlayer(P.cur.v, P.cur.m, P.cur.live ? "Live stream" : "Highlights", mode === "attract" ? "browse" : mode);
+  else if (a === "pip" && P.cur) openPlayer(P.cur.v, P.cur.m, pipWhat(), mode === "attract" ? "browse" : mode);
 });
 setInterval(function () {
   var idle = Date.now() - lastKey;
@@ -1225,15 +1706,28 @@ setInterval(function () {
 }, 5000);
 
 /* ---------- live: the stream full screen, scores and updates down the side ---------- */
-var L = { id: null, sound: false, log: [], src: "" };
+var L = { id: null, sound: false, log: [], src: "", armed: {} };
 function byIdAir(id) { var a = onAir(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 function goLive() {
   var m = liveCand(); if (!m) return;
-  clearTimeout(A.t); mode = "live"; onPip = false; pipPause();
+  clearTimeout(A.t); onPip = false; pipPause();
   if (L.id !== m.id) { L.id = m.id; L.sound = CFG.livesound; }
+  mode = "live";
+  if (view !== "live" && !L.armed[m.id]) { L.armed[m.id] = 1; renderKeys(); return arm(m, enterLive); }
+  enterLive();
+}
+function arm(m, done) {
+  var a = $("#arm");
+  a.innerHTML = '<i class="ring"></i><i class="ring"></i><i class="ring"></i><div class="k">' + esc(up(gname(m))) + " · " + esc(up(shortEvent(m, 30))) + "</div><h1>GOING LIVE</h1><div class=\"v\">" + esc(up(who(m))) + " VS " + esc(up(oppN(m))) + "</div>";
+  a.hidden = false; $("#screen").classList.add("onair");
+  setTimeout(function () { a.hidden = true; a.innerHTML = ""; done(); }, 2600);
+}
+function enterLive() {
+  if (mode !== "live") { $("#screen").classList.remove("onair"); return; }
   if (view !== "live") sweep();
-  view = "live"; $("#home").classList.remove("on"); $("#spot").classList.remove("on"); $("#live").classList.add("on");
+  setView("live"); $("#screen").classList.add("onair");
   renderLive(true); renderKeys();
+  var el = $("#live"); el.classList.add("fresh"); setTimeout(function () { el.classList.remove("fresh"); }, 20000);
 }
 function liveVideo(m) {
   var v = media(m.stream), box = $("#lvv"); if (!box || !v) return;
@@ -1248,24 +1742,23 @@ function renderLive(full) {
   el.setAttribute("data-game", gkey(m));
   if (full || !$("#lvv")) { el.innerHTML = '<div class="lvv" id="lvv"></div><aside class="rail" id="rail"></aside><div class="lbot" id="lbot"></div>'; L.src = ""; }
   liveVideo(m);
-  var score = live
-    ? '<div class="sbug"><div class="ln tl"><span class="nm">TEAM LIQUID</span>' + flap(String(m.tl), String(m.tl).length, "", "lg") + '</div><div class="ln op"><span class="nm">' + esc(m.opp || "TBD") + "</span>" + flap(String(m.op), String(m.op).length, "", "lg") + "</div></div>"
-    : '<div class="sbug"><div class="vsx"><b>TEAM LIQUID</b><span>VS</span><b>' + esc(m.opp || "TBD") + "</b></div></div>";
-  $("#rail").innerHTML = '<div class="rtop"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg><b>TEAM LIQUID</b><span class="lp"><i></i>LIVE</span></div>' +
-    '<div class="rgame">' + logoTag(m, "") + esc(gname(m)) + "</div>" + score +
+  $("#rail").innerHTML = '<div class="rtop">' + crestSVG() + '<b>TEAM LIQUID</b><span class="lp"><i></i>LIVE</span></div>' +
+    '<div class="rgame">' + logoTag(m, "") + esc(gname(m)) + "</div>" +
     '<div class="rnow">' + esc(live ? (m.now || "Series in progress") : d ? "Started " + hhmm(d) + " " + tzAbbr(d) : "On now") + "</div>" +
-    '<div class="rev">' + esc(eventLine(m)) + "</div>" +
+    '<div class="rev">' + esc(evLine(m, 40) + (m.bo ? " · Bo" + m.bo : "")) + "</div>" +
+    '<div class="rmeta">WATCHING <b>' + esc(streamName(v)) + '</b> · <span id="lclk">' + hhmm(new Date()) + "</span> " + esc(tzAbbr()) + "</div>" +
     '<div class="rfeed"><div class="rscroll" id="rscroll"></div></div>' +
     '<div class="rhint"><kbd>OK</kbd><span>' + (L.sound ? "SOUND OFF" : "SOUND ON") + "</span><kbd>BACK</kbd><span>SCORES</span></div>";
   railFeed(m);
-  var gs = (m.games || []).slice(0, 7).map(function (x, i) {
-    var w = x.w === "tl", sc = x.tl != null && x.op != null ? num(x.tl) + "\u2013" + num(x.op) : (x.map || "");
-    return '<div class="g2' + (w ? " w" : x.w ? "" : " on") + '"><small>G' + (i + 1) + "</small><b>" + (x.w ? (w ? "W" : "L") : "NOW") + "</b><span>" + esc(sc) + "</span></div>";
+  var gs = (m.games || []).slice(0, 5).map(function (x, i) {
+    return '<div class="' + (x.w === "tl" ? "gw" : x.w ? "gl" : "gon") + '"><small>G' + (i + 1) + "</small><b>" + (x.w ? (x.w === "tl" ? "W" : "L") : "NOW") + "</b></div>";
   }).join("");
-  $("#lbot").innerHTML = '<div class="w"><small>WATCHING</small><b>' + esc(streamName(v)) + "</b></div>" +
-    '<div class="gs">' + (gs || '<div class="w" style="width:auto"><small>UP NEXT</small><b>' + esc(nextLine(m)) + "</b></div>") + "</div>" +
-    '<div class="ck"><b id="lclk">' + hhmm(new Date()) + "</b><small>" + esc(tzAbbr()) + "</small></div>";
-  if (full) scramble($("#rail"), 0);
+  var len = Math.max(String(m.tl).length, String(m.op).length);
+  $("#lbot").innerHTML = live
+    ? '<div class="bug">' + crestSVG() + '<span class="tn" id="bugA">' + esc(up(who(m))) + '</span><span class="sc">' + flap(String(m.tl), len, "", "sb") + '<span class="dash">–</span>' + flap(String(m.op), len, "", "sb") + '</span><span class="tn op" id="bugB">' + esc(up(oppN(m))) + "</span></div>" + (gs ? '<div class="bugg">' + gs + "</div>" : "")
+    : '<div class="bugvs">' + crestSVG().replace("<svg ", '<svg style="flex:none;width:76px;height:86px;margin-right:22px" ') + esc(up(who(m))) + "<span>VS</span>" + esc(up(oppN(m))) + "</div>";
+  fitText($("#bugA"), 54, 30); fitText($("#bugB"), 54, 30);
+  if (full) scramble($("#lbot"), 0);
 }
 function railFeed(m) {
   function it(sm, big, cls) { return '<div class="it' + (cls ? " " + cls : "") + '"><small>' + sm + "</small><b>" + big + "</b></div>"; }
@@ -1278,7 +1771,7 @@ function railFeed(m) {
   if (ups.length) h += '<div class="rsec">UP NEXT</div>' + ups.map(function (x) { return it(esc(gname(x)) + " \u00b7 " + esc(whenLine(x)), "VS " + esc(x.opp || "TBD")); }).join("");
   var rs = recL().slice(0, 6);
   if (rs.length) h += '<div class="rsec">PAST RESULTS</div>' + rs.map(function (x) { var k = kind(x);
-    return it(esc(gname(x)) + " \u00b7 " + esc(dateFlap(x)), "<em" + (k === "win" ? "" : ' class="l"') + ">" + (k === "win" ? (x.title ? "CHAMPIONS" : "WON") : k === "loss" ? "LOST" : "DRAW") + " " + x.tl + "\u2013" + x.op + "</em> VS " + esc(x.opp)); }).join("");
+    return it(esc(gname(x)) + " \u00b7 " + esc(dateFlap(x)), "<em" + (k === "win" ? (x.title ? ' class="t"' : "") : ' class="l"') + ">" + (k === "win" ? (x.title ? "TITLE" : "WON") : k === "loss" ? "LOST" : "DRAW") + " " + x.tl + "\u2013" + x.op + "</em> VS " + esc(x.opp)); }).join("");
   var sc = $("#rscroll"); if (!sc) return;
   sc.style.animation = "none"; sc.innerHTML = h;
   setTimeout(function () {
@@ -1290,8 +1783,9 @@ function liveLog(e) {
   L.log.push({ at: Date.now(), id: e.m.id, t: hhmm(new Date()) + " " + tzAbbr() + " \u00b7 " + gname(e.m), msg: msg(e) });
   if (L.log.length > 30) L.log.shift();
 }
-function leaveLive() { var el = $("#live"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.innerHTML = ""; L.src = ""; }
+function leaveLive() { var el = $("#live"); $("#screen").classList.remove("onair"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.innerHTML = ""; L.src = ""; }
 function liveKey(k) {
+  if (view !== "live" && k !== "back") return;
   if (k === "ok" || k === "play") { L.sound = !L.sound; renderLive(false); renderKeys(); return; }
   leaveLive(); mode = "browse"; buildNav(); focus = 0; showHome(false); renderKeys();
 }
@@ -1390,10 +1884,23 @@ function diff(nf) {
   return out;
 }
 function handle(evs) {
-  var big = evs.filter(function (e) { return e.t === "title" || e.t === "win" || (e.t === "live" && mode !== "live"); });
-  evs.filter(function (e) { return big.indexOf(e) < 0; }).forEach(function (e) { announce(e); });
-  big.sort(function (a, b) { return (b.t === "title") - (a.t === "title") || (b.t === "win") - (a.t === "win"); });
-  if (big.length) { celQ.push(big[0]); big.slice(1).forEach(announce); flushCel(); }
+  evs.forEach(function (e) {
+    if (e.t === "title") celQ.push({ e: e, tier: tierOf(e.m) === "weekly" ? "cup" : "major" });
+    else if (e.t === "win") { if (isBig(e.m)) celQ.push({ e: e, tier: "big" }); else banner({ cls: "", k: "WE WON · " + up(gname(e.m)), h: up(who(e.m)) + " BEAT " + up(oppN(e.m)) + " " + e.m.tl + "–" + e.m.op, s: up(evLine(e.m, 60)), m: e.m }); }
+    else if (e.t === "live") { if (mode !== "live" && !(CFG.autolive && liveCand())) banner({ cls: "cy", k: "NOW LIVE · " + up(gname(e.m)), h: up(who(e.m)) + " VS " + up(oppN(e.m)), s: up(evLine(e.m, 60)), m: e.m }); }
+    else announce(e);
+  });
+  var rank = { major: 3, big: 2, cup: 1 };
+  celQ.sort(function (a, b) { return rank[b.tier] - rank[a.tier]; });
+  flushCel();
+}
+var bnrT = 0;
+function banner(o) {
+  var b = $("#bnr"); if (!b) return;
+  b.className = "bnr" + (o.cls ? " " + o.cls : "");
+  b.innerHTML = '<div class="bi">' + (o.m && LOGO[gkey(o.m)] === true ? '<img alt="" src="../logos/' + gkey(o.m) + '.png">' : crestSVG()) + '<div style="min-width:0;flex:1"><div class="bk">' + esc(o.k) + '</div><div class="bh2">' + esc(o.h) + '</div><div class="bs">' + esc(o.s || "") + "</div></div></div>";
+  void b.offsetWidth; b.classList.add("on"); fitText($(".bh2", b), 66, 40);
+  clearTimeout(bnrT); bnrT = setTimeout(function () { b.classList.remove("on"); }, o.dur || 12000);
 }
 function msg(e) {
   var m = e.m, o = m.opp || "their opponent", s = m.tl + "–" + m.op;
@@ -1412,20 +1919,20 @@ function flushCel() {
   if (!celQ.length || mode === "player" || !$("#cel").hidden) return;
   celebrate(celQ.shift());
 }
-function celebrate(e) {
-  var m = e.m, cel = $("#cel"), title = e.t === "title", live = e.t === "live";
+function celebrate(c) {
+  if (!c.e) c = { e: c, tier: c.t === "title" ? "major" : "big" };
+  var e = c.e, m = e.m, tier = c.tier, cel = $("#cel"), big = tier === "major";
   clearTimeout(A.t); celAfter = { m: m, mode: mode };
   cel.setAttribute("data-game", gkey(m));
-  cel.className = "cel" + (live ? " livecel" : "");
-  cel.innerHTML = '<div class="rays"></div><canvas id="cv" width="1920" height="1080"></canvas><svg class="cr" viewBox="-3 -3 106 120"><use href="#crest" xlink:href="#crest"/></svg>' +
-    '<div class="k">' + esc(gname(m)) + (live ? "" : " · " + esc(m.stage || m.event || "")) + "</div>" +
-    "<h1" + (title ? ' class="gold"' : "") + ">" + (title ? "CHAMPIONS" : live ? "NOW LIVE" : "TEAM LIQUID WIN") + "</h1>" +
-    '<div class="sc"><span class="nm">TEAM LIQUID</span>' + flap(String(m.tl), String(m.tl).length, live ? "" : "rm champ", "xl", true) + '<span class="d">–</span>' + flap(String(m.op), String(m.op).length, "", "xl", true) + '<span class="nm">' + esc(m.opp) + "</span></div>" +
-    '<div class="ev">' + esc(m.event || "") + "</div>";
+  cel.className = "cel" + (big ? "" : " mid");
+  var k = tier === "cup" ? up(shortEvent(m, 40)) + " · " + up(gname(m)) : up(gname(m)) + (m.stage ? " · " + up(m.stage) : "");
+  cel.innerHTML = (big ? '<div class="rays"></div>' : "") + '<canvas id="cv" width="1920" height="1080"></canvas>' + crestSVG("cr") +
+    '<div class="k">' + esc(k) + "</div><h1" + (big || tier === "cup" ? ' class="foil"' : "") + ">" + (big ? "CHAMPIONS" : "WE WON") + "</h1>" +
+    '<div class="sc"><span class="nm">' + esc(up(who(m))) + "</span>" + flap(String(m.tl), String(m.tl).length, big ? "rm champ" : "rm won", "xl", true) + '<span class="d">–</span>' + flap(String(m.op), String(m.op).length, "", "xl", true) + '<span class="nm">' + esc(up(oppN(m))) + "</span></div>" +
+    '<div class="ev">' + esc(big ? (m.event || "") : tier === "cup" ? "WEEKLY CUP WIN" : evLine(m, 60)) + "</div>";
   cel.hidden = false; scramble(cel, 0);
-  if (!live) { confetti($("#cv")); chime(); }
-  if (live) { P.cur = null; }
-  clearTimeout(celT); celT = setTimeout(closeCel, live ? 14000 : 25000);
+  confetti($("#cv"), big ? 170 : 70); chime();
+  clearTimeout(celT); celT = setTimeout(closeCel, big ? 25000 : 11000);
 }
 function closeCel() {
   var cel = $("#cel"); if (cel.hidden) return;
@@ -1435,19 +1942,20 @@ function closeCel() {
   if (a && (a.mode === "attract" || a.mode === "live") && CFG.autolive && liveCand()) return goLive();
   if (a && (a.mode === "attract" || a.mode === "live")) { mode = "attract"; A.i = -1; showSpot(a.m, false, CFG.slide * 1000); A.t = setTimeout(function () { attract(); }, CFG.slide * 1000); }
 }
-function confetti(cv) {
+function confetti(cv, n) {
   var cx = cv && cv.getContext && cv.getContext("2d"); if (!cx) return;
+  n = n || 120;
   var parts = [], cols = ["#f7c95e", "#f09f26", "#ffffff", "#3bb0d4", "#5651ed", "#f7c95e"], W = 1920, H = 1080;
-  function burst(x, y, n, spread, upv, dir) { for (var i = 0; i < n; i++) parts.push({ x: x, y: y, vx: dir ? dir * (4 + Math.random() * spread) : (Math.random() - .5) * spread, vy: -Math.random() * upv - 5, r: Math.random() * 6.3, vr: (Math.random() - .5) * .35, w: 9 + Math.random() * 10, h: 5 + Math.random() * 6, c: cols[(Math.random() * cols.length) | 0] }); }
-  burst(W / 2, H * .4, 160, 22, 20, 0);
-  setTimeout(function () { burst(0, H * .8, 70, 12, 24, 1); burst(W, H * .8, 70, 12, 24, -1); }, 700);
+  function burst(x, y, k, spread, upv, dir) { for (var i = 0; i < k; i++) parts.push({ x: x, y: y, vx: dir ? dir * (4 + Math.random() * spread) : (Math.random() - .5) * spread, vy: -Math.random() * upv - 5, r: Math.random() * 6.3, vr: (Math.random() - .5) * .35, w: 9 + Math.random() * 10, h: 5 + Math.random() * 6, c: cols[(Math.random() * cols.length) | 0] }); }
+  burst(W / 2, H * .4, Math.round(n * .55), 22, 20, 0);
+  setTimeout(function () { burst(0, H * .8, Math.round(n * .22), 12, 24, 1); burst(W, H * .8, Math.round(n * .22), 12, 24, -1); }, 700);
   var t0 = Date.now();
   (function step() {
-    if (!cv.isConnected && !document.body.contains(cv)) return;
+    if (!document.body.contains(cv)) return;
     cx.clearRect(0, 0, W, H); var alive = 0;
     for (var i = 0; i < parts.length; i++) { var p = parts[i]; p.vy += .35; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > H + 30) continue; alive++;
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (.35 + Math.abs(Math.cos(p.r * 2)) * .65)); cx.restore(); }
-    if ((alive || Date.now() - t0 < 1000) && Date.now() - t0 < 9000) requestAnimationFrame(step); else cx.clearRect(0, 0, W, H);
+    if ((alive || Date.now() - t0 < 1000) && Date.now() - t0 < 7000) requestAnimationFrame(step); else cx.clearRect(0, 0, W, H);
   })();
 }
 var AC = window.AudioContext || window.webkitAudioContext, actx = null;
@@ -1466,7 +1974,7 @@ function apply(nf, initial) {
   var oldSig = JSON.stringify([feed.live, feed.upcoming, feed.recent].map(function (l) { return l.map(function (m) { return m.id + m.status + m.tl + m.op + (m.start || ""); }); }));
   feed = nf; loaded = true;
   var sig = JSON.stringify([feed.live, feed.upcoming, feed.recent].map(function (l) { return l.map(function (m) { return m.id + m.status + m.tl + m.op + (m.start || ""); }); }));
-  renderPill(); renderTicker(); renderUpd(); loadLogos();
+  renderTicker(); renderUpd(); loadLogos();
   evs.forEach(liveLog);
   if (initial) attract();
   else if (mode === "live") { if (byIdAir(L.id) || liveCand()) { if (sig !== oldSig || evs.length) renderLive(false); } else attract(); }
@@ -1476,14 +1984,56 @@ function apply(nf, initial) {
       scramble($("#depRows"), 60); scramble($("#arrRows"), 60);
       var c = pipPick(false); if (!sameCand(c, prevCur)) pipPlay(false); else pipCaption();
     }
+    if (view === "standby") { if (standbyNow()) showStandby(); else if (mode === "attract") attract(); }
   }
+  if (view === "home") renderHero(false);
   if (evs.length) handle(evs);
 }
 function load(initial) {
   var url = CFG.feed + (CFG.feed.indexOf("?") >= 0 ? "&" : "?") + "t=" + Math.floor(Date.now() / 30000);
   return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (j) { lastOk = Date.now(); apply(norm(j), initial); })
-    .catch(function () { if (initial && !loaded) { $("#pillText").textContent = "WAITING FOR THE SCORES FEED…"; setTimeout(function () { load(true); }, 15000); } renderUpd(); });
+    .catch(function () { if (initial && !loaded) { renderHero(false); setTimeout(function () { load(true); }, 15000); } renderUpd(); });
+}
+/* ---------- office notes: a Google Sheet that comms fill in, read straight by the TV (never part of the public site) ---------- */
+var NOTES = { list: [], at: 0 };
+var NOTE_LABEL = { drop: "MERCH DROP", news: "NEWS", welcome: "WELCOME", party: "WATCH PARTY", event: "OFFICE EVENT", shoutout: "SHOUT-OUT" };
+function gvDate(v) {
+  if (v instanceof Date) return v;
+  if (typeof v === "string") { var g = /^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?\)$/.exec(v); if (g) return new Date(+g[1], +g[2], +g[3], +(g[4] || 0), +(g[5] || 0), +(g[6] || 0)); var t = Date.parse(v); if (!isNaN(t)) return new Date(t); }
+  return null;
+}
+function parseNotes(tb) {
+  var cols = ((tb && tb.cols) || []).map(function (c) { return String(c.label || "").toLowerCase(); }), out = [], now = Date.now();
+  function ix(n) { for (var i = 0; i < cols.length; i++) if (cols[i].indexOf(n) >= 0) return i; return -1; }
+  var iS = ix("show"), iT = ix("type"), iX = ix("text"), iD = ix("detail"), iE = ix("end"), iC = ix("countdown"), iL = ix("link");
+  ((tb && tb.rows) || []).forEach(function (r) {
+    var c = r.c || [];
+    function v(i) { return i >= 0 && c[i] ? (c[i].v != null ? c[i].v : c[i].f) : null; }
+    var show = v(iS), text = String(v(iX) || "").trim();
+    if (!(show === true || /^(yes|y|x|true|1|✓|✔)$/i.test(String(show || "").trim())) || !text) return;
+    var type = String(v(iT) || "").toLowerCase().trim(), ends = gvDate(v(iE)), cd = gvDate(v(iC)), link = String(v(iL) || "").trim();
+    if (ends && ends.getTime() < now) return;
+    out.push({ type: type, label: NOTE_LABEL[type] || "ANNOUNCEMENT", text: cut(text, 70), sub: cut(String(v(iD) || ""), 80), ends: ends, cd: cd, link: safeUrl(link) ? link : "" });
+  });
+  return out.slice(0, 6);
+}
+function loadNotes() {
+  if (!CFG.notes) return;
+  fetch("https://docs.google.com/spreadsheets/d/" + CFG.notes + "/gviz/tq?tqx=out:json&headers=1&t=" + Math.floor(Date.now() / 6e4), { cache: "no-store", credentials: "omit" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function (t) { var a = t.indexOf("{"), b = t.lastIndexOf("}"); NOTES.list = parseNotes(JSON.parse(t.slice(a, b + 1)).table); NOTES.at = Date.now(); renderTicker(); if (view === "home") renderHero(false); })
+    .catch(function () {});
+}
+function notesActive() { var now = Date.now(); return NOTES.list.filter(function (n) { return (!n.ends || n.ends.getTime() > now) && (!n.cd || n.cd.getTime() > now - 36e5); }); }
+function checkParty() {
+  var m = partyMatch(); if (!m) return;
+  var seen = sget("party", {}); if (seen[m.id]) return;
+  seen[m.id] = Date.now(); var ks = Object.keys(seen); if (ks.length > 30) delete seen[ks[0]]; sset("party", seen);
+  if (view === "standby" && mode === "attract") attract();
+  var mins = Math.max(1, Math.ceil((startOf(m).getTime() - Date.now()) / 6e4));
+  banner({ cls: "party", k: "WATCH PARTY · STARTS IN " + mins + " MIN", h: up(gname(m)) + " " + up(shortStage(m.stage) || "FINAL"), s: up(who(m)) + " VS " + up(oppN(m)) + " · " + (CFG.party ? "JOIN US IN THE " + up(CFG.party) : "WATCH IT RIGHT HERE"), m: m, dur: 20000 });
+  if (view === "home") renderHero(false);
 }
 
 /* ---------- fit any screen size; nudge a few pixels now and then against burn-in ---------- */
@@ -1500,18 +2050,28 @@ window.addEventListener("blur", function () { setTimeout(function () { try { win
 try { if (window.webapis && webapis.appcommon) webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_OFF); } catch (e) {}
 try { if (window.tizen && tizen.tvinputdevice) ["MediaPlayPause", "MediaPlay", "MediaPause", "MediaStop", "MediaFastForward", "MediaRewind", "ChannelUp", "ChannelDown"].forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} }); } catch (e) {}
 
-layout(); tickClock(); renderKeys();
-setInterval(function () { tickClock(); tickCountdown(false); }, 1000);
-setInterval(function () { renderUpd(); if (view === "home" && mode !== "player") { renderPill(); } }, 60000);
+layout(); tickClock(); renderKeys(); renderHero(false);
+setInterval(function () { tickClock(); if (view === "home") heroTick(); }, 1000);
+setInterval(function () { if (view === "home" && HR.list.length > 1 && mode !== "player") renderHero(true); }, 9000);
+setInterval(function () { if (TK.items.length > 1) { TK.i = (TK.i + 1) % TK.items.length; showTick(); } }, 7000);
+setInterval(function () { renderUpd(); renderTicker(); if (view === "home" && mode !== "player") { renderHero(false); heroSpin(); } if (view === "standby") showStandby(); }, 60000);
+setInterval(checkParty, 30000);
 setInterval(function () { load(false); }, 60000);
-load(true);
-if (Q.get("test") === "1") window.__tltv = { load: load };
+setInterval(loadNotes, 5 * 60000);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var h = $("#hero .hhead"); if (h) fitText(h, 92, 56); });
+load(true); loadNotes();
 
-// Preview the celebration: add ?demo=win (or title, live) to the URL.
-if (/^(win|title|live)$/.test(Q.get("demo") || "")) setTimeout(function () {
-  var m = recL().filter(function (x) { return kind(x) === "win" && (Q.get("demo") !== "title" || x.title); })[0] || recL()[0];
-  if (m) { if (Q.get("demo") === "live") m = Object.assign({}, m, { status: "live" }); celQ.push({ t: Q.get("demo"), m: m }); flushCel(); }
+// Previews: add ?demo=title (big win), cup (weekly cup), win (playoff win), banner (regular win), party (watch party), arm (going live)
+if (/^(win|title|cup|banner|party|arm)$/.test(Q.get("demo") || "")) setTimeout(function () {
+  var dm = Q.get("demo"), m = recL().filter(function (x) { return kind(x) === "win" && (dm === "title" || dm === "cup" ? x.title && (tierOf(x) === "weekly") === (dm === "cup") : !x.title); })[0] || recL()[0];
+  if (!m) return;
+  if (dm === "title" || dm === "cup") { celQ.push({ e: { t: "title", m: m }, tier: dm === "cup" ? "cup" : "major" }); flushCel(); }
+  else if (dm === "win") { celQ.push({ e: { t: "win", m: m }, tier: "big" }); flushCel(); }
+  else if (dm === "banner") handle([{ t: "win", m: Object.assign({}, m, { stage: "Group stage" }) }]);
+  else if (dm === "party") { var u = upL()[0] || m; banner({ cls: "party", k: "WATCH PARTY \u00b7 STARTS IN 15 MIN", h: up(gname(u)) + " " + up(shortStage(u.stage) || "GRAND FINAL"), s: up(who(u)) + " VS " + up(oppN(u)) + " \u00b7 " + (CFG.party ? "JOIN US IN THE " + up(CFG.party) : "WATCH IT RIGHT HERE"), m: u, dur: 20000 }); }
+  else if (dm === "arm") { var a2 = upL()[0] || m; arm(a2, function () { $("#screen").classList.remove("onair"); }); }
 }, 4000);
+if (Q.get("test") === "1") window.__tltv = { load: load, parseNotes: parseNotes, notes: NOTES, heroStates: heroStates, renderHero: renderHero, showWeek: showWeek, showRecap: showRecap, showStandby: showStandby, attract: attract, cut: cut, shortEvent: shortEvent, relDay: relDay, tierOf: tierOf };
 })();
 </script>
 </body>

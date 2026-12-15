@@ -2,9 +2,21 @@
 
 The TV board lives at **https://seyen123.github.io/Tl-scores/tv/**.
 
-It has the look of an airport flip board. **Upcoming games** lists the date, time (with time zone), where to watch and a countdown. **Past results** lists recent scores. A highlights video plays in the corner. The screen stays on the board for 30 seconds, then shows each recent game full screen. After the last game it returns to the board and starts again.
+It's built to be read in two seconds by someone walking past:
 
-**When a game is live, the stream plays full screen automatically.** The live score, game-by-game results, live updates, upcoming games and past results scroll down a panel on the right, and news runs across the bottom. The stream starts muted; press **OK** for sound. A win gets a full-screen celebration with confetti.
+- **The headline** across the top shows one thing at a time, in big letters: what's live, what we just won, what's next (with a countdown), office announcements and the next big event. It changes every 9 seconds with a wipe cut at the angle of the horse's mane.
+- **Coming up** lists the next three matches in plain words ("TOMORROW 08:00 · IN 20H"). **Results** lists the last five. Colour means the result: gold only for titles, cyan for wins, coral for losses. The game's colour is just the thin edge and the logo.
+- **The corner video** plays fresh highlights, then the newest Team Liquid YouTube uploads, then older highlights.
+- **The bottom line** shows one headline at a time: results, win streaks, upcoming matches, new videos.
+- Flip tiles are used for numbers only (the clock, scores, countdowns).
+
+The loop: the board for 30 seconds, then **This week** (every Team Liquid match in the next 7 days, in the TV's time zone), then each recent game full screen, then **Last week in TL** on Mondays and Tuesdays (series won and lost, titles, biggest moments), then back to the board.
+
+**Nights and weekends** (8 pm to 7 am, and Saturday and Sunday, in the TV's time) the TV switches to a quiet screen when nothing is live and no match starts within 90 minutes: a line drawing of the crest with light tracing it, a big clock, the next match, and the last 30 results as small bars. It moves a little every 5 minutes so nothing burns in. It switches back on its own 90 minutes before a match.
+
+**Big moments are sized to match.** A major title (a Major, Worlds, TI, Champions…) takes over the whole screen for 25 seconds. A weekly cup or a playoff win gets a shorter "We won" screen. Other wins show as a banner over the headline. When a match goes live, the screen runs a short "Going live" sequence before the stream takes over. Fifteen minutes before a final or playoff, a **watch party** banner appears with a countdown.
+
+**When a game is live, the stream plays full screen automatically.** The live score, game-by-game results, live updates, upcoming games and past results scroll down a panel on the right, and news runs across the bottom. The stream starts muted; press **OK** for sound. A big scoreboard runs under the stream, so it never covers the broadcast's own overlay.
 
 The board needs a stream link for the live game. Streams come from the match calendar and Liquipedia. Until the Liquipedia key is set up, the board switches to the stream at the scheduled start time. With the key, it switches as soon as Liquipedia marks the match live, and the scores update every 10 minutes.
 
@@ -12,7 +24,7 @@ The board needs a stream link for the live game. Streams come from the match cal
 
 | Where | Keys |
 |---|---|
-| Anywhere | Any key stops the loop. If nobody presses anything for 90 seconds, the loop starts again. |
+| Anywhere | Any key stops the loop and shows the remote hints at the bottom (they stay hidden otherwise). If nobody presses anything for 90 seconds, the loop starts again. |
 | Live stream | **OK** sound on or off · any other key goes to the board (the stream comes back after 90 seconds without a key press) |
 | Board | **▲ ▼** choose a match · **OK** open it · **▶** move to the corner video · **BACK** restart the loop |
 | Match page | **◀ ▶** choose Highlights, Full VOD or a single game (G3, G4…) · **OK** play · **▲ ▼** next or previous match · **BACK** return to the board |
@@ -36,7 +48,20 @@ Add these to the end of the URL, for example `.../tv/?games=dota2&tz=America/Chi
 | `pip=0` | Thumbnails instead of the corner video (for slow TVs) | video on |
 | `autolive=0` | Don't switch to live streams automatically | on |
 | `livesound=1` | Start live streams with sound (works in the TV app; browsers usually block it) | muted |
-| `demo=win` | Preview the win screen (`title` and `live` also work) | – |
+| `standby=0` | Never switch to the quiet night and weekend screen (`standby=1` shows it now, to preview) | on |
+| `night=20-7` | Hours that count as night for the quiet screen | 20-7 |
+| `weekend=0` | Keep weekends on the normal board | quiet on weekends |
+| `week=0` | Skip the "This week" page | shown |
+| `recap=always` | Show "Last week in TL" every loop (`recap=0` never) | Mondays and Tuesdays |
+| `party=Lounge` | Where watch parties happen; the banner says "Join us in the Lounge" | "Watch it right here" |
+| `notes=<sheet ID>` | Office announcements and drop countdowns from a Google Sheet (see below) | off |
+| `demo=title` | Preview a big moment: `title` (major title), `cup` (weekly cup), `win` (playoff win), `banner` (other win), `party` (watch party), `arm` (going live) | – |
+
+## Office announcements (TV only)
+
+Announcements, welcomes and merch-drop countdowns come from a Google Sheet that comms fill in, **TL office TV notes**. The TV reads it directly, so nothing in it goes on the public site or into this repo. Each row has a **Show** tick box, a type (drop, news, welcome, party, event, shout-out), a short headline, optional details, an end date, an optional countdown time and an optional link (shown as a QR code). Ticked rows join the headline rotation and the bottom line within 5 minutes; a row disappears after its end date.
+
+To switch it on: share the sheet as **Anyone with the link can view** (the TVs can't sign in), then add `notes=<the sheet's ID>` to each TV's URL. The ID is the long part of the sheet's link between `/d/` and `/edit`. Anyone who has that link could read the sheet, so only put in things that are fine for everyone in the office to see.
 
 ## Putting it on the TVs
 
@@ -73,6 +98,8 @@ Put PNG files in `public/logos/` in the repo, named after the game: `dota2.png`,
 Each logo appears next to that game's rows on the board, on its match page (large, in the background), in the corner video caption and on the live panel. Games without a logo keep the drawn pattern.
 
 ## Where the videos come from
+
+- **Team Liquid's YouTube channel:** the newest uploads that allow embedding (not Shorts or live streams) play in the corner after fresh highlights. Set the repo variable `TL_YT_CHANNELS` to a comma list of channel IDs (`UC…`) to add team channels; the default is the main Team Liquid channel.
 
 - **Liquipedia:** VOD links for whole series and single games. These fill in automatically once `LIQUIPEDIA_API_KEY` is set.
 - **YouTube Data API** (`YOUTUBE_API_KEY`): searches for highlights and full matches. It only keeps videos that allow embedding, so they play on the TV.
