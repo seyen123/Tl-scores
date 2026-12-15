@@ -40,6 +40,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           LIQUIPEDIA_ICS_URL: ${{ secrets.LIQUIPEDIA_ICS_URL }}
+          CLAUDE_FEED_URL: https://docs.google.com/spreadsheets/d/1KQJhReamTxB3VNm7ae0YXmCR4K7tCRk9yxXHY6kQDjU/export?format=tsv
           PREV_FEED_URL: ${{ steps.pages.outputs.base_url }}/feed.json
           WIDGET_URL: ${{ steps.pages.outputs.base_url }}/
           USER_AGENT: ${{ vars.USER_AGENT }}

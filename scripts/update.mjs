@@ -12,6 +12,7 @@
 //   USER_AGENT          optional; Liquipedia asks API clients to identify themselves
 //   YOUTUBE_API_KEY     optional; finds highlight and full-match videos on YouTube
 //   LIQUIPEDIA_ICS_URL  optional; your Liquipedia calendar export (liquipedia.net/calendar) for upcoming matches
+//   CLAUDE_FEED_URL     optional; TSV export of the link-shared Google Sheet the hourly Claude check writes the feed into
 //
 // Flags (for testing): --fixture=file.json  --prev=file.json  --now=ISO  --out=path  --dry (no Slack)
 
@@ -131,6 +132,27 @@ function toMatch(rec) {
   return m;
 }
 
+/* ---------- feed from the hourly Claude check (a link-shared Google Sheet, column A) ---------- */
+async function loadSheetFeed() {
+  const url = process.env.CLAUDE_FEED_URL; if (!url) return null;
+  try {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + NOW, { headers: { "User-Agent": UA }, redirect: "follow" });
+    if (!r.ok) { console.warn(`Claude sheet feed: HTTP ${r.status}.`); return null; }
+    const text = (await r.text()).replace(/^\uFEFF/, "");
+    let f;
+    try { f = JSON.parse(text.trim()); }
+    catch (e) {
+      // TSV: the feed sits in column A, split over A1, A2, ... when it is long; it ends at the first empty cell.
+      const parts = [];
+      for (const line of text.split(/\r?\n/)) { const a = line.split("\t")[0]; if (!a) break; parts.push(a); }
+      f = JSON.parse(parts.join(""));
+    }
+    if (!f || !Array.isArray(f.recent) || !f.recent.length) { console.warn(`Claude sheet feed (updated ${f && f.updatedAt}) has no results, ignored.`); return null; }
+    console.log(`Claude sheet feed read (updated ${f.updatedAt}).`);
+    return f;
+  } catch (e) { console.warn("Claude sheet feed unreadable:", e.message); return null; }
+}
+
 /* ---------- previous feed ---------- */
 async function loadPrev() {
   const empty = { v: 1, updatedAt: null, live: [], upcoming: [], recent: [] };
@@ -143,13 +165,16 @@ async function loadPrev() {
     }
   } catch (e) { console.warn("Could not load the published feed:", e.message); }
   try { local = JSON.parse(await readFile(OUT, "utf8")); } catch (e) { /* no repo copy */ }
+  const sheet = await loadSheetFeed();
   const t = f => (f && Date.parse(f.updatedAt)) || 0;
-  // The repo copy wins when it is newer: the hourly Claude check commits it until Liquipedia is connected.
-  const best = t(local) > t(pub) ? local : (pub || local);
-  if (!best) return empty;
-  const other = best === local ? pub : local;
-  if (other) {
-    // Keep video links and YouTube search counts from the other copy, so the daily quota isn't spent twice.
+  // The newest copy wins: until Liquipedia is connected, the hourly Claude check writes fresher scores to the sheet (or the repo).
+  const named = [["published", pub], ["repo copy", local], ["Claude sheet", sheet]].filter(x => x[1]);
+  if (!named.length) return empty;
+  let [label, best] = named[0];
+  for (const [l, f] of named) if (t(f) > t(best)) { label = l; best = f; }
+  // Keep video links and YouTube search counts from the other copies, so the daily quota isn't spent twice.
+  for (const [, other] of named) {
+    if (other === best) continue;
     const om = new Map([...(other.recent || []), ...(other.live || [])].filter(m => m && m.id).map(m => [m.id, m]));
     for (const m of best.recent || []) {
       const o = om.get(m.id); if (!o) continue;
@@ -157,7 +182,7 @@ async function loadPrev() {
       if ((o.mediaTries || 0) > (m.mediaTries || 0)) { m.mediaTries = o.mediaTries; m.mediaAt = o.mediaAt; }
     }
   }
-  console.log(`Starting from the ${best === local ? "repo copy" : "published"} feed (updated ${best.updatedAt || "never"}).`);
+  console.log(`Starting from the ${label} feed (updated ${best.updatedAt || "never"}).`);
   return best;
 }
 
