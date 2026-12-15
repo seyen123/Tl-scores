@@ -6,7 +6,7 @@ It's built to be read in two seconds by someone walking past, with a liquid-glas
 
 - **The headline** across the top shows one thing at a time, in big letters: what's live, what we just won, what's next (with a countdown), office announcements and the next big event. It changes every 10 seconds, and the most important one (live, a fresh win, a match within 3 hours) comes back every other turn. A thin line under it shows when it will change. In the last 15 minutes before a match it stays on that match.
 - **Coming up** lists the next three matches in plain words ("TOMORROW 08:00 · IN 20H"). **Results** lists the last five. Colour means the result: gold only for titles, cyan for wins, coral for losses. The game's colour is just the thin edge and the logo.
-- **The corner video** plays 30 seconds of each clip: fresh highlights, the newest Team Liquid YouTube uploads (new ones twice as often for two days), then older highlights.
+- **The corner video** plays each video to the end (very long ones move on after 20 minutes): fresh highlights, Team Liquid YouTube uploads from the last 7 days (never Shorts), then older highlights. It remembers where each video was, so a short break or the TV's 6-hourly reload carries on from the same spot instead of starting over. YouTube can put an ad at the start of a video; switching less often means fewer of them.
 - **The bottom line** shows one headline at a time: results, win streaks, upcoming matches, new videos. It changes 5 seconds after the headline, so only one thing on screen changes at a time.
 - Flip tiles are used for numbers only (the clock, scores, countdowns).
 
@@ -102,7 +102,7 @@ Each logo appears next to that game's rows on the board, on its match page (larg
 
 ## Where the videos come from
 
-- **Team Liquid's YouTube channel:** the newest uploads that allow embedding (not Shorts or live streams) play in the corner after fresh highlights. Set the repo variable `TL_YT_CHANNELS` to a comma list of channel IDs (`UC…`) to add team channels; the default is the main Team Liquid channel.
+- **Team Liquid's YouTube channel:** uploads from the last 7 days that allow embedding (not Shorts or live streams) play in the corner after fresh highlights; set `TL_YT_MAX_AGE_DAYS` to change the window. When nothing new has been posted, the corner sticks to match highlights. Set the repo variable `TL_YT_CHANNELS` to a comma list of channel IDs (`UC…`) to add team channels; the default is the main Team Liquid channel.
 
 - **Liquipedia:** VOD links for whole series and single games. These fill in automatically once `LIQUIPEDIA_API_KEY` is set.
 - **YouTube Data API** (`YOUTUBE_API_KEY`): searches for highlights and full matches. It only keeps videos that allow embedding, so they play on the TV.

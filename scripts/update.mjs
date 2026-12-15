@@ -14,6 +14,7 @@
 //   LIQUIPEDIA_ICS_URL  optional; your Liquipedia calendar export (liquipedia.net/calendar) for upcoming matches
 //   CLAUDE_FEED_URL     optional; TSV export of the link-shared Google Sheet the hourly Claude check writes the feed into
 //   TL_YT_CHANNELS      optional; YouTube channel IDs (UC...) whose newest uploads play on the office TVs (default: Team Liquid)
+//   TL_YT_MAX_AGE_DAYS  optional; only uploads from the last N days play on the TVs as "new" (default 7)
 //   YT_DAILY_CAP        optional; YouTube quota units the updater may use per day (default 8000 of Google's 10,000)
 //
 // Flags (for testing): --fixture=file.json  --prev=file.json  --now=ISO  --out=path  --dry (no Slack)
@@ -275,8 +276,11 @@ async function addMedia(recent) {
 
 /* ---------- newest Team Liquid uploads, for the office TVs' corner video (2 quota units a run) ---------- */
 function isoSecs(d) { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d || ""); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; }
+const UP_MAX_AGE = (Number(process.env.TL_YT_MAX_AGE_DAYS) || 7) * 864e5;
+const upFresh = u => u && u.at && NOW - Date.parse(u.at) <= UP_MAX_AGE;
 async function ytUploads(prev) {
-  const keep = Array.isArray(prev.uploads) ? prev.uploads : [];
+  // Only genuinely new videos: anything older than a week drops off, even from a cached list.
+  const keep = (Array.isArray(prev.uploads) ? prev.uploads : []).filter(upFresh);
   if (!YT_KEY || !YT_CHANNELS.length) return keep;
   if (prev.uploadsAt && NOW - Date.parse(prev.uploadsAt) < 30 * 6e4) return keep;
   if (!ytCan(YT_CHANNELS.slice(0, 3).length + 1)) return keep;
@@ -285,16 +289,20 @@ async function ytUploads(prev) {
     const ids = [];
     for (const ch of YT_CHANNELS.slice(0, 3)) {
       const u = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
-      u.search = new URLSearchParams({ part: "contentDetails", playlistId: "UU" + ch.slice(2), maxResults: "10", key: YT_KEY });
+      u.search = new URLSearchParams({ part: "contentDetails", playlistId: "UU" + ch.slice(2), maxResults: "50", key: YT_KEY });
       const r = await fetch(u); if (!r.ok) throw new Error(`uploads HTTP ${r.status}`);
-      for (const it of (await r.json()).items || []) if (it.contentDetails && it.contentDetails.videoId) ids.push(it.contentDetails.videoId);
+      // the playlist gives each video's publish time, so old ones are dropped before the details lookup
+      for (const it of (await r.json()).items || []) {
+        const c = it.contentDetails || {};
+        if (c.videoId && c.videoPublishedAt && NOW - Date.parse(c.videoPublishedAt) <= UP_MAX_AGE) ids.push(c.videoId);
+      }
     }
-    if (!ids.length) return keep;
+    if (!ids.length) { prev.uploadsAt = new Date(NOW).toISOString(); console.log("YouTube uploads: nothing new in the last " + Math.round(UP_MAX_AGE / 864e5) + " days."); return []; }
     const v = new URL("https://www.googleapis.com/youtube/v3/videos");
     v.search = new URLSearchParams({ part: "snippet,status,contentDetails", id: ids.slice(0, 50).join(","), key: YT_KEY });
     const r = await fetch(v); if (!r.ok) throw new Error(`videos HTTP ${r.status}`);
     // Only videos that may play inside another site, aren't live, and aren't Shorts (they look odd in a 16:9 corner).
-    const out = ((await r.json()).items || []).filter(x => x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" && isoSecs(x.contentDetails && x.contentDetails.duration) >= 75)
+    const out = ((await r.json()).items || []).filter(x => x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" && isoSecs(x.contentDetails && x.contentDetails.duration) >= 75 && !/#shorts?\b/i.test(x.snippet.title || "") && NOW - Date.parse(x.snippet.publishedAt) <= UP_MAX_AGE)
       .map(x => ({ id: x.id, title: strip(x.snippet.title).slice(0, 140), at: x.snippet.publishedAt, channel: strip(x.snippet.channelTitle).slice(0, 40) }))
       .sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 6);
     console.log(`YouTube uploads: ${out.length} playable on the TVs.`);

@@ -1717,7 +1717,7 @@ function tickerItems() {
   if (tt.length >= 2) items.push('<b class="g">' + tt.length + " TITLES</b>" + esc(cut("in the last 30 days: " + tt.map(function (m) { return shortEvent(m, 22); }).join(", "), 92)));
   upL().filter(function (m) { return !airing(m); }).slice(0, 3).forEach(function (m) { items.push("<b>UP NEXT</b>" + esc(gname(m)) + " · " + esc(vsLine(m)) + " <i>· " + esc(whenRel(m).toLowerCase()) + "</i>"); });
   var be = bigEvent(); if (be) items.push('<b class="p">BIG EVENT</b>' + esc(be.name) + " <i>· " + esc(inText({ start: be.start }).toLowerCase()) + "</i>");
-  (feed.uploads || []).slice(0, 2).forEach(function (u) { items.push("<b>NEW VIDEO</b>" + esc(cut(u.title, 90))); });
+  newUploads().slice(0, 2).forEach(function (u) { items.push("<b>NEW VIDEO</b>" + esc(cut(u.title, 90))); });
   if (!items.length) items.push("<b>TEAM LIQUID</b>Match center");
   return items;
 }
@@ -1758,17 +1758,19 @@ function pipCands() {
   var out = [], fresh = [], old = [];
   onAir().forEach(function (m) { var s = media(m.stream); if (playable(s) && s.k !== "twv") out.push({ m: m, v: s, live: true }); });
   recL().forEach(function (m) { var h = media(m.highlights); if (playable(h) && h.k === "yt") (Date.now() - stamp(m) < 3 * 864e5 ? fresh : old).push({ m: m, v: h }); });
-  var ups = (feed.uploads || []).slice(0, 4).map(function (u) { return { m: null, u: u, v: { k: "yt", id: u.id, t: 0, url: "https://www.youtube.com/watch?v=" + u.id, short: "https://youtu.be/" + u.id, label: u.channel }, up: true }; }).filter(function (c) { return playable(c.v); });
-  var newUps = ups.filter(function (c) { return c.u.at && Date.now() - Date.parse(c.u.at) < 48 * 36e5; });
+  var ups = newUploads().slice(0, 4).map(function (u) { return { m: null, u: u, v: { k: "yt", id: u.id, t: 0, url: "https://www.youtube.com/watch?v=" + u.id, short: "https://youtu.be/" + u.id, label: u.channel }, up: true }; }).filter(function (c) { return playable(c.v); });
   var mixed = [], i;
   for (i = 0; i < Math.max(fresh.length, ups.length); i++) { if (fresh[i]) mixed.push(fresh[i]); if (ups[i]) mixed.push(ups[i]); }
-  return out.concat(mixed, newUps, old).slice(0, 14);
+  return out.concat(mixed, old).slice(0, 14);
 }
+// "New on YouTube" means new: only uploads from the last 7 days (and never Shorts)
+function newUploads() { return (feed.uploads || []).filter(function (u) { return u.at && Date.now() - Date.parse(u.at) < 7 * 864e5 && !/#shorts?\b/i.test(u.title || ""); }); }
 function sameCand(a, b) { return !!(a && b && (a.m ? a.m.id : "u") === (b.m ? b.m.id : "u") && a.v.id === b.v.id); }
 function pipWhat() { return P.cur.live ? "Live stream" : P.cur.up ? P.cur.u.title : "Highlights"; }
 function pipPick(advance) {
   var c = pipCands(); P.list = c;
   if (!c.length) { P.cur = null; return null; }
+  if (!P.cur && !advance) { var last = sget("pipLast", ""); for (var j = 0; j < c.length; j++) if (c[j].v.id === last && pipPos(last)) { P.i = j; P.cur = c[j]; return P.cur; } }
   if (c[0].live && !(P.cur && P.cur.live)) { P.i = 0; }
   else if (P.cur && !advance) { for (var i = 0; i < c.length; i++) if (sameCand(c[i], P.cur)) { P.i = i; break; } }
   else if (advance) P.i = (P.i + 1) % c.length;
@@ -1820,10 +1822,10 @@ function pipPlay(advance) {
     if (view !== "home" || mode === "player" || P.cur !== c) return;
     if (!P.yt) {
       P.yt = new YT.Player("pipv", { width: 600, height: 338, videoId: c.v.id,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, start: c.v.t || 0, origin: location.origin },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, start: Math.max(c.v.t || 0, pipPos(c.v.id)), origin: location.origin },
         events: {
           onReady: function (e) { P.ready = true; var f = e.target.getIframe && e.target.getIframe(); if (f) f.setAttribute("tabindex", "-1"); e.target.mute(); if (view === "home" && mode !== "player") e.target.playVideo(); else e.target.pauseVideo(); },
-          onStateChange: function (e) { if (e.data === 0) pipPlay(true); },
+          onStateChange: function (e) { if (e.data === 0) { pipDone(P.playingId); pipPlay(true); } },
           onError: function () { markBad(P.cur && P.cur.v); if (pipCands().length) pipPlay(true); else pipStill(); }
         } });
       P.playingId = c.v.id;
@@ -1832,19 +1834,28 @@ function pipPlay(advance) {
       pipClip(c);
       if (P.playingId !== c.v.id) {
         var pv = $("#pipv"); pv.style.opacity = "0";
-        setTimeout(function () { try { P.yt.loadVideoById({ videoId: c.v.id, startSeconds: c.v.t || 0 }); P.yt.mute(); } catch (e) {} setTimeout(function () { pv.style.opacity = "1"; }, 450); }, 260);
+        pipSave();
+        setTimeout(function () { try { P.yt.loadVideoById({ videoId: c.v.id, startSeconds: Math.max(c.v.t || 0, pipPos(c.v.id)) }); P.yt.mute(); } catch (e) {} setTimeout(function () { pv.style.opacity = "1"; }, 450); }, 260);
         P.playingId = c.v.id;
       } else { P.yt.mute(); P.yt.playVideo(); }
     }
   }).catch(function () { pipStill(); });
 }
-function pipClip(c) {
-  clearTimeout(P.clipT);
-  if (!c || c.live) return;
-  P.clipT = setTimeout(function () { if (view === "home" && mode !== "player" && !onPip && P.cur === c) pipPlay(true); }, 30000);
+function pipClip(c) { clearTimeout(P.clipT); }  // videos now play to the end (each new video can start with an ad)
+var PIPMAX = 20 * 60;  // a very long upload moves on after 20 minutes
+function pipPos(id) { var s = sget("pipPos", {}); var p = s[id]; return p && Date.now() - p.at < 3 * 864e5 && p.t > 5 ? p.t : 0; }
+function pipSave() {
+  if (!P.yt || !P.ready || !P.playingId || (P.cur && P.cur.live)) return;
+  var t = 0; try { t = P.yt.getCurrentTime() || 0; } catch (e) { return; }
+  if (t < 5) return;
+  var s = sget("pipPos", {}); s[P.playingId] = { t: Math.floor(t), at: Date.now() };
+  var ks = Object.keys(s); if (ks.length > 30) delete s[ks[0]];
+  sset("pipPos", s); sset("pipLast", P.playingId);
+  if (t > PIPMAX && view === "home" && mode !== "player" && !onPip) pipPlay(true);
 }
+function pipDone(id) { var s = sget("pipPos", {}); if (s[id]) { delete s[id]; sset("pipPos", s); } }
 function pipPause() {
-  clearTimeout(P.clipT);
+  clearTimeout(P.clipT); pipSave();
   if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
   $$("#pip iframe.tw").forEach(function (n) { n.parentNode.removeChild(n); });
 }
@@ -2559,6 +2570,7 @@ setInterval(function () {
 }, 5000);
 setInterval(function () { renderUpd(); renderTicker(); if (view === "home" && mode !== "player") { renderHero(false); heroSpin(); } if (view === "standby") showStandby(); }, 60000);
 setInterval(checkParty, 30000);
+setInterval(function () { if (view === "home" && mode !== "player") pipSave(); }, 15000);
 setInterval(function () { load(false); }, 60000);
 setInterval(loadNotes, 5 * 60000);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var h = $("#hero .hhead"); if (h) fitText(h, 92, 56); });
