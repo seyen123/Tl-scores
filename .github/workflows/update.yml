@@ -18,12 +18,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Build the feed and the site files, then hand them to the deploy job.
+  # (Publishing in a separate job avoids GitHub's "No artifacts named github-pages" timing glitch.)
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -59,6 +58,14 @@ jobs:
         with:
           path: public
 
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
 
@@ -67,6 +74,6 @@ jobs:
           SITE: ${{ steps.deploy.outputs.page_url }}
         run: |
           sleep 15
-          for p in "" tv/ tv/qrcode.js install.html feed.json TL-Scores.js; do
+          for p in "" tv/ tv/qrcode.js install.html feed.json TL-Scores.js logos/dota2.png logos/rl.png; do
             echo "$(curl -s -o /dev/null -w '%{http_code}' "${SITE}${p}")  ${SITE}${p}"
           done
