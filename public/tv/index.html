@@ -349,6 +349,12 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
 .pill i{background:var(--g1);box-shadow:0 0 12px var(--g1)}
 .pill.live{background:rgba(110,8,48,.6);border-color:#ff3d6e}
 .pill.live i{background:#ff3d6e}
+/* headline banner: a label saying what kind of news it is, then the news in plain words */
+.pill{padding:0 26px 0 8px}
+.pill b{flex:none;display:inline-flex;align-items:center;height:42px;margin-right:18px;padding:0 14px;border-radius:99px;font:800 21px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;background:linear-gradient(135deg,#5cc6e6,#3bb0d4);color:#001538}
+.pill.title b{background:linear-gradient(135deg,#f7c95e,#f09f26);color:#1a1200;box-shadow:0 0 18px rgba(247,201,94,.45)}
+.pill.live b{background:#ff3d6e;color:#fff}
+.pill.live b::before{content:"";width:12px;height:12px;margin-right:10px;border-radius:50%;background:#fff;animation:blink 1.3s steps(1,end) infinite}
 .clock .date,.clock .more{color:var(--mu)}
 
 /* liquid-glass panels */
@@ -492,7 +498,7 @@ img.lgs{width:30px;height:30px;margin-right:10px;object-fit:contain;vertical-ali
   <div class="aur" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b></b></div>
   <header class="top">
     <div class="brand"><svg viewBox="-3 -3 106 120" aria-hidden="true"><use href="#crest" xlink:href="#crest"/></svg><div><b>TEAM LIQUID</b><span>MATCH CENTER</span></div></div>
-    <div class="mid"><div class="pill" id="pill"><i></i><em id="pillText">Loading matches</em></div></div>
+    <div class="mid"><div class="pill" id="pill"><b id="pillTag">MATCH CENTER</b><em id="pillText">Loading matches</em></div></div>
     <div class="clock"><div id="clk"></div><div class="date" id="date"></div><div class="more" id="clocks"></div></div>
   </header>
 
@@ -873,11 +879,26 @@ function tickCountdown(force) {
 
 /* ---------- header, footer ---------- */
 function renderPill() {
-  var lv = onAir()[0], pill = $("#pill");
-  if (lv) { pill.className = "pill live"; $("#pillText").textContent = "LIVE NOW · " + up(gname(lv)) + " VS " + up(lv.opp || "TBD") + (lv.status === "live" ? " · " + lv.tl + "–" + lv.op : ""); return; }
-  pill.className = "pill";
+  var lv = onAir()[0], pill = $("#pill"), tag = $("#pillTag"), txt = $("#pillText");
+  function who(m) { return up(m.tlName || "Team Liquid"); }
+  if (lv) {
+    pill.className = "pill live"; tag.textContent = "LIVE NOW";
+    txt.textContent = up(gname(lv)) + " · " + who(lv) + " VS " + up(lv.opp || "TBD") + (lv.status === "live" ? " · " + lv.tl + "–" + lv.op : "");
+    return;
+  }
   var t = recL().filter(function (m) { return kind(m) === "win" && m.title; })[0], r = recL()[0];
-  $("#pillText").textContent = t && Date.now() - stamp(t) < 21 * 864e5 ? "CHAMPIONS · " + up(gname(t)) + " · " + up(t.event) : r ? "LATEST · " + up(gname(r)) + " · " + (kind(r) === "win" ? "WON " : kind(r) === "loss" ? "LOST " : "") + r.tl + "–" + r.op + " VS " + up(r.opp) : "TEAM LIQUID MATCH CENTER";
+  if (t && Date.now() - stamp(t) < 21 * 864e5) {
+    pill.className = "pill title"; tag.textContent = "LATEST TITLE";
+    txt.textContent = who(t) + " WON " + up(t.event || "THE TOURNAMENT") + " · " + up(gname(t));
+    return;
+  }
+  if (r) {
+    var k = kind(r);
+    pill.className = "pill"; tag.textContent = "LAST RESULT";
+    txt.textContent = up(gname(r)) + " · " + (k === "win" ? who(r) + " BEAT " + up(r.opp) + " " + r.tl + "–" + r.op : k === "loss" ? who(r) + " LOST " + r.tl + "–" + r.op + " TO " + up(r.opp) : who(r) + " DREW " + up(r.opp) + " " + r.tl + "–" + r.op);
+    return;
+  }
+  pill.className = "pill"; tag.textContent = "MATCH CENTER"; txt.textContent = "TEAM LIQUID RESULTS AND UPCOMING GAMES";
 }
 var clkLast = "";
 function tickClock() {
