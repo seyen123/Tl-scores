@@ -1,6 +1,20 @@
 from PIL import Image
 import numpy as np
 U='assets/logo-sources/'
+def extract_colour(path, bg):
+    a=np.array(Image.open(path).convert('RGB')).astype(np.float32)
+    bg=np.array(bg,np.float32)
+    d=np.sqrt(((a-bg)**2).sum(-1))
+    alpha=np.clip((d-12)/(70-12),0,1)
+    safe=np.maximum(alpha,1e-3)[...,None]
+    rgb=np.clip((a-(1-alpha[...,None])*bg)/safe,0,255)
+    rgba=np.dstack([rgb,alpha*255]).round().astype(np.uint8)
+    ys,xs=np.where(rgba[...,3]>8)
+    im=Image.fromarray(rgba[ys.min():ys.max()+1,xs.min():xs.max()+1],'RGBA')
+    w,h=im.size; pad=int(max(w,h)*0.04)
+    canvas=Image.new('RGBA',(w+2*pad,h+2*pad),(0,0,0,0)); canvas.paste(im,(pad,pad))
+    s=512/max(canvas.size)
+    return canvas.resize((round(canvas.size[0]*s),round(canvas.size[1]*s)),Image.LANCZOS), 'multicolour'
 def extract(path, bg, out_rgb=None, crop_first_band=False):
     a=np.array(Image.open(path).convert('RGB')).astype(np.float32)
     bg=np.array(bg,np.float32)
@@ -26,11 +40,12 @@ def extract(path, bg, out_rgb=None, crop_first_band=False):
     return canvas, tuple(int(x) for x in fg)
 jobs=[('cs2','cs2.png',(255,255,255),(238,238,238),False),
       ('dota2','dota2.jpg',(255,255,255),None,False),
-      ('lol','lcs.jpg',(96,102,250),(238,238,238),False),
+      ('lol','league.jpg','corner','keep',False),   # League of Legends game logo (lcs.jpg is the older LCS mark)
       ('r6','r6.jpg',(255,255,255),(238,238,238),False),
       ('val','valorant.jpg',(0,0,0),None,True)]
 for name,f,bg,col,crop in jobs:
-    im,fg=extract(U+f,bg,col,crop)
+    if bg=='corner': bg=tuple(int(x) for x in np.array(Image.open(U+f).convert('RGB'))[3,3])
+    im,fg=extract_colour(U+f,bg) if col=='keep' else extract(U+f,bg,col,crop)
     im.save(f'public/logos/{name}.png'); print(name, im.size, 'artwork colour', fg)
 # contact sheet on the site's navy to check the result
 sheet=Image.new('RGBA',(5*300,300),(0,21,56,255))

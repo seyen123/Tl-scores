@@ -6,7 +6,7 @@ The scoreboard, the office TV board (/tv/) and the corner video caption show `lo
 |---|---|---|
 | `dota2.png` | Dota 2 | added (red, knocked out) |
 | `cs2.png` | Counter-Strike 2 | added (white) |
-| `lol.png` | League of Legends | added: LCS mark (white); shows on every League match, Worlds included |
+| `lol.png` | League of Legends | added: League of Legends game logo (gold and cyan kept); the LCS mark is kept in sources as `lcs.jpg` |
 | `r6.png` | Rainbow Six Siege | added (white) |
 | `val.png` | VALORANT | added: V mark only (red), the wordmark is too small at icon size |
 | `sc2.png` | StarCraft II | missing |
