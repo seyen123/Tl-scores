@@ -42,7 +42,7 @@ Add these to the end of the URL, for example `.../tv/?games=dota2&tz=America/Chi
 
 **1. Try it today (about 2 minutes, nothing to install).** Open the TV's **Internet** app and go to the URL. Then open the browser settings and choose **Set as homepage → Current page**. In the browser the remote moves an on-screen pointer, so you click rows instead of using the arrow keys. The TV won't open the board by itself when it powers on.
 
-**2. Recommended for regular Samsung TVs: install the TL Match Center app (`tv/tizen`).** This is a one-time setup of about 10 minutes per TV. You need a laptop on the same network.
+**2. Recommended for regular Samsung TVs, including the office QN85: install the TL Match Center app (`tv/tizen`).** This is a one-time setup of about 10 minutes per TV. You need a laptop on the same network.
 
 1. On the laptop, install Tizen Studio with the **Samsung TV Extension** and **Samsung Certificate Extension**. You also need a Samsung account.
 2. On the TV, open **Apps** and press **1 2 3 4 5** on the remote. Turn **Developer mode** on, enter the laptop's IP address, and restart the TV.
