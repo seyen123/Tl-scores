@@ -968,6 +968,11 @@ body.keyed .rhint,#live.fresh .rhint{display:flex}
 .badge.soon{box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.35)}
 .badge.now{box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
 .tile.t b{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,230,160,.6)}
+
+/* footer: long headlines fade out at the edge instead of being cut mid-word; the up-next cue is a pill */
+.tk{-webkit-mask-image:linear-gradient(90deg,#000 92%,rgba(0,0,0,0))}
+.upnext.on,.retn.on{margin-right:14px;padding:9px 18px;border-radius:99px;font-size:21px;background:linear-gradient(180deg,rgba(120,210,245,.26),rgba(59,176,212,.1));box-shadow:inset 0 0 0 1.5px rgba(140,220,250,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.retn.on{background:linear-gradient(180deg,rgba(255,224,138,.26),rgba(247,201,94,.1));box-shadow:inset 0 0 0 1.5px rgba(255,224,138,.6),inset 0 1px 0 rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -1976,9 +1981,9 @@ function showRecap() {
     '<div class="cap2">' + rs.length + (rs.length === 1 ? " SERIES" : " SERIES") + " ACROSS " + Object.keys(games).length + (Object.keys(games).length === 1 ? " GAME" : " GAMES") + "</div>" +
     (titles.length ? '<div class="tt"><div class="lab">' + (titles.length === 1 ? "TITLE" : titles.length + " TITLES") + "</div>" + titles.slice(0, 3).map(function (m) { return '<div class="foil">' + esc(up(shortEvent(m, 28))) + "<small>" + esc(up(gname(m))) + (m.tlName ? " · " + esc(up(m.tlName)) : "") + "</small></div>"; }).join("") + "</div>" : "") +
     '<div class="rcg">' + Object.keys(games).map(function (g) { var x = games[g]; return '<span data-game="' + g + '">' + (LOGO[g] === true ? '<img alt="" src="../../logos/' + g + '.png">' : "") + esc(gcode(x.m)) + " " + x.w + "–" + x.l + "</span>"; }).join("") + "</div></div>" +
-    '<div class="rcr"><div class="lst"><div class="lh"><b>BIGGEST MOMENTS</b></div>' + picks.map(function (m, i) { return arrRow(m, i, false, false).replace(' data-act="open"', ""); }).join("") + "</div></div></div>";
+    '<div class="rcr"><div class="lst"><div class="lh"><b>BIGGEST MOMENTS</b></div>' + picks.map(function (m, i) { buildingRows = true; var h = arrRow(m, i, false, false).replace(' data-act="open"', ""); buildingRows = false; return h; }).join("") + "</div></div></div>";
   $("#recap").innerHTML = h;
-  setView("recap"); scramble($("#recap"), 60);
+  setView("recap"); $$("#recap .row").forEach(fitRow); scramble($("#recap"), 60);
 }
 function standbyNow() {
   var sb = Q.get("standby"); if (sb === "1") return true; if (!CFG.standby) return false;
@@ -2119,7 +2124,7 @@ document.addEventListener("keydown", function (e) {
   if (mode === "player") return playerKey(k);
   if (mode === "live") return liveKey(k);
   if (mode === "attract") {
-    clearTimeout(A.t);
+    clearTimeout(A.t); clearTimeout(A.u); upNext("");
     if (view === "spot" && spotMatch && (k === "ok" || k === "play")) return openGame(spotMatch);
     mode = "browse"; onPip = false;
     if (view === "spot" && spotMatch) { buildNav(); var ix = nav.indexOf(spotMatch.id); focus = ix >= 0 ? ix : 0; }
@@ -2186,6 +2191,9 @@ setInterval(function () {
   if ((mode === "browse" || mode === "game") && idle > CFG.idle * 1000) attract();
   else if ((mode === "browse" || mode === "game") && idle > (CFG.idle - 10) * 1000) retNote(Math.ceil((CFG.idle * 1000 - idle) / 1000));
   else retNote(0);
+}, 1000);
+setInterval(function () {
+  var idle = Date.now() - lastKey;
   if (mode === "player" && F.paused && idle > 300000) closePlayer();
   if (mode === "attract" && CFG.autolive && $("#cel").hidden && liveCand()) goLive();
   if (mode === "live" && !byIdAir(L.id)) { if (liveCand()) goLive(); else attract(); }
