@@ -209,6 +209,7 @@ async function loadPrev() {
     if ((!Array.isArray(best.uploads) || !best.uploads.length) && Array.isArray(other.uploads) && other.uploads.length) { best.uploads = other.uploads; best.uploadsAt = other.uploadsAt; }
     if (!best.board && other.board) best.board = other.board;
     if (!best.ytChannelIds && other.ytChannelIds) best.ytChannelIds = other.ytChannelIds;
+    if (!best.ytChecked && other.ytChecked) best.ytChecked = other.ytChecked;
   }
   for (const [, f] of named) if (f.ytQuota && f.ytQuota.day === today()) quota.units = Math.max(quota.units, num(f.ytQuota.units));
   console.log(`Starting from the ${label} feed (updated ${best.updatedAt || "never"}).${quota.units ? ` YouTube units used today: ${quota.units}.` : ""}`);
@@ -238,6 +239,50 @@ async function postSlack(lines) {
   const text = lines.join("\n") + (WIDGET_URL ? `\n<${WIDGET_URL}|Open the scoreboard>` : "");
   const r = await fetch(SLACK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
   if (!r.ok) console.warn(`Slack post failed: HTTP ${r.status}`);
+}
+
+/* ---------- what the TV corner may play ----------
+   The corner of the office TVs plays "highlights" on its own. A live stream, or the recording of one, is not a highlight:
+   it is delivered differently and made the TVs' browser freeze (Dec 2026). Every YouTube highlight link is checked once
+   (1 quota unit per 50 videos); a live stream, a stream recording or anything over 90 minutes moves to the full-VOD slot. */
+const HL_MAX_SECS = 90 * 60;
+function ytIdOf(u) { const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(String(u || "")); return m ? m[1] : null; }
+async function checkHighlights(recent, prev) {
+  const cache = prev.ytChecked && typeof prev.ytChecked === "object" ? prev.ytChecked : {};
+  const want = [...new Set(recent.map(m => m.highlights && ytIdOf(m.highlights.url)).filter(Boolean))];
+  const ask = want.filter(id => !cache[id] || (cache[id].live === "now" && NOW - Date.parse(cache[id].at || 0) > 36e5));
+  if (ask.length && YT_KEY && ytCan(1)) {
+    try {
+      ytSpend(1);
+      const u = new URL("https://www.googleapis.com/youtube/v3/videos");
+      u.search = new URLSearchParams({ part: "snippet,contentDetails,liveStreamingDetails", id: ask.slice(0, 50).join(","), key: YT_KEY });
+      const r = await fetch(u, { signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error(`videos HTTP ${r.status}`);
+      const got = new Set();
+      for (const x of (await r.json()).items || []) {
+        got.add(x.id);
+        const lbc = x.snippet && x.snippet.liveBroadcastContent;
+        cache[x.id] = { at: new Date(NOW).toISOString(), secs: isoSecs(x.contentDetails && x.contentDetails.duration),
+          live: lbc === "live" || lbc === "upcoming" ? "now" : x.liveStreamingDetails ? "replay" : "" };
+      }
+      for (const id of ask.slice(0, 50)) if (!got.has(id)) cache[id] = { at: new Date(NOW).toISOString(), secs: 0, live: "", gone: true };
+    } catch (e) { console.warn("Highlight check skipped:", e.message); }
+  }
+  let moved = 0;
+  for (const m of recent) {
+    const id = m.highlights && ytIdOf(m.highlights.url), c = id && cache[id];
+    if (!c) continue;
+    if (c.gone) { m.highlights = null; moved++; continue; }
+    if (c.live || c.secs > HL_MAX_SECS) {
+      const what = c.live === "now" ? "Live stream" : c.live ? "Stream recording" : "Long video";
+      if (!m.vod) m.vod = { url: m.highlights.url, label: `${what}${c.secs ? ", " + Math.round(c.secs / 60) + " min" : ""} · ${String(m.highlights.label || "YouTube").slice(0, 80)}` };
+      m.highlights = null; moved++;
+    }
+  }
+  if (moved) console.log(`Highlights: ${moved} link(s) were a live stream, stream recording or over 90 min; moved to full VOD so the TVs don't auto-play them.`);
+  // keep the cache small: only videos still in the feed
+  const keepIds = new Set(want); for (const id of Object.keys(cache)) if (!keepIds.has(id) && NOW - Date.parse(cache[id].at || 0) > 7 * 864e5) delete cache[id];
+  prev.ytChecked = cache;
 }
 
 /* ---------- YouTube highlights and full-match videos ---------- */
@@ -324,14 +369,14 @@ async function ytUploads(prev) {
     }
     if (!ids.length) { prev.uploadsAt = new Date(NOW).toISOString(); console.log(`YouTube uploads: nothing new in the last ${Math.round(UP_MAX_AGE / 864e5)} days across ${chans.length} channels.`); return []; }
     const v = new URL("https://www.googleapis.com/youtube/v3/videos");
-    v.search = new URLSearchParams({ part: "snippet,status,contentDetails,player", maxHeight: "360", id: ids.slice(0, 50).join(","), key: YT_KEY });
+    v.search = new URLSearchParams({ part: "snippet,status,contentDetails,player,liveStreamingDetails", maxHeight: "360", id: ids.slice(0, 50).join(","), key: YT_KEY });
     const r = await fetch(v); if (!r.ok) throw new Error(`videos HTTP ${r.status}`);
     // Only videos that may play inside another site, aren't live, and aren't Shorts or other vertical clips
     // (they look odd in a 16:9 corner).
     const per = {};
     const out = ((await r.json()).items || []).filter(x => {
       const pl = x.player || {}, vertical = pl.embedHeight && pl.embedWidth && Number(pl.embedHeight) > Number(pl.embedWidth);
-      return x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" &&
+      return x.status && x.status.embeddable && x.status.privacyStatus === "public" && x.snippet && x.snippet.liveBroadcastContent === "none" && !x.liveStreamingDetails &&
         isoSecs(x.contentDetails && x.contentDetails.duration) >= 75 && !vertical && !/#shorts?\b/i.test(x.snippet.title || "") &&
         NOW - Date.parse(x.snippet.publishedAt) <= UP_MAX_AGE;
     })
@@ -405,11 +450,12 @@ if (!args.fixture && !API_KEY) {
   const sig = () => JSON.stringify(recent.map(m => [m.highlights, m.vod]));
   const before = sig();
   await addMedia(recent);
+  await checkHighlights(recent, prev);
   if (sig() !== before) console.log("YouTube: found new highlight or VOD links.");
   const uploads = await ytUploads(prev);
   // A "live" entry that is over 10 hours old means the hourly check stopped before closing it; don't show it as live forever.
   const live = (prev.live || []).filter(m => m && m.id && !(tsOf(m) && NOW - tsOf(m) > LIVE_WINDOW_H * 36e5));
-  const next = { v: 1, updatedAt: prev.updatedAt, live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, ytChannelIds: prev.ytChannelIds, board: boardOf(prev), ytQuota: quota };
+  const next = { v: 1, updatedAt: prev.updatedAt, live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, ytChannelIds: prev.ytChannelIds, ytChecked: prev.ytChecked, board: boardOf(prev), ytQuota: quota };
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(next) + "\n");
   console.log(`Feed: ${next.live.length} live, ${upcoming.length} upcoming, ${recent.length} recent (no Liquipedia key). YouTube units today: ${quota.units}/${YT_DAILY_CAP}.`);
@@ -450,9 +496,10 @@ for (const m of fresh.filter(m => m.status === "final")) {
 }
 const recent = [...recentMap.values()].sort((a, b) => tsOf(b) - tsOf(a)).slice(0, MAX_RECENT);
 await addMedia(recent);
+await checkHighlights(recent, prev);
 
 const uploads = await ytUploads(prev);
-const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, ytChannelIds: prev.ytChannelIds, board: boardOf(prev), ytQuota: quota };
+const next = { v: 1, updatedAt: new Date(NOW).toISOString(), live, upcoming, recent, uploads, uploadsAt: prev.uploadsAt, ytChannelIds: prev.ytChannelIds, ytChecked: prev.ytChecked, board: boardOf(prev), ytQuota: quota };
 await mkdir(dirname(OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify(next) + "\n");
 
