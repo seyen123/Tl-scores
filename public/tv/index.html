@@ -1017,6 +1017,16 @@ body.pointer .row:hover{background:linear-gradient(90deg,rgba(59,176,212,.22),rg
 .act.focus .okc{display:inline-block}
 body.pointer .act .okc{display:none}
 #hero,.thumb[data-act]{cursor:pointer}
+
+/* Twitch layer: real pixels, top of the page; clicks pass through to the board so the remote and mouse keep working */
+#twl{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;overflow:hidden;background:transparent}
+#twl[hidden]{display:none}
+#twl iframe,#twp{display:block;width:100%;height:100%;border:0}
+#twslot{position:absolute;left:0;top:0;right:0;bottom:0}
+#player.tw .hud{background:#000;padding-top:28px}
+#player.tw .hud.hide{opacity:1}
+.lvv[data-act]{cursor:pointer}
+.rhint span.go{color:#fff;background:#e6245a;border-radius:6px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -1079,7 +1089,7 @@ body.pointer .act .okc{display:none}
 
   <div id="player" hidden>
     <div id="fullv"></div>
-    <iframe class="tw" id="twfull" title="Stream" allow="autoplay; fullscreen" hidden></iframe>
+    <div id="twslot"></div>
     <div class="loading" id="pLoad"></div>
     <div class="paused" id="pPause" hidden></div>
     <div class="perr" id="pErr" hidden></div>
@@ -1364,6 +1374,107 @@ function embedUrl(v, sound) {
   return "https://www.youtube.com/embed/" + v.id + "?" + q + (v.t ? "&start=" + v.t : "");
 }
 function frame(v, sound, cls) { return '<iframe' + (cls ? ' class="' + cls + '"' : "") + ' tabindex="-1" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="' + esc(embedUrl(v, sound)) + '"></iframe>'; }
+/* ---------- Twitch layer ----------
+   Twitch only autoplays a player it can see clearly: nothing may cover it (even a transparent layer) and it must not be
+   scaled down. The board is scaled to fit the screen and has layers over the video, so Twitch plays in one layer of its own
+   at the very top of the page, sized in real pixels over whichever slot is showing it (live view, full-screen player or
+   the corner video). Its player API lets OK (or a tap) start it, and restarts it if anything ever paused it. */
+var TW = { host: null, p: null, key: "", owner: "", slot: null, want: false, sound: false, user: false, ready: false, st: "", lib: null, t: 0 };
+function twLib() {
+  if (TW.lib) return TW.lib;
+  TW.lib = new Promise(function (res, rej) {
+    if (window.Twitch && window.Twitch.Player) return res(window.Twitch);
+    var s = document.createElement("script"); s.src = "https://player.twitch.tv/js/embed/v1.js"; s.async = true;
+    var to = setTimeout(function () { TW.lib = null; rej(new Error("timeout")); }, 15000);
+    s.onload = function () { clearTimeout(to); if (window.Twitch && window.Twitch.Player) res(window.Twitch); else { TW.lib = null; rej(new Error("api")); } };
+    s.onerror = function () { clearTimeout(to); TW.lib = null; rej(new Error("load")); };
+    document.head.appendChild(s);
+  });
+  return TW.lib;
+}
+function twHost() {
+  // made on first use, at the end of the page, so it is above everything else
+  if (!TW.host) { TW.host = document.createElement("div"); TW.host.id = "twl"; TW.host.hidden = true; document.documentElement.appendChild(TW.host); }
+  return TW.host;
+}
+function twTime(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 3600) + "h" + Math.floor(t % 3600 / 60) + "m" + t % 60 + "s"; }
+function twShow(owner, slot, v, sound) {
+  var h = twHost(), key = v.k + ":" + v.id;
+  TW.owner = owner; TW.slot = slot; TW.want = true; TW.sound = !!sound;
+  if (TW.key === key && TW.p) { twSound(); twSync(); return; }
+  if (TW.key === key && TW.st === "plain") { if (TW.plainSound !== TW.sound) { TW.plainSound = TW.sound; h.innerHTML = frame(v, TW.sound); } twSync(); return; }
+  TW.key = key; TW.user = false; TW.ready = false; TW.st = "load"; TW.p = null; TW.mutedRetry = false; h.innerHTML = "";
+  twSync(); twTick();
+  twLib().then(function (T) {
+    if (TW.key !== key || !TW.want) return;
+    var o = { width: "100%", height: "100%", parent: [location.hostname], autoplay: true, muted: !TW.sound };
+    if (v.k === "twc") o.channel = v.id; else { o.video = "v" + v.id; if (v.t) o.time = twTime(v.t); }
+    h.innerHTML = '<div id="twp"></div>';
+    var p = TW.p = new T.Player("twp", o), E = T.Player;
+    function on(n, f) { if (E[n]) p.addEventListener(E[n], function () { if (TW.p === p) f(); }); }
+    on("READY", function () { TW.ready = true; twSound(); twSync(); });
+    on("PLAYING", function () { TW.st = "playing"; twNote(); });
+    on("PLAY", function () { if (TW.st !== "playing") TW.st = "starting"; });
+    on("PAUSE", function () { TW.st = "paused"; twNote(); });
+    on("PLAYBACK_BLOCKED", function () {
+      TW.st = "blocked";
+      // the browser refused to start it with sound: drop to muted so the next try can start it
+      if (TW.sound && !TW.mutedRetry) { TW.mutedRetry = true; TW.sound = false; if (TW.owner === "live") L.sound = false; twSound(); }
+      twNote();
+    });
+    on("OFFLINE", function () { TW.st = "offline"; twNote(); });
+    on("ONLINE", function () { if (TW.st === "offline") TW.st = "ready"; twSync(); });
+    on("ENDED", function () { TW.st = "ended"; if (TW.owner === "player" && mode === "player") closePlayer(); });
+    var f = h.querySelector("iframe"); if (f) f.setAttribute("tabindex", "-1");
+  }).catch(function () {
+    // no player API (blocked or offline): a plain player in the same top layer still autoplays, it just can't be started by OK
+    if (TW.key !== key || !TW.want) return;
+    TW.st = "plain"; TW.plainSound = TW.sound; h.innerHTML = frame(v, TW.sound); twNote();
+  });
+}
+function twHide(owner) {
+  if (owner && TW.owner !== owner) return;
+  var p = TW.p; TW.p = null;
+  if (p) try { p.pause(); } catch (e) {}
+  TW.want = false; TW.slot = null; TW.owner = ""; TW.key = ""; TW.st = ""; TW.ready = false;
+  if (TW.host) { TW.host.hidden = true; TW.host.innerHTML = ""; }
+}
+function twSound() {
+  if (!TW.p || !TW.ready) return;
+  try { TW.p.setMuted(!TW.sound); if (TW.sound) TW.p.setVolume(1); } catch (e) {}
+}
+function twPaused() {
+  if (TW.st === "blocked") return true;
+  if (!TW.p || !TW.ready) return false;
+  try { return TW.p.isPaused(); } catch (e) { return false; }
+}
+function twPlay() { TW.user = false; if (TW.p && TW.ready) try { TW.p.play(); } catch (e) {} }
+function twShowing() {
+  if (!TW.want || !TW.slot || !document.body.contains(TW.slot) || !$("#cel").hidden || !$("#arm").hidden) return false;
+  return TW.owner === "live" ? view === "live" && mode === "live" : TW.owner === "player" ? mode === "player" : TW.owner === "pip" ? view === "home" && mode !== "player" : false;
+}
+function twPlace() {
+  var h = TW.host; if (!h || h.hidden || !TW.slot) return;
+  var r = TW.slot.getBoundingClientRect(), st = h.style, l = Math.round(r.left) + "px", t = Math.round(r.top) + "px", w = Math.round(r.width) + "px", hh = Math.round(r.height) + "px";
+  if (st.left !== l) st.left = l; if (st.top !== t) st.top = t; if (st.width !== w) st.width = w; if (st.height !== hh) st.height = hh;
+}
+function twSync() {
+  var h = TW.host; if (!h) return;
+  var show = twShowing();
+  if (h.hidden === show) h.hidden = !show;
+  if (!show) return;
+  twPlace();
+  // anything that ever covered it (a celebration, a hidden tab) pauses Twitch; start it again unless someone paused it on purpose
+  if (!TW.user && TW.st !== "offline" && TW.st !== "ended" && twPaused()) twPlay();
+}
+function twTick() {
+  clearInterval(TW.t);
+  TW.t = setInterval(function () { if (!TW.want) { clearInterval(TW.t); return; } twSync(); }, 1500);
+}
+function twNote() {
+  if (TW.owner === "live") liveHint();
+  if (TW.owner === "player") playerKeysText();
+}
 function streamName(v) { return !v ? "" : v.k === "twc" ? "twitch.tv/" + v.id : v.k === "ytc" || v.k === "yt" ? "YouTube" : v.k === "twv" ? "Twitch" : (v.host || ""); }
 
 /* ---------- what's on right now: live matches, plus calendar games whose start time has passed and that have a stream ---------- */
@@ -1846,7 +1957,7 @@ function pipStill() {
   var box = $("#pip"), c = P.cur, img = c ? (c.v.k === "yt" ? "https://i.ytimg.com/vi/" + c.v.id + "/hqdefault.jpg" : null) : null;
   if (!img) { var r = recL().filter(thumbOf)[0]; img = r ? thumbOf(r) : null; }
   $$(".still,.noart,.tag,.shade,iframe.tw", box).forEach(function (n) { n.parentNode.removeChild(n); });
-  $("#pipv").style.visibility = "hidden";
+  twHide("pip"); $("#pipv").style.visibility = "hidden";
   box.insertAdjacentHTML("beforeend", img ? '<img class="still" alt="" src="' + esc(img) + '"><div class="shade"></div>' : '<div class="noart"><svg viewBox="-3 -3 106 120"><use href="#crest" xlink:href="#crest"/></svg>VIDEO WILL APPEAR HERE</div>');
 }
 function pipPlay(advance) {
@@ -1854,11 +1965,18 @@ function pipPlay(advance) {
   if (view !== "home" || mode === "player") return;
   if (!c || !CFG.pip) return pipStill();
   var box = $("#pip"), tw0 = $("iframe.tw", box);
-  if ((c.v.k === "twc" || c.v.k === "ytc") && tw0 && tw0.getAttribute("data-ch") === c.v.id) return;
+  if (c.v.k === "twc" && TW.owner === "pip" && TW.key === "twc:" + c.v.id) { twSync(); return; }
+  if (c.v.k === "ytc" && tw0 && tw0.getAttribute("data-ch") === c.v.id) return;
+  if (c.v.k !== "twc") twHide("pip");
   $$(".still,.noart,.shade,iframe.tw", box).forEach(function (n) { n.parentNode.removeChild(n); });
   var tag = $(".tag", box); if (!tag) { box.insertAdjacentHTML("beforeend", '<span class="tag"></span>'); tag = $(".tag", box); }
   var tc = "tag" + (c.live ? " live" : c.up ? " new" : " hl"); if (tag.className !== tc) tag.className = tc; setText(tag, c.live ? "● LIVE" : c.up ? "NEW ON YOUTUBE" : up(gname(c.m)) + " HIGHLIGHTS");
-  if (c.v.k === "twc" || c.v.k === "ytc") {
+  if (c.v.k === "twc") {
+    if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
+    $("#pipv").style.visibility = "hidden";
+    twShow("pip", box, c.v, false); P.playingId = "tw" + c.v.id; return;
+  }
+  if (c.v.k === "ytc") {
     if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
     $("#pipv").style.visibility = "hidden";
     box.insertAdjacentHTML("afterbegin", frame(c.v, false, "tw").replace("<iframe", '<iframe data-ch="' + esc(c.v.id) + '"'));
@@ -1905,6 +2023,7 @@ function pipPause() {
   clearTimeout(P.clipT); pipSave();
   if (P.yt && P.ready) try { P.yt.pauseVideo(); } catch (e) {}
   $$("#pip iframe.tw").forEach(function (n) { n.parentNode.removeChild(n); });
+  twHide("pip");
 }
 
 /* ---------- spotlight / game page ---------- */
@@ -1972,6 +2091,7 @@ var VIEWS = ["home", "spot", "week", "recap", "standby", "live"];
 function screenState() {
   var sc = $("#screen"), full = view === "live" || mode === "player", still = full || view === "standby" || !$("#cel").hidden;
   sc.classList.toggle("still", still); sc.classList.toggle("cover", full);
+  if (TW.want) twSync();
 }
 function setView(v) {
   if (v !== "live") leaveLive();
@@ -2248,6 +2368,7 @@ document.addEventListener("click", function (e) {
   if (!t) { if (mode === "attract" && view === "spot" && spotMatch) openGame(spotMatch); return; }
   var a = t.getAttribute("data-act");
   if (a === "open") { var m = byId(t.getAttribute("data-id")); if (m) openGame(m); }
+  else if (a === "live") { if (mode === "live") liveKey("ok"); }
   else if (a === "watch") { if (mode !== "game" && spotMatch) openGame(spotMatch); if (btns[0] && !btns[0].back) { bfocus = 0; pressBtn(btns[0]); } }
   else if (a === "hero") { var hs = HR.list[HR.i]; if (hs && hs.m) openGame(hs.m); }
   else if (a === "btn") { bfocus = Number(t.getAttribute("data-i")); pressBtn(btns[bfocus]); }
@@ -2292,6 +2413,13 @@ function enterLive() {
 }
 function liveVideo(m) {
   var v = media(m.stream), box = $("#lvv"); if (!box || !v) return;
+  if (v.k === "twc" || v.k === "twv") {
+    if (!$(".wait", box)) box.innerHTML = '<div class="wait">LOADING THE STREAM\u2026</div>';
+    L.src = "tw:" + v.k + v.id; twShow("live", box, v, L.sound);
+    setTimeout(twPlace, 950);  // after the video slot's zoom-in
+    return;
+  }
+  twHide("live");
   var url = embedUrl(v, L.sound); if (L.src === url) return;
   L.src = url; box.innerHTML = '<div class="wait">LOADING THE STREAM\u2026</div>' + frame(v, L.sound);
 }
@@ -2301,7 +2429,7 @@ function renderLive(full) {
   if (m.id !== L.id) { L.id = m.id; L.sound = CFG.livesound; full = true; }
   var el = $("#live"), live = m.status === "live", v = media(m.stream), d = startOf(m);
   el.setAttribute("data-game", gkey(m));
-  if (full || !$("#lvv")) { el.innerHTML = '<div class="lvv" id="lvv"></div><aside class="rail" id="rail"></aside><div class="lbot" id="lbot"></div>'; L.src = ""; }
+  if (full || !$("#lvv")) { el.innerHTML = '<div class="lvv" id="lvv" data-act="live"></div><aside class="rail" id="rail"></aside><div class="lbot" id="lbot"></div>'; L.src = ""; }
   liveVideo(m);
   $("#rail").innerHTML = '<div class="rtop">' + crestSVG() + '<b>TEAM LIQUID</b><span class="lp"><i></i>LIVE</span></div>' +
     '<div class="rgame">' + logoTag(m, "") + esc(gname(m)) + "</div>" +
@@ -2309,7 +2437,7 @@ function renderLive(full) {
     '<div class="rev">' + esc(evLine(m, 40) + (m.bo ? " · Bo" + m.bo : "")) + "</div>" +
     '<div class="rmeta">WATCHING <b>' + esc(streamName(v)) + '</b> · <span id="lclk">' + hhmm(new Date()) + "</span> " + esc(tzAbbr()) + "</div>" +
     '<div class="rfeed"><div class="rscroll" id="rscroll"></div></div>' +
-    '<div class="rhint"><kbd>OK</kbd><span>' + (L.sound ? "SOUND OFF" : "SOUND ON") + "</span><kbd>BACK</kbd><span>SCORES</span></div>";
+    '<div class="rhint" id="rhint">' + liveHintHTML() + "</div>";
   railFeed(m);
   var gs = (m.games || []).slice(0, 5).map(function (x, i) {
     return '<div class="' + (x.w === "tl" ? "gw" : x.w ? "gl" : "gon") + '"><small>G' + (i + 1) + "</small><b>" + (x.w ? (x.w === "tl" ? "W" : "L") : "NOW") + "</b></div>";
@@ -2321,6 +2449,11 @@ function renderLive(full) {
   fitText($("#bugA"), 54, 30); fitText($("#bugB"), 54, 30);
   if (full) scramble($("#lbot"), 0);
 }
+function liveHintHTML() {
+  var play = TW.owner === "live" && twPaused() && TW.st !== "offline";
+  return "<kbd>OK</kbd><span" + (play ? ' class="go"' : "") + ">" + (play ? "PLAY" : L.sound ? "SOUND OFF" : "SOUND ON") + "</span><kbd>BACK</kbd><span>SCORES</span>";
+}
+function liveHint() { var r = $("#rhint"); if (r) setHTML(r, liveHintHTML()); }
 function railFeed(m) {
   function it(sm, big, cls) { return '<div class="it' + (cls ? " " + cls : "") + '"><small>' + sm + "</small><b>" + big + "</b></div>"; }
   var h = "";
@@ -2344,10 +2477,14 @@ function liveLog(e) {
   L.log.push({ at: Date.now(), id: e.m.id, t: hhmm(new Date()) + " " + tzAbbr() + " \u00b7 " + gname(e.m), msg: msg(e) });
   if (L.log.length > 30) L.log.shift();
 }
-function leaveLive() { var el = $("#live"); $("#screen").classList.remove("onair"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.innerHTML = ""; L.src = ""; }
+function leaveLive() { twHide("live"); var el = $("#live"); $("#screen").classList.remove("onair"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.innerHTML = ""; L.src = ""; }
 function liveKey(k) {
   if (view !== "live" && k !== "back") return;
-  if (k === "ok" || k === "play") { L.sound = !L.sound; renderLive(false); renderKeys(); return; }
+  if (k === "ok" || k === "play") {
+    // first job of OK: get the stream playing; after that it turns the sound on and off
+    if (TW.owner === "live" && twPaused() && TW.st !== "offline") { twPlay(); setTimeout(liveHint, 600); return; }
+    L.sound = !L.sound; renderLive(false); renderKeys(); return;
+  }
   leaveLive(); mode = "browse"; buildNav(); focus = 0; showHome(false); renderKeys();
 }
 
@@ -2361,16 +2498,18 @@ function openPlayer(v, m, what, back) {
   $("#hudT").textContent = m ? "TL " + m.tl + "–" + m.op + " " + up(m.opp) + " · " + up(what) : up(what);
   $("#hudS").textContent = m ? up(gname(m)) + " · " + up(eventLine(m)) : "";
   $("#hudBar").style.width = "0"; $("#hudTime").textContent = "";
-  $("#hudKeys").innerHTML = v.k === "yt" ? "OK PAUSE &nbsp;·&nbsp; &#9664; &#9654; 10 SEC &nbsp;·&nbsp; BACK CLOSE" : "BACK CLOSE";
+  playerKeysText();
   showHud(true);
-  var tw = $("#twfull");
+  $("#player").classList.toggle("tw", v.k !== "yt");
   if (v.k !== "yt") {
-    $("#fullv").style.visibility = "hidden"; tw.hidden = false;
-    tw.src = embedUrl(v, true);
+    $("#fullv").style.visibility = "hidden";
+    $("#twslot").style.bottom = $("#hud").offsetHeight + "px";  // keep the title and keys visible under the video
+    twShow("player", $("#twslot"), v, true);
+    clearInterval(F.poll); F.poll = setInterval(pollHud, 500);
     setTimeout(function () { $("#pLoad").hidden = true; }, 2500);
     return;
   }
-  tw.hidden = true; tw.src = "about:blank"; $("#fullv").style.visibility = "visible";
+  twHide("player"); $("#fullv").style.visibility = "visible";
   loadYT().then(function (YT) {
     if (mode !== "player" || F.v !== v) return;
     if (!F.yt) {
@@ -2383,6 +2522,12 @@ function openPlayer(v, m, what, back) {
     } else if (F.ready) { F.yt.loadVideoById({ videoId: v.id, startSeconds: v.t || 0 }); F.yt.unMute(); F.yt.setVolume(100); }
     clearInterval(F.poll); F.poll = setInterval(pollHud, 500);
   }).catch(function () { playerError(v, "load"); });
+}
+function playerKeysText() {
+  var v = F.v; if (!v) return;
+  var tw = v.k === "twc" || v.k === "twv", ctl = v.k === "yt" || (tw && TW.p);
+  var paused = tw && twPaused();
+  $("#hudKeys").innerHTML = (ctl ? (paused ? "OK PLAY" : "OK PAUSE") + (v.k !== "twc" ? " &nbsp;·&nbsp; &#9664; &#9654; 10 SEC" : "") + " &nbsp;·&nbsp; " : "") + "BACK CLOSE";
 }
 function fState(e) {
   if (e.data === 1) { $("#pLoad").hidden = true; $("#pPause").hidden = true; F.paused = false; showHud(false); }
@@ -2397,7 +2542,12 @@ function playerError(v, code) {
   $("#pErr").hidden = false; showHud(false);
 }
 function pollHud() {
-  if (!F.yt || !F.ready || mode !== "player") return;
+  if (mode !== "player") return;
+  if (F.v && F.v.k === "twv" && TW.owner === "player" && TW.p && TW.ready) {
+    try { var tc = TW.p.getCurrentTime() || 0, td = TW.p.getDuration() || 0; if (td) { $("#hudBar").style.width = Math.min(100, tc / td * 100) + "%"; $("#hudTime").textContent = clockT(tc) + " / " + clockT(td); } } catch (e) {}
+    return;
+  }
+  if (!F.yt || !F.ready) return;
   try { var c = F.yt.getCurrentTime() || 0, d = F.yt.getDuration() || 0; if (d) { $("#hudBar").style.width = Math.min(100, c / d * 100) + "%"; $("#hudTime").textContent = clockT(c) + " / " + clockT(d); } } catch (e) {}
 }
 function clockT(s) { s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + pad2(m) : m) + ":" + pad2(x); }
@@ -2405,6 +2555,14 @@ function showHud(pin) { var h = $("#hud"); h.classList.remove("hide"); clearTime
 function playerKey(k) {
   if (k === "back") return closePlayer();
   showHud(false);
+  if (F.v && F.v.k !== "yt" && TW.owner === "player") {
+    if (!TW.p || !TW.ready) return;
+    try {
+      if (k === "ok" || k === "play") { if (twPaused()) twPlay(); else { TW.user = true; TW.p.pause(); } setTimeout(playerKeysText, 400); }
+      else if (F.v.k === "twv" && (k === "left" || k === "rw" || k === "right" || k === "ff")) TW.p.seek(Math.max(0, (TW.p.getCurrentTime() || 0) + (k === "rw" ? -30 : k === "left" ? -10 : k === "ff" ? 30 : 10)));
+    } catch (e) {}
+    return;
+  }
   if (!F.yt || !F.ready || !F.v || F.v.k !== "yt" || !$("#pErr").hidden) return;
   try {
     if (k === "ok" || k === "play") { if (F.yt.getPlayerState() === 1) F.yt.pauseVideo(); else F.yt.playVideo(); }
@@ -2415,7 +2573,7 @@ function playerKey(k) {
 function closePlayer() {
   clearInterval(F.poll);
   if (F.yt && F.ready) try { F.yt.stopVideo(); } catch (e) {}
-  var tw = $("#twfull"); tw.src = "about:blank"; tw.hidden = true;
+  twHide("player"); $("#player").classList.remove("tw");
   $("#player").hidden = true; lastKey = Date.now();
   mode = F.back;
   if (mode === "game" && spotMatch) { showSpot(spotMatch, true, 0); }
@@ -2459,6 +2617,10 @@ function handle(evs) {
 var bnrT = 0;
 function banner(o) {
   var b = $("#bnr"); if (!b) return;
+  if (view === "live" && TW.owner === "live") {
+    L.log.push({ at: Date.now(), id: "", t: hhmm(new Date()) + " " + tzAbbr(), msg: o.k + " \u00b7 " + o.h }); if (L.log.length > 30) L.log.shift();
+    var lm = byIdAir(L.id) || liveCand(); if (lm) railFeed(lm); return;
+  }
   b.className = "bnr" + (o.cls ? " " + o.cls : "");
   b.innerHTML = '<div class="bi">' + (o.m && LOGO[gkey(o.m)] === true ? '<img alt="" src="../logos/' + gkey(o.m) + '.png">' : crestSVG()) + '<div style="min-width:0;flex:1"><div class="bk">' + esc(o.k) + '</div><div class="bh2">' + esc(o.h) + '</div><div class="bs">' + esc(o.s || "") + "</div></div></div>";
   void b.offsetWidth; b.classList.add("on"); fitText($(".bh2", b), 66, 40);
@@ -2604,6 +2766,7 @@ var nudge = [0, 0];
 function layout() {
   var s = Math.min(innerWidth / 1920, innerHeight / 1080), x = (innerWidth - 1920 * s) / 2 + nudge[0], y = (innerHeight - 1080 * s) / 2 + nudge[1];
   $("#screen").style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+  if (TW.want) twSync();
 }
 window.addEventListener("resize", layout);
 setInterval(function () { nudge = [Math.round(Math.random() * 8 - 4), Math.round(Math.random() * 6 - 3)]; layout(); }, 180000);
@@ -2639,7 +2802,7 @@ if (/^(win|title|cup|banner|party|arm)$/.test(Q.get("demo") || "")) setTimeout(f
   else if (dm === "party") { var u = upL()[0] || m; banner({ cls: "party", k: "WATCH PARTY \u00b7 STARTS IN 15 MIN", h: up(gname(u)) + " " + up(shortStage(u.stage) || "GRAND FINAL"), s: up(who(u)) + " VS " + up(oppN(u)) + " \u00b7 " + (CFG.party ? "JOIN US IN THE " + up(CFG.party) : "WATCH IT RIGHT HERE"), m: u, dur: 20000 }); }
   else if (dm === "arm") { var a2 = upL()[0] || m; arm(a2, function () { $("#screen").classList.remove("onair"); }); }
 }, 4000);
-if (Q.get("test") === "1") window.__tltv = { applyFeed: function (j) { apply(norm(j), false); }, feed: function () { return feed; }, cadMode: cadMode, cad: CAD, cycle: cycle, load: load, parseNotes: parseNotes, notes: NOTES, heroStates: heroStates, renderHero: renderHero, showWeek: showWeek, showRecap: showRecap, showStandby: showStandby, attract: attract, cut: cut, shortEvent: shortEvent, relDay: relDay, tierOf: tierOf };
+if (Q.get("test") === "1") window.__tltv = { tw: function () { return { want: TW.want, owner: TW.owner, key: TW.key, st: TW.st, shown: !!TW.host && !TW.host.hidden, api: !!TW.p, paused: twPaused() }; }, applyFeed: function (j) { apply(norm(j), false); }, feed: function () { return feed; }, cadMode: cadMode, cad: CAD, cycle: cycle, load: load, parseNotes: parseNotes, notes: NOTES, heroStates: heroStates, renderHero: renderHero, showWeek: showWeek, showRecap: showRecap, showStandby: showStandby, attract: attract, cut: cut, shortEvent: shortEvent, relDay: relDay, tierOf: tierOf };
 })();
 </script>
 </body>
