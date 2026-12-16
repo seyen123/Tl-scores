@@ -1035,6 +1035,35 @@ body.pointer .act .okc{display:none}
 #pip .lvcta .cta-p{display:none}
 body.pointer #pip .lvcta .cta-r{display:none}
 body.pointer #pip .lvcta .cta-p{display:inline}
+
+/* ---------- graphics budget (TV) ----------
+   Every moving or "will-change" element gets its own texture on the graphics chip, and everything drawn on top of it
+   needs one too. A TV has little graphics memory, so the decoration stays still and idle effects are removed, not hidden. */
+.aur i,.aur .a1,.aur .a2,.aur .a3{will-change:auto;animation:none}
+.aur .a4{display:none}
+#screen.onair .aur .a4{display:block}
+.ann{display:none}
+.ann.show{display:flex}
+.fxfull .aur .a1,.fxfull .aur .a2,.fxfull .aur .a3{will-change:transform}
+.fxfull .aur .a1{animation:drift1 38s steps(152) infinite alternate}
+.fxfull .aur .a2{animation:drift2 46s steps(184) infinite alternate}
+.fxfull .aur .a3{animation:drift3 54s steps(216) infinite alternate}
+#screen.cover .aur{display:none}
+.mane{will-change:auto}
+.mane:not(.go){display:none}
+.mane.go{will-change:transform}
+#sweep{display:none}
+#sweep.run{display:block}
+.bnr{display:none}
+.bnr.show{display:block}
+#live.settled .lvv,#live.settled .rail,#live.settled .lbot{animation:none}
+
+.lvv .lvimg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.lvoff{position:absolute;right:32px;bottom:32px;display:flex;align-items:center;padding:18px 26px 18px 18px;border-radius:18px;background:rgba(0,21,56,.92);box-shadow:inset 0 0 0 1.5px rgba(160,228,250,.5)}
+.lvoff .code{width:150px;height:150px;margin-right:22px;background:#fff;border-radius:10px;padding:8px;box-sizing:border-box}
+.lvoff .code svg{display:block;width:100%;height:100%}
+.lvoff b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#fff}
+.lvoff span{display:block;margin-top:10px;font:700 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#9fdcf3}
 </style>
 </head>
 <body>
@@ -1128,6 +1157,9 @@ body.pointer #pip .lvcta .cta-p{display:inline}
    ?autolive=0   don't switch to a live game's stream automatically
    ?livesound=1  play live streams with sound straight away (otherwise press OK)
    ?twq=480      highest Twitch quality on this screen (default 720; lower it for a slow TV)
+   ?twfps=60     allow 60 fps Twitch (default 30)
+   ?twitch=0     never play Twitch on this screen (live view shows Twitch's preview picture and a code to scan)
+   ?fx=full      moving background glow (default: still, which is much lighter for a TV's graphics chip)
    ?home=300     seconds on the main board between short breaks (default: 5 min; 8 min before a match, 4 on quiet days)
    ?standby=0    never switch to the quiet night/weekend screen (?standby=1 shows it now, to preview)
    ?night=20-7   hours (TV's local time) that count as night for the quiet screen; ?weekend=0 keeps weekends normal
@@ -1142,7 +1174,7 @@ var CFG = {
   home: qn("home", 300, 8, 3600), homeSet: !!Q.get("home"), slide: qn("slide", 10, 5, 120), max: qn("n", 8, 1, 16), idle: qn("idle", 90, 20, 900),
   games: (Q.get("games") || "").toLowerCase().split(",").filter(Boolean),
   tz: okTz(Q.get("tz")), sound: Q.get("sound") === "1", pip: Q.get("pip") !== "0",
-  autolive: Q.get("autolive") !== "0", twq: Q.get("twq") ? Math.max(160, num(Q.get("twq"))) : 720, livesound: Q.get("livesound") === "1",
+  autolive: Q.get("autolive") !== "0", twq: Q.get("twq") ? Math.max(160, num(Q.get("twq"))) : 720, twfps: Q.get("twfps") ? Math.max(25, num(Q.get("twfps"))) : 30, twitch: Q.get("twitch") !== "0", fxfull: Q.get("fx") === "full", livesound: Q.get("livesound") === "1",
   feed: Q.get("feed") && /^(\.\.?\/|\/)[\w./-]+\.json$/.test(Q.get("feed")) ? Q.get("feed") : "../../feed.json",
   standby: Q.get("standby") !== "0", weekend: Q.get("weekend") !== "0", week: Q.get("week") !== "0", recap: Q.get("recap") || "",
   night: (function () { var m = /^(\d{1,2})-(\d{1,2})$/.exec(Q.get("night") || ""); return m && +m[1] < 24 && +m[2] < 24 ? [+m[1], +m[2]] : [20, 7]; })(),
@@ -1410,12 +1442,19 @@ function twPreview(ch) { return "https://static-cdn.jtvnw.net/previews-ttv/live_
 function twTime(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 3600) + "h" + Math.floor(t % 3600 / 60) + "m" + t % 60 + "s"; }
 function twShow(owner, slot, v, sound) {
   var h = twHost(), key = v.k + ":" + v.id;
-  if (owner !== "pip" && P.yt && P.ready && !P.stopped) { pipSave(); try { P.yt.stopVideo(); P.stopped = true; } catch (e) {} }
+  // one video at a time: the corner's YouTube player is removed completely while Twitch plays (it comes back afterwards)
+  if (owner !== "pip" && P.yt) pipDrop();
   TW.owner = owner; TW.slot = slot; TW.want = true; TW.sound = !!sound;
   if (TW.key === key && TW.p) { twSound(); twSync(); return; }
   if (TW.key === key && TW.st === "plain") { if (TW.plainSound !== TW.sound) { TW.plainSound = TW.sound; h.innerHTML = frame(v, TW.sound); } twSync(); return; }
   TW.key = key; TW.user = false; TW.ready = false; TW.st = "load"; TW.p = null; TW.mutedRetry = false; TW.tries = 0; TW.lastTry = 0; TW.qset = false; h.innerHTML = "";
   twSync(); twTick();
+  var wait = Math.max(0, 8000 - (Date.now() - (TW.madeAt || 0)));  // never two new players within 8 s
+  clearTimeout(TW.pend);
+  TW.pend = setTimeout(function () { if (TW.key === key && TW.want) twMake(key, v, h); }, wait);
+}
+function twMake(key, v, h) {
+  TW.madeAt = Date.now();
   twLib().then(function (T) {
     if (TW.key !== key || !TW.want) return;
     var o = { width: "100%", height: "100%", parent: [location.hostname], autoplay: true, muted: !TW.sound };
@@ -1445,6 +1484,7 @@ function twShow(owner, slot, v, sound) {
 }
 function twHide(owner) {
   if (owner && TW.owner !== owner) return;
+  clearTimeout(TW.pend);
   var p = TW.p; TW.p = null;
   if (p) try { p.pause(); } catch (e) {}
   TW.want = false; TW.slot = null; TW.owner = ""; TW.key = ""; TW.st = ""; TW.ready = false;
@@ -1457,7 +1497,11 @@ function twQuality(p) {
     var qs = p.getQualities() || [], best = null, bh = 0, cap = CFG.twq;
     if (!qs.length) return;
     TW.qset = true;
-    qs.forEach(function (q) { var m = /(\d{3,4})p/.exec(String(q.group || "") + " " + String(q.name || "")); var hh = m ? +m[1] : 0; if (hh && hh <= cap && hh > bh) { bh = hh; best = q.group || q.name; } });
+    var fcap = CFG.twfps, bf = 0;
+    qs.forEach(function (q) {
+      var m = /(\d{3,4})p(\d{2})?/.exec(String(q.group || "") + " " + String(q.name || "")), hh = m ? +m[1] : 0, fps = m && m[2] ? +m[2] : 30;
+      if (hh && hh <= cap && fps <= fcap && (hh > bh || (hh === bh && fps > bf))) { bh = hh; bf = fps; best = q.group || q.name; }
+    });
     if (best && p.getQuality && p.getQuality() !== best) p.setQuality(best);
   } catch (e) {}
 }
@@ -1496,7 +1540,13 @@ function twSync() {
 }
 function twTick() {
   clearInterval(TW.t);
-  TW.t = setInterval(function () { if (!TW.want) { clearInterval(TW.t); return; } twSync(); }, 1500);
+  TW.t = setInterval(function () {
+    if (!TW.want) { clearInterval(TW.t); return; }
+    twSync();
+    if (TW.st === "playing") TW.playMs = (TW.playMs || 0) + 1500;
+    // a TV browser that plays a stream for hours slowly fills its memory: refresh after 2 hours, when nobody is using the remote
+    if (TW.playMs > 2 * 36e5 && Date.now() - lastKey > 120000) { TW.playMs = 0; maybeReload(true); }
+  }, 1500);
 }
 function twNote() {
   if (TW.owner === "live") liveHint();
@@ -2043,6 +2093,12 @@ function pipPlay(advance) {
     }
   }).catch(function () { pipStill(); });
 }
+function pipDrop() {
+  pipSave();
+  try { if (P.yt && P.yt.destroy) P.yt.destroy(); } catch (e) {}
+  P.yt = null; P.ready = false; P.stopped = false; P.playingId = "";
+  var box = $("#pip"); if (box && !$("#pipv", box)) box.insertAdjacentHTML("afterbegin", '<div class="pv" id="pipv"></div>');
+}
 function pipClip(c) { clearTimeout(P.clipT); }  // videos now play to the end (each new video can start with an ad)
 var PIPMAX = 20 * 60;  // a very long upload moves on after 20 minutes
 function pipPos(id) { var s = sget("pipPos", {}); var p = s[id]; return p && Date.now() - p.at < 3 * 864e5 && p.t > 5 ? p.t : 0; }
@@ -2123,7 +2179,10 @@ function spotHTML(m, interactive) {
     (qUrl ? '<div class="qr"><div class="code">' + qrSVG(qUrl) + "</div><div><b>" + esc(qLabel) + "</b><span>Point your phone camera at the code</span></div></div>" : "") + "</div>" +
     acts + '<div class="prog" id="prog"></div>';
 }
-function sweep() { var s = $("#sweep .mane"); if (!s) return; s.classList.remove("go"); void s.offsetWidth; s.classList.add("go"); }
+function sweep() { var s = $("#sweep .mane"); if (!s) return; $("#sweep").classList.add("run"); s.classList.remove("go"); void s.offsetWidth; s.classList.add("go"); clearTimeout(sweep.t); sweep.t = setTimeout(sweepEnd, 1600); }
+function sweepEnd() { var s = $("#sweep .mane"); if (s) s.classList.remove("go"); $("#sweep").classList.remove("run"); }
+// a finished swoosh is taken out of the page, so it doesn't keep a texture
+document.addEventListener("animationend", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("mane")) { t.classList.remove("go"); if (t.parentNode && t.parentNode.id === "sweep") t.parentNode.classList.remove("run"); } }, true);
 var VIEWS = ["home", "spot", "week", "recap", "standby", "live"];
 function screenState() {
   var sc = $("#screen"), full = view === "live" || mode === "player", still = full || view === "standby" || !$("#cel").hidden;
@@ -2461,9 +2520,19 @@ function enterLive() {
   setView("live"); $("#screen").classList.add("onair");
   renderLive(true); renderKeys();
   var el = $("#live"); el.classList.add("fresh"); setTimeout(function () { el.classList.remove("fresh"); }, 20000);
+  el.classList.remove("settled"); clearTimeout(L.setT); L.setT = setTimeout(function () { el.classList.add("settled"); twPlace(); }, 1700);
 }
 function liveVideo(m) {
   var v = media(m.stream), box = $("#lvv"); if (!box || !v) return;
+  if ((v.k === "twc" || v.k === "twv") && !CFG.twitch) {
+    // Twitch is off on this screen: show its preview picture and a code to watch on a phone
+    if (L.src === "off:" + v.id) return;
+    L.src = "off:" + v.id;
+    box.innerHTML = (v.k === "twc" ? '<img class="lvimg" alt="" src="' + esc(twPreview(v.id)) + '">' : "") + '<div class="lvoff"><div class="code">' + qrSVG(v.short || v.url) + '</div><div><b>WATCH ON YOUR PHONE</b><span>' + esc(streamName(v)) + "</span></div></div>";
+    var li = $(".lvimg", box); if (li) li.onerror = function () { this.style.visibility = "hidden"; };
+    clearInterval(L.imgT); if (v.k === "twc") L.imgT = setInterval(function () { var i2 = $("#lvv .lvimg"); if (!i2) { clearInterval(L.imgT); return; } i2.src = twPreview(v.id); }, 60000);
+    return;
+  }
   if (v.k === "twc" || v.k === "twv") {
     if (!$(".wait", box)) box.innerHTML = '<div class="wait">LOADING THE STREAM\u2026</div>';
     L.src = "tw:" + v.k + v.id; twShow("live", box, v, L.sound);
@@ -2501,6 +2570,7 @@ function renderLive(full) {
   if (full) scramble($("#lbot"), 0);
 }
 function liveHintHTML() {
+  if (L.src && L.src.indexOf("off:") === 0) return "<kbd>BACK</kbd><span>SCORES</span>";
   var play = TW.owner === "live" && twPaused() && TW.st !== "offline";
   return "<kbd>OK</kbd><span" + (play ? ' class="go"' : "") + ">" + (play ? "PLAY" : L.sound ? "SOUND OFF" : "SOUND ON") + "</span><kbd>BACK</kbd><span>SCORES</span>";
 }
@@ -2528,9 +2598,10 @@ function liveLog(e) {
   L.log.push({ at: Date.now(), id: e.m.id, t: hhmm(new Date()) + " " + tzAbbr() + " \u00b7 " + gname(e.m), msg: msg(e) });
   if (L.log.length > 30) L.log.shift();
 }
-function leaveLive() { twHide("live"); var el = $("#live"); $("#screen").classList.remove("onair"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.innerHTML = ""; L.src = ""; }
+function leaveLive() { twHide("live"); var el = $("#live"); $("#screen").classList.remove("onair"); if (!el.classList.contains("on") && !el.firstChild) return; el.classList.remove("on"); el.classList.remove("settled"); el.innerHTML = ""; L.src = ""; }
 function liveKey(k) {
   if (view !== "live" && k !== "back") return;
+  if ((k === "ok" || k === "play") && L.src && L.src.indexOf("off:") === 0) return;
   if (k === "ok" || k === "play") {
     // first job of OK: get the stream playing; after that it turns the sound on and off
     if (TW.owner === "live" && twPaused() && TW.st !== "offline") { twPlayNow(); setTimeout(liveHint, 600); return; }
@@ -2552,6 +2623,7 @@ function openPlayer(v, m, what, back) {
   playerKeysText();
   showHud(true);
   $("#player").classList.toggle("tw", v.k !== "yt");
+  if (v.k !== "yt" && !CFG.twitch) { $("#fullv").style.visibility = "hidden"; return playerError(v, "twoff"); }
   if (v.k !== "yt") {
     $("#fullv").style.visibility = "hidden";
     $("#twslot").style.bottom = $("#hud").offsetHeight + "px";  // keep the title and keys visible under the video
@@ -2587,8 +2659,8 @@ function fState(e) {
   else if (e.data === 3) $("#pLoad").hidden = false;
 }
 function playerError(v, code) {
-  if (code !== "load") markBad(v); $("#pLoad").hidden = true;
-  var why = code === 100 ? "This video has been removed or made private." : code === "load" ? "The YouTube player couldn't load on this screen. Check the TV's internet connection." : "The uploader doesn't allow this video to play outside YouTube.";
+  if (code !== "load" && code !== "twoff") markBad(v); $("#pLoad").hidden = true;
+  var why = code === 100 ? "This video has been removed or made private." : code === "load" ? "The YouTube player couldn't load on this screen. Check the TV's internet connection." : code === "twoff" ? "Twitch video is turned off on this screen." : "The uploader doesn't allow this video to play outside YouTube.";
   $("#pErr").innerHTML = '<div class="box"><div class="code">' + qrSVG(v.short || v.url) + "</div><div><b>Can't play this one on the TV</b><p>" + esc(why) + "</p><p>Scan the code to watch it on your phone.</p><small>Press BACK to return</small></div></div>";
   $("#pErr").hidden = false; showHud(false);
 }
@@ -2672,10 +2744,10 @@ function banner(o) {
     L.log.push({ at: Date.now(), id: "", t: hhmm(new Date()) + " " + tzAbbr(), msg: o.k + " \u00b7 " + o.h }); if (L.log.length > 30) L.log.shift();
     var lm = byIdAir(L.id) || liveCand(); if (lm) railFeed(lm); return;
   }
-  b.className = "bnr" + (o.cls ? " " + o.cls : "");
+  b.className = "bnr" + (o.cls ? " " + o.cls : "") + (b.classList.contains("show") ? " show" : "");
   b.innerHTML = '<div class="bi">' + (o.m && LOGO[gkey(o.m)] === true ? '<img alt="" src="../../logos/' + gkey(o.m) + '.png">' : crestSVG()) + '<div style="min-width:0;flex:1"><div class="bk">' + esc(o.k) + '</div><div class="bh2">' + esc(o.h) + '</div><div class="bs">' + esc(o.s || "") + "</div></div></div>";
-  void b.offsetWidth; b.classList.add("on"); fitText($(".bh2", b), 66, 40);
-  clearTimeout(bnrT); bnrT = setTimeout(function () { b.classList.remove("on"); }, o.dur || 12000);
+  b.classList.add("show"); void b.offsetWidth; b.classList.add("on"); fitText($(".bh2", b), 66, 40);
+  clearTimeout(bnrT); bnrT = setTimeout(function () { b.classList.remove("on"); bnrT = setTimeout(function () { if (!b.classList.contains("on")) b.classList.remove("show"); }, 800); }, o.dur || 12000);
 }
 function msg(e) {
   var m = e.m, o = m.opp || "their opponent", s = m.tl + "–" + m.op;
@@ -2687,8 +2759,8 @@ var annT = 0;
 function announce(e) {
   if (mode === "live") return; // shown in the side rail instead
   $("#annK").textContent = e.t === "live" ? "NOW LIVE" : e.t === "game" || e.t === "gameLoss" ? "LIVE UPDATE" : "FINAL";
-  $("#annT").textContent = msg(e); $("#ann").classList.add("on");
-  clearTimeout(annT); annT = setTimeout(function () { $("#ann").classList.remove("on"); }, 12000);
+  var an = $("#ann"); $("#annT").textContent = msg(e); an.classList.add("show"); void an.offsetWidth; an.classList.add("on");
+  clearTimeout(annT); annT = setTimeout(function () { an.classList.remove("on"); annT = setTimeout(function () { if (!an.classList.contains("on")) an.classList.remove("show"); }, 800); }, 12000);
 }
 function flushCel() {
   if (!celQ.length || mode === "player" || !$("#cel").hidden) return;
@@ -2853,6 +2925,7 @@ if (/^(win|title|cup|banner|party|arm)$/.test(Q.get("demo") || "")) setTimeout(f
   else if (dm === "party") { var u = upL()[0] || m; banner({ cls: "party", k: "WATCH PARTY \u00b7 STARTS IN 15 MIN", h: up(gname(u)) + " " + up(shortStage(u.stage) || "GRAND FINAL"), s: up(who(u)) + " VS " + up(oppN(u)) + " \u00b7 " + (CFG.party ? "JOIN US IN THE " + up(CFG.party) : "WATCH IT RIGHT HERE"), m: u, dur: 20000 }); }
   else if (dm === "arm") { var a2 = upL()[0] || m; arm(a2, function () { $("#screen").classList.remove("onair"); }); }
 }, 4000);
+if (CFG.fxfull) document.documentElement.className += " fxfull";
 if (Q.get("test") === "1") window.__tltv = { stalls: function () { return sget("stalls", []); }, tw: function () { return { want: TW.want, owner: TW.owner, key: TW.key, st: TW.st, shown: !!TW.host && !TW.host.hidden, api: !!TW.p, paused: twPaused() }; }, applyFeed: function (j) { apply(norm(j), false); }, feed: function () { return feed; }, cadMode: cadMode, cad: CAD, cycle: cycle, load: load, parseNotes: parseNotes, notes: NOTES, heroStates: heroStates, renderHero: renderHero, showWeek: showWeek, showRecap: showRecap, showStandby: showStandby, attract: attract, cut: cut, shortEvent: shortEvent, relDay: relDay, tierOf: tierOf };
 })();
 </script>
