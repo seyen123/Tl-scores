@@ -2312,14 +2312,28 @@ function retNote(sec) {
 }
 var bootAt = Date.now();
 var reloadTry = 0;
-function maybeReload() {
-  if (Date.now() - bootAt < 6 * 36e5 || navigator.onLine === false || Date.now() - reloadTry < 5 * 6e4) return;
+function maybeReload(force) {
+  if ((!force && Date.now() - bootAt < 6 * 36e5) || navigator.onLine === false || Date.now() - reloadTry < 5 * 6e4) return;
   reloadTry = Date.now();
   var done = false, t = setTimeout(function () { done = true; }, 8000);
   fetch(CFG.feed + (CFG.feed.indexOf("?") >= 0 ? "&" : "?") + "r=" + Date.now(), { cache: "no-store" })
     .then(function (r) { clearTimeout(t); if (!done && r.ok) location.reload(); })
     .catch(function () { clearTimeout(t); });
 }
+
+/* ---------- stall guard ----------
+   A TV browser can stall (memory, video decoders). If this page notices that it stopped running for over a minute
+   while on screen, it writes the stall down (tltv:stalls, for diagnosis) and reloads itself, at most once every
+   30 minutes. A reload puts the board back where it was within a few seconds. */
+var stallBeat = Date.now();
+setInterval(function () {
+  var now = Date.now(), gap = now - stallBeat; stallBeat = now;
+  if (gap < 60000 || document.visibilityState === "hidden" || now - bootAt < 5 * 6e4) return;
+  var log = sget("stalls", []); log.push({ at: new Date(now).toISOString(), gap: Math.round(gap / 1000), view: view, mode: mode, tw: TW.owner || "" });
+  sset("stalls", log.slice(-12));
+  if (now - (sget("stallReload", 0) || 0) < 30 * 6e4) return;
+  sset("stallReload", now); maybeReload(true);
+}, 2000);
 
 /* ---------- remote control ---------- */
 function keyOf(e) {
@@ -2839,7 +2853,7 @@ if (/^(win|title|cup|banner|party|arm)$/.test(Q.get("demo") || "")) setTimeout(f
   else if (dm === "party") { var u = upL()[0] || m; banner({ cls: "party", k: "WATCH PARTY \u00b7 STARTS IN 15 MIN", h: up(gname(u)) + " " + up(shortStage(u.stage) || "GRAND FINAL"), s: up(who(u)) + " VS " + up(oppN(u)) + " \u00b7 " + (CFG.party ? "JOIN US IN THE " + up(CFG.party) : "WATCH IT RIGHT HERE"), m: u, dur: 20000 }); }
   else if (dm === "arm") { var a2 = upL()[0] || m; arm(a2, function () { $("#screen").classList.remove("onair"); }); }
 }, 4000);
-if (Q.get("test") === "1") window.__tltv = { tw: function () { return { want: TW.want, owner: TW.owner, key: TW.key, st: TW.st, shown: !!TW.host && !TW.host.hidden, api: !!TW.p, paused: twPaused() }; }, applyFeed: function (j) { apply(norm(j), false); }, feed: function () { return feed; }, cadMode: cadMode, cad: CAD, cycle: cycle, load: load, parseNotes: parseNotes, notes: NOTES, heroStates: heroStates, renderHero: renderHero, showWeek: showWeek, showRecap: showRecap, showStandby: showStandby, attract: attract, cut: cut, shortEvent: shortEvent, relDay: relDay, tierOf: tierOf };
+if (Q.get("test") === "1") window.__tltv = { stalls: function () { return sget("stalls", []); }, tw: function () { return { want: TW.want, owner: TW.owner, key: TW.key, st: TW.st, shown: !!TW.host && !TW.host.hidden, api: !!TW.p, paused: twPaused() }; }, applyFeed: function (j) { apply(norm(j), false); }, feed: function () { return feed; }, cadMode: cadMode, cad: CAD, cycle: cycle, load: load, parseNotes: parseNotes, notes: NOTES, heroStates: heroStates, renderHero: renderHero, showWeek: showWeek, showRecap: showRecap, showStandby: showStandby, attract: attract, cut: cut, shortEvent: shortEvent, relDay: relDay, tierOf: tierOf };
 })();
 </script>
 </body>
